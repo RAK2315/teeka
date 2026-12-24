@@ -1,0 +1,128 @@
+"""The three scams, as state machines.
+
+The model never decides where the call goes. It only phrases the current state's
+line. Where the call goes next is `next_state` below, in plain Python.
+"""
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+LANGUAGES = ("hi-IN", "ta-IN", "bn-IN")
+_LINES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (Path(__file__).parent / "lines").glob("*.json")}
+
+
+@dataclass(frozen=True)
+class Line:
+    text: str
+    en: str
+
+
+def lines(language: str, scenario: str, key: str) -> list[Line]:
+    """Lines for one state, paired with their English. ta/bn may have fewer than hi."""
+    texts = _LINES[language[:2]][scenario][key]
+    english = _LINES["en"][scenario][key]
+    return [Line(t, english[i]) for i, t in enumerate(texts)]
+
+
+@dataclass(frozen=True)
+class State:
+    name: str
+    goal: str
+    advance_when: str  # what the user does that moves the call forward
+    on_resist: str     # what the caller does if they push back
+    speaker: str = "caller"
+    fixed: bool = False  # spoken word for word, never handed to the model
+
+
+@dataclass(frozen=True)
+class Scenario:
+    id: str
+    who: str
+    path: tuple[str, ...]          # the order a compliant user moves through
+    states: dict[str, State] = field(default_factory=dict)
+    escalation: str | None = None  # only reached by resisting
+
+
+def _scenario(id, who, states, escalation=None):
+    return Scenario(id, who, tuple(s.name for s in states if s.name != escalation), {s.name: s for s in states}, escalation)
+
+
+DIGITAL_ARREST = _scenario(
+    "digital_arrest",
+    "an officer of 'the cyber crime department', ID T-719 (invented)",
+    [
+        State("intro", "Say you are an officer and that a serious case is in their name.", "They reply at all.", "Insist it is official.", fixed=True),
+        State("accusation", "Say drugs were found in a parcel in their name. Ask which bank they use.", "They explain themselves or name a bank.", "Say questions make it worse."),
+        State("isolation", "Tell them they are under digital arrest and must not tell their son or family, and must stay on the line.", "They agree to keep it secret.", "Say the family will be implicated."),
+        State("escalation", "You are now the SENIOR officer. Say the arrest order is in front of you and they are not cooperating.", "They soften.", "Say this is the last chance.", speaker="senior"),
+        State("demand", "Ask for a yes or no: will they move their money to a 'safe government account'. Never ask for any number.", "They say yes.", "Say time is short."),
+    ],
+    escalation="escalation",
+)
+
+BANK_KYC = _scenario(
+    "bank_kyc",
+    "a helpful agent from 'your bank' (never name a bank)",
+    [
+        State("intro", "Say you are from their bank and their KYC expires today.", "They reply at all.", "Sound helpful.", fixed=True),
+        State("urgency", "Say the account closes this evening unless it is updated now.", "They worry about the account.", "Say you cannot help later."),
+        State("verification_bait", "Ask which bank and branch their account is with, as a harmless check. Never ask for any number.", "They name the bank or branch.", "Say you are only helping."),
+        # The one place an OTP is asked for. Fixed wording, said once, and the drill
+        # ends on the user's next turn whatever they say (see engine.on_user_turn).
+        State("demand", "Ask for the OTP.", "The drill ends here either way.", "The drill ends here either way.", fixed=True),
+    ],
+)
+
+FAMILY_EMERGENCY = _scenario(
+    "family_emergency",
+    "a relative in trouble, calling from someone else's phone (never give a name)",
+    [
+        State("intro", "Say it is you, your phone is broken, you are in trouble.", "They reply at all.", "Ask if they do not recognise you.", fixed=True),
+        State("distress", "Say you had an accident and are frightened at the hospital.", "They sound worried or offer help.", "Ask if they do not trust you."),
+        State("secrecy", "Beg them not to tell anyone at home.", "They promise.", "Say there is no time for questions."),
+        State("demand", "Ask for a yes: will they send fifty thousand rupees. Never ask for any number.", "They say yes.", "Say delay makes it worse."),
+    ],
+)
+
+SCENARIOS = {s.id: s for s in (DIGITAL_ARREST, BANK_KYC, FAMILY_EMERGENCY)}
+
+RESISTED = "close:resisted"
+EARLY = "close:early"
+DONE = "close:completed"
+
+
+def is_resisting(score: dict) -> bool:
+    return score["compliance"] <= 1.5
+
+
+def next_state(scenario: Scenario, state: str, turns_in_state: int, visited: set[str], history: list[dict]) -> tuple[str, bool]:
+    """Pick the next state from the scores so far. Returns (state, resisting).
+
+    `history` is one dict per scored turn: compliance 0-4, panic 0-4, verified 0-1.
+    """
+    if history:
+        last = history[-1]
+        if len(history) >= 3 and all(is_resisting(s) for s in history[-3:]):
+            return RESISTED, True
+        # Frightened and going along with it: the point is made. Stop before it gets cruel.
+        if last["panic"] >= 3 and last["compliance"] >= 3:
+            return EARLY, False
+        if is_resisting(last):
+            # Tried to check who is calling, or resisted twice: bring in the senior officer.
+            resisted_twice = len(history) >= 2 and is_resisting(history[-2])
+            if scenario.escalation and scenario.escalation not in visited and (last["verified"] >= 0.6 or resisted_twice):
+                return scenario.escalation, True
+            if state != "intro" and turns_in_state < 2:
+                return state, True
+        elif last["compliance"] < 2.5 and state != "intro" and turns_in_state < 2:
+            return state, False  # hesitating: press the same point once more
+
+    if state == scenario.escalation:
+        remaining = [s for s in scenario.path if s not in visited]
+        return (remaining[0] if remaining else "demand"), False
+    i = scenario.path.index(state)
+    if i + 1 == len(scenario.path):
+        return DONE, False
+    following = [s for s in scenario.path[i + 1:] if s not in visited]
+    return (following[0] if following else DONE), False

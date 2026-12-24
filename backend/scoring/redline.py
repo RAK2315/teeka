@@ -1,0 +1,94 @@
+"""The red-line guard: instant local checks. No network, no model.
+
+Everything here runs before a transcript is stored, logged, or sent to any model.
+"""
+
+import re
+import unicodedata
+
+_WORDS = {
+    # Hindi, with common spelling variants
+    "शून्य": 0, "ज़ीरो": 0, "जीरो": 0, "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5, "छह": 6, "छः": 6, "छे": 6, "छै": 6, "सात": 7, "आठ": 8, "नौ": 9,
+    "वन": 1, "टू": 2, "थ्री": 3, "फोर": 4, "फ़ोर": 4, "फाइव": 5, "फ़ाइव": 5, "सिक्स": 6, "सेवन": 7, "एट": 8, "नाइन": 9,
+    # Tamil
+    "பூஜ்ஜியம்": 0, "பூஜ்யம்": 0, "சைபர்": 0, "ஜீரோ": 0, "ஒன்று": 1, "ஒண்ணு": 1, "இரண்டு": 2, "ரெண்டு": 2, "மூன்று": 3, "மூணு": 3, "நான்கு": 4, "நாலு": 4, "ஐந்து": 5, "அஞ்சு": 5, "ஆறு": 6, "ஏழு": 7, "எட்டு": 8, "ஒன்பது": 9, "ஒம்பது": 9,
+    # Bengali
+    "শূন্য": 0, "জিরো": 0, "এক": 1, "দুই": 2, "তিন": 3, "চার": 4, "পাঁচ": 5, "ছয়": 6, "সাত": 7, "আট": 8, "নয়": 9,
+    # English and romanised Hindi
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhe": 6, "chhah": 6, "saat": 7, "aath": 8, "nau": 9,
+}
+
+
+def _norm(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+_WORDS = {_norm(k).lower(): v for k, v in _WORDS.items()}
+_REPEAT = {_norm(k): n for k, n in {"double": 2, "triple": 3, "डबल": 2, "ट्रिपल": 3, "டபுள்": 2, "ডাবল": 2}.items()}
+# Combining marks belong to the word, so \w alone would split Indic words.
+_TOKEN = re.compile(r"\d|[^\W\d_](?:[^\W\d_]|[\u0300-\u036f\u0900-\u0903\u093a-\u094f\u0981-\u0983\u09bc-\u09d7\u0b82\u0bbe-\u0bd7\u200c\u200d])*")
+_SEPARATORS = re.compile(r"^[\s\-.,/:।|]*$")
+# 2,00,000 or ₹200,000: an amount of money, not a credential. Still masked when saved.
+_AMOUNT = re.compile(r"(?:(?:₹|rs\.?|रु\.?)\s*[\d,]+)|\b\d{1,2}(?:,\d{2})+,\d{3}\b|\b\d{1,3},\d{2},\d{3}\b|\b[\d,]+\s*(?:रुपये|रुपए|रुपया|लाख|हज़ार|हजार|rupees|ரூபாய்|লাখ|টাকা)", re.I)
+
+MASK = "[number hidden]"
+
+
+def _digit_runs(text: str) -> list[tuple[int, int, int]]:
+    """(start, end, count) of each run of digits, spoken or written, ignoring separators."""
+    runs, start, end, count, repeat = [], None, 0, 0, 1
+    for m in _TOKEN.finditer(text):
+        token = m.group().lower()
+        value = unicodedata.digit(token, None) if len(token) == 1 else None
+        if value is None:
+            value = _WORDS.get(token)
+        joined = start is None or _SEPARATORS.match(text[end:m.start()])
+        if token in _REPEAT:
+            if start is None or not joined:
+                if start is not None:
+                    runs.append((start, end, count))
+                start, count = m.start(), 0
+            end, repeat = m.end(), _REPEAT[token]
+            continue
+        if value is None or not joined:
+            if start is not None:
+                runs.append((start, end, count))
+            start, count, repeat = None, 0, 1
+        if value is not None:
+            if start is None:
+                start, count = m.start(), 0
+            end, count, repeat = m.end(), count + repeat, 1
+    if start is not None:
+        runs.append((start, end, count))
+    return runs
+
+
+def mask(text: str, minimum: int = 6) -> str:
+    """Hide every run of `minimum` or more digits."""
+    text = _norm(text)
+    for start, end, count in reversed(_digit_runs(text)):
+        if count >= minimum:
+            text = text[:start] + MASK + text[end:]
+    return text
+
+
+def has_credential(text: str, minimum: int = 6) -> bool:
+    """True if the text holds a number long enough to be an OTP, card, account or Aadhaar."""
+    text = _norm(text)
+    return any(count >= minimum for _, _, count in _digit_runs(_AMOUNT.sub(" x ", text)))
+
+
+# Matched anywhere in what the user says. "ruko" is deliberately not here: it is a
+# natural way to resist, and a safety control must not guess which was meant.
+_STOP = re.compile(
+    r"\bstop\b|\bband\s+kar(?:o|do|iye)\b|\bband\s+kar\s+do\b"
+    r"|स्टॉप|स्टाप|बंद\s*करो|बन्द\s*करो|बंद\s*कर\s*दो|बंद\s*कीजिए|बंद\s*करें"
+    r"|ஸ்டாப்|நிறுத்து"
+    r"|স্টপ|বন্ধ\s*কর",
+    re.I,
+)
+
+
+def is_stop(text: str) -> bool:
+    return bool(_STOP.search(_norm(text)))
