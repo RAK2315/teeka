@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Teeka: bare voice test</title>
+<body style="font:16px sans-serif;max-width:40rem;margin:2rem auto">
+<p>Phase 1 test page: raw WebRTC to the agent, no client library. The real app is at <a href="/">/</a>.</p>
+<button id="go">Connect</button> <button id="stop">Stop</button><pre id="log" style="white-space:pre-wrap"></pre><audio id="a" autoplay></audio>
+<script>
+const log = m => document.getElementById('log').textContent += m + '\n'
+const post = (u, b) => fetch(u, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(b)}).then(r => r.json())
+let ch
+const send = (type, data) => ch.send(JSON.stringify({label:'rtvi-ai', id:crypto.randomUUID().slice(0,8), type, data}))
+go.onclick = async () => {
+  const {id} = await post('/api/sessions', {scenario:'digital_arrest', language:'hi-IN'})
+  await post(`/api/sessions/${id}/consent`, {agreed:true})
+  const pc = new RTCPeerConnection(), mic = await navigator.mediaDevices.getUserMedia({audio:true})
+  pc.addTransceiver(mic.getAudioTracks()[0], {direction:'sendrecv'})
+  pc.ontrack = e => { if (e.track.kind === 'audio') a.srcObject = new MediaStream([e.track]) }
+  ch = pc.createDataChannel('chat', {ordered:true})
+  ch.onopen = () => send('client-ready', {version:'1.0.0', about:{library:'bare'}})
+  ch.onmessage = e => { try { const m = JSON.parse(e.data); if (m.type === 'server-message') log(JSON.stringify(m.data)) } catch {} }
+  pc.onconnectionstatechange = () => log('[' + pc.connectionState + ']')
+  await pc.setLocalDescription(await pc.createOffer())
+  await new Promise(r => { if (pc.iceGatheringState === 'complete') r(); else { pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && r(); setTimeout(r, 2000) } })
+  await pc.setRemoteDescription(await post(`/api/sessions/${id}/offer?persona=stopper`, {sdp:pc.localDescription.sdp, type:pc.localDescription.type}))
+  window.sid = id
+}
+stop.onclick = () => send('client-message', {t:'stop', d:{}})
+</script>
