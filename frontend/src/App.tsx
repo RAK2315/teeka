@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Call from './Call'
 import Check from './Check'
 import Consent, { type Choice } from './Consent'
@@ -21,6 +21,7 @@ export default function App() {
   const [english, setEnglish] = useState(HOSTED)
   const [screen, setScreen] = useState<Screen>({ at: 'consent' })
   const [demo, setDemo] = useState<Golden | null>(null)
+  const loading = useRef(false)
   const isDemo = location.pathname.replace(/\/$/, '') === '/demo'
 
   const ui: Ui = english ? 'en' : (language.slice(0, 2) as Ui)
@@ -31,7 +32,9 @@ export default function App() {
 
   // golden: the parent gives in. held: the parent holds firm.
   const playDemo = async (reportOnly = location.hash === '#report', name = new URLSearchParams(location.search).get('call') === 'held' ? 'held' : 'golden') => {
-    const golden: Golden = await fetch(`/replay/${name}.json`).then((r) => r.json())
+    if (loading.current) return // a second click while the first is still loading would restart the call
+    loading.current = true
+    const golden: Golden = await fetch(`/replay/${name}.json`).then((r) => r.json()).finally(() => { loading.current = false })
     setDemo(golden)
     setLanguage(golden.report.language)
     // /demo#report opens the sample report directly
