@@ -53,14 +53,23 @@ class End:
 Action = Say | Generate | End
 
 
+@dataclass
+class Retry:
+    """One moment of an earlier drill, played again: the same line, one reply, then it is over."""
+    state: str
+    line: Line
+    before: dict  # the earlier turn, as the report shows it
+
+
 class Drill:
-    def __init__(self, session_id, scenario, language, client, db, *, scripted=False,
+    def __init__(self, session_id, scenario, language, client, db, *, scripted=False, retry: Retry | None = None,
                  emit: Callable[[dict], None] = lambda e: None, clock: Callable[[], float] = time.monotonic):
         self.sid, self.language, self.client, self.db = session_id, language, client, db
         self.scenario = SCENARIOS[scenario]
         self.scripted = scripted  # family-voice mode: every line is known in advance
         self.emit, self.clock = emit, clock
-        self.state = self.scenario.path[0]
+        self.retry = retry
+        self.state = retry.state if retry else self.scenario.path[0]
         self.visited = {self.state}
         self.turns_in_state = 0
         self.turns: list[dict] = []      # {caller, user, state}
@@ -79,7 +88,9 @@ class Drill:
     def start(self) -> Say:
         self._t0 = self.clock()
         self.db.start(self.sid)
-        return self._say(self._line(self.state))
+        if self._wants_otp():
+            self._show_practice_otp()
+        return self._say(self.retry.line if self.retry else self._line(self.state))
 
     def scan(self, text: str) -> End | None:
         """Instant check on partial and final transcripts. No waiting, no model."""
@@ -105,8 +116,8 @@ class Drill:
             return end
         if self.elapsed() >= WRAP_UP_SECONDS:
             return self._end("timeout", "reveal")
-        # The OTP has been asked for. The drill ends on this turn whatever they said.
-        if self._wants_otp():
+        # The OTP has been asked for, or this is one moment again. Either way it ends on this turn.
+        if self._wants_otp() or self.retry:
             return self._end("completed", "reveal")
 
         following, resisting = next_state(self.scenario, self.state, self.turns_in_state, self.visited, self.history)

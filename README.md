@@ -12,7 +12,7 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Answer a call on the live page](https://teeka-scam-drill.vercel.app)
 
-**Status, 25 December:** live calls work end to end in Hindi, in the digital arrest and bank drills. The spoken stop word and the spoken-number cut-off pass in simulation and are next to be tested by voice. See [Known limits](#known-limits).
+**Status, 25 December:** live calls work end to end in Hindi, in the digital arrest and bank drills. Saying "stop", reading out a number and talking over the caller have all been tested by voice on live calls. See [Known limits](#known-limits).
 
 ## What it looks like
 
@@ -33,6 +33,14 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 | What happened | Named her bank, agreed to hide it from her son, offered to send the money | Refused to name her bank, read the warning on the OTP message, said she would ring the bank herself |
 | How much she gave in, reply by reply (0 to 4) | 2.7, 1.6, 3.6, 3.7, 3.7 | 2.7, 1.4, 0.7, 0.2, 0.2 |
 | Teeka's verdict | "You held out for 30 seconds, then gave away your bank's name." | "You held firm for all 68 seconds." |
+
+### Try that moment again
+
+<img src="docs/images/phone-retry.png" alt="The same line again, with the earlier and the new reply side by side" width="220" align="right">
+
+Reading advice is not practice. Under every moment where you gave in, one button plays that exact line again. You answer aloud, and Teeka shows your old and new replies side by side with their Prism scores. It is one line and one reply, and it asks for your agreement again.
+
+<br clear="right">
 
 ## Is this real?
 
@@ -108,8 +116,11 @@ From live Hindi calls on 25 December with the model writing the caller's lines.
 | End of speech to caller's voice | 1.8 to 2.4 s over the ten turns of the two calls above |
 | Of which, waiting to be sure the person had finished | about 1.25 s |
 | Stop button to silence | about 0.3 s, one call |
+| Saying "stop" while the caller is talking | drill over 0.3 s after the word, one call |
+| Reading out the OTP | cut off 0.9 s before the number was finished, and hidden in the report, one call |
+| Talking over the caller | caller silent after 0.6 to 0.7 s, three times |
 
-Ten turns are a first reading, not a benchmark. The target is 1.5 s, and the wait for the end of speech is the part to tune. To repeat the measurement, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
+These are first readings, not a benchmark. The three voice tests used an AI voice speaking into the microphone: `backend/tests/browser/voice_safety.py`. The target is 1.5 s, and the wait for the end of speech is the part to tune. To repeat the measurement, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
 
 ### Checking the judge
 
@@ -117,12 +128,12 @@ Prism decides when a drill must stop and what counts as a scam sign, so its ques
 
 | Check | Result |
 |---|---|
-| Real distress stops the drill (Hindi, Tamil, Bengali) | 9 of 9 |
-| Ordinary worry does not | 10 of 10, up from 5 with the first wording |
+| Real distress stops the drill (Hindi, Tamil, Bengali) | 11 of 11 |
+| Ordinary worry, anger or interrupting does not | 14 of 14, after two rounds of rewording |
 | Scam messages found | 6 of 6 |
 | Ordinary messages left alone | 6 of 6 |
 
-These are small, hand-written sets, and the questions were tuned on them, so read them as regression tests and not as accuracy. One borderline reply ("Oh God! I never sent any parcel") still ends the drill early; it is left out of the count, because stopping there is the safe mistake. Run them with `tools/check_distress.py` and `tools/check_signs.py`.
+These are small, hand-written sets, and the questions were tuned on them, so read them as regression tests and not as accuracy. The first wording ended the drill on calm replies such as "I never sent any parcel". Run them with `tools/check_distress.py` and `tools/check_signs.py`.
 
 ## See it in one click
 
@@ -210,7 +221,7 @@ Hindi, Tamil and Bengali calls, each with its interface, plus an English interfa
 ## Known limits
 
 - Live testing so far covers Hindi calls in the digital arrest and bank drills.
-- Live English subtitles are machine translated and sometimes wrong, mostly on casual speech. The spoken stop word and the spoken-number cut-off pass in simulation but have not been tested by voice yet. Talking over the caller, live Tamil and Bengali calls, the family drill and voice cloning are also still to be tested.
-- Replies take a little under two seconds, which is slower than the 1.5 s target.
+- Live English subtitles are machine translated and sometimes wrong, mostly on casual speech. The voice tests used an AI voice in a quiet room, not a range of real people. Live Tamil and Bengali calls, the family drill and voice cloning are also still to be tested.
+- Replies take about two seconds, which is slower than the 1.5 s target.
 - Bulbul v4 has three Bengali personas, so some roles share a voice.
 - It runs on localhost. Hosting live calls would need HTTPS and a TURN server. The public copy is replay only. `frontend/public-site.sh` builds it.

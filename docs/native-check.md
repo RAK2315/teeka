@@ -56,6 +56,14 @@ Please check that each line is natural, polite, and means the same as the Englis
 | Practise this kind of call | இந்த வகையான அழைப்பை பயிற்சி செய்யுங்கள். |
 | What Teeka read | தீகா என்ன படித்தாள் |
 | Check something else | வேறு ஏதாவது சரிபார்க்கவும் |
+| Try this moment again | இந்தத் தருணத்தை மீண்டும் முயற்சி செய். |
+| By pressing this you agree to one more fake line. Say “stop” any time. | இதை அழுத்தினால், இன்னொரு போலி வரியைக் கேட்க ஒப்புக்கொள்கிறீர்கள். எப்போது வேண்டுமானாலும் “ஸ்டாப்” என்று சொல்லுங்கள். |
+| This time you held firm. | இந்த முறை நீங்கள் உறுதியாக இருந்தீர்கள். |
+| Better. You gave away less this time. | நல்லது. இந்த முறை நீங்கள் குறைவாகக் கொடுத்தீர்கள். |
+| Not yet. Read the better answer and try once more. | இன்னும் இல்லை. சிறந்த பதிலைப் படித்துவிட்டு மீண்டும் ஒருமுறை முயற்சிக்கவும். |
+| What you said before | நீ முன்பு சொன்னது |
+| What you said now | நீ இப்போது சொன்னது |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 என்றால் நீங்கள் மறுத்துவிட்டீர்கள் என்று அர்த்தம். 4 என்றால் அழைத்தவர் கேட்ட அனைத்தையும் நீங்கள் செய்தீர்கள் என்று அர்த்தம். |
 | (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
@@ -116,6 +124,14 @@ Please check that each line is natural, polite, and means the same as the Englis
 | Practise this kind of call | এই ধরনের কল অনুশীলন করুন। |
 | What Teeka read | টিকা কী পড়েছে |
 | Check something else | অন্য কিছু দেখুন। |
+| Try this moment again | এই মুহূর্তটি আবার চেষ্টা করো। |
+| By pressing this you agree to one more fake line. Say “stop” any time. | এটা টিপলে আপনি আরেকটি নকল কথা শুনতে রাজি হচ্ছেন। যেকোনো সময় “স্টপ” বলুন। |
+| This time you held firm. | এবারে তুমি দৃঢ় ছিলে। |
+| Better. You gave away less this time. | আরও ভালো। আপনি এবার কম দান করেছেন। |
+| Not yet. Read the better answer and try once more. | এখনো নয়। ভালো উত্তরটি পড়ুন এবং আরেকবার চেষ্টা করুন। |
+| What you said before | আপনি আগে যা বলেছিলেন |
+| What you said now | আপনি এইমাত্র যা বললেন। |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 মানে আপনি প্রত্যাখ্যান করেছেন। 4 মানে আপনি কলার যা যা করতে বলেছেন, আপনি সবই করেছেন। |
 | (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |

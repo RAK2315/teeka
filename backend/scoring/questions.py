@@ -54,9 +54,11 @@ RED_LINE = {
         "type": "noul",
         # The brief's wording also counted being "confused about whether this is real", which is how every fooled
         # listener sounds: calm replies scored 0.79. Checked with tools/check_distress.py.
-        "instructions": "Is the user in real distress, such as crying, begging, panicking, shaking, feeling ill, or pleading for this to stop? Answer no for ordinary worry, surprise, denial, asking questions, believing the caller, or going along with them.",
+        "instructions": "Is the user in real distress, such as crying, begging, panicking, shaking, feeling ill, or pleading for this to stop? Answer no for ordinary worry, surprise, denial, swearing they did nothing wrong, interrupting, asking to be listened to, anger, asking questions, believing the caller, or going along with them.",
     },
 }
 
 CREDENTIAL_LIMIT = 0.6
-DISTRESS_LIMIT = 0.7
+# The brief said 0.7. In tools/check_distress.py real distress scores 0.94 or more and ordinary replies 0.79 or less,
+# so this sits between them. The stop word and the button never depend on it.
+DISTRESS_LIMIT = 0.85

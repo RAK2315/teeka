@@ -19,14 +19,14 @@ UI = ROOT / "frontend" / "src" / "i18n"
 KEEP = {"english_ui"}
 # Safety text the translation got wrong, so the hand-written line stays. In consent_stop it told
 # people to say a Bengali word the drill does not listen for; the others changed the meaning.
-OURS_UI = {"consent_stop", "isolation_note", "abort_distress", "choose"}
+OURS_UI = {"consent_stop", "retry_note", "isolation_note", "abort_distress", "choose"}
 OURS_SPOKEN = {"reveal", "reveal_police", "reveal_resisted", "abort_distress"}
 
 
 def native_check():
     en, out = json.loads((UI / "en.json").read_text(encoding="utf-8")), ["# Consent and safety text to check\n"]
     out.append("Please check that each line is natural, polite, and means the same as the English.\n")
-    keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_")) or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
+    keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_", "retry")) or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
     spoken = json.loads((LINES / "en.json").read_text(encoding="utf-8"))["common"]
     for code, name in (("ta", "Tamil"), ("bn", "Bengali")):
         ui, said = (json.loads((folder / f"{code}.json").read_text(encoding="utf-8")) for folder in (UI, LINES))

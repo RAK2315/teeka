@@ -42,11 +42,16 @@ def _turn(t: dict) -> dict:
             "lever": s["lever"]["choice"], "lever_confidence": s["lever"]["confidence"], "levers": s["lever"]["probabilities"]}
 
 
+def _went_along(t: dict) -> bool:
+    # In the opening line nothing has been demanded yet: "yes, go on" is answering the phone, not giving in.
+    return t["compliance"] >= WENT_ALONG and t["state"] != "intro"
+
+
 def _reasons(t: dict) -> list[str]:
     out = []
     if t["disclosed"] > GAVE_AWAY:
         out.append("disclosed")
-    if t["compliance"] >= WENT_ALONG:
+    if _went_along(t):
         out.append("complied")
     if t["lever"] == "isolation" and t["lever_confidence"] > ISOLATION:
         out.append("isolation")
@@ -71,7 +76,7 @@ def _verdict(session: dict, turns: list[dict], scored: list[dict]) -> dict:
         return {"kind": "unscored"}
     for t in scored:
         disclosed = t["disclosed"] > GAVE_AWAY
-        if disclosed or t["compliance"] >= WENT_ALONG:
+        if disclosed or _went_along(t):
             kind = t["kind"] if disclosed and t["kind"] != "nothing" else None
             return {"kind": "gave_in", "at_ms": t["at_ms"], "turn": t["idx"], "what": kind or ("something" if disclosed else "went_along"),
                     "quote": t["user"]}

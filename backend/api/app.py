@@ -16,13 +16,13 @@ from pydantic import BaseModel
 import config
 from agent import family_voice
 from agent.bot import run_call
-from agent.engine import Drill
+from agent.engine import Drill, Retry
 from agent.recorder import Recorder
 from api import check
 from db import DB
 from mock.script import PERSONAS
 from sarvam_rest import get_client
-from scenarios.definitions import LANGUAGES, SCENARIOS
+from scenarios.definitions import LANGUAGES, SCENARIOS, Line
 from scoring.report import build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +32,7 @@ DIST = ROOT / "frontend" / "dist"
 db = DB()
 webrtc = SmallWebRTCRequestHandler()
 calls: dict[str, asyncio.Task] = {}
+retries: dict[str, Retry] = {}  # sessions that replay one moment of an earlier drill
 
 
 @asynccontextmanager
@@ -98,7 +99,7 @@ async def offer(sid: str, request: Request, persona: str = "wavering"):
 
     async def begin(connection):
         clips = family_voice.clips(sid, session["language"]) if session["scenario"] == family_voice.SCENARIO else None
-        drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None)
+        drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None, retry=retries.get(sid))
         task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering"))
         calls[sid] = task
         task.add_done_callback(lambda t: (calls.pop(sid, None), _log_failure(t)))
@@ -129,7 +130,27 @@ async def report(sid: str):
         session = _session(sid)
     if not session["end_reason"]:
         raise HTTPException(409, "this drill has not finished")
-    return build(session, db.turns(sid), db.abort(sid))
+    result = build(session, db.turns(sid), db.abort(sid))
+    return {**result, "retry": retries[sid].before} if sid in retries else result
+
+
+class Moment(BaseModel):
+    turn: int
+
+
+@app.post("/api/sessions/{sid}/retry")
+async def retry(sid: str, body: Moment):
+    """A new drill that is only the chosen moment. It needs its own consent, like any other."""
+    session = _session(sid)
+    turn = next((t for t in db.turns(sid) if t["idx"] == body.turn), None)
+    if not session["end_reason"] or not turn or not turn["caller_text"]:
+        raise HTTPException(422, "no such moment")
+    if turn["state"] not in SCENARIOS[session["scenario"]].states:
+        raise HTTPException(422, "no such moment")
+    new = db.create_session(session["scenario"], session["language"], config.is_mock())
+    before = next(t for t in build(session, db.turns(sid), None)["turns"] if t["idx"] == body.turn)
+    retries[new] = Retry(turn["state"], Line(turn["caller_text"], turn["caller_en"] or ""), before)
+    return {"id": new, "caller": before["caller"]}
 
 
 @app.delete("/api/sessions/{sid}")
@@ -138,6 +159,7 @@ async def delete(sid: str):
     await family_voice.cleanup(sid, get_client(), db)
     Recorder.delete(sid)
     db.delete(sid)
+    retries.pop(sid, None)
     return {"deleted": True}
 
 

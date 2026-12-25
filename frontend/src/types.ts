@@ -18,6 +18,7 @@ export type Report = {
   id: string; scenario: Scenario; language: Language; mock: boolean; end_reason: string; duration_ms: number
   abort: { reason: string } | null
   turns: Turn[]; unscored: number; moments: Moment[]; good: number[]; levers: Partial<Record<Lever, number>>; verdict: Verdict
+  retry?: Turn // set when this drill was one moment of an earlier one, played again
 }
 
 export type CallEvent = { t: number } & (

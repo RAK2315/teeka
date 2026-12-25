@@ -51,3 +51,12 @@ async def test_unscored_turns_are_counted_not_guessed():
     turns[1]["scores"] = {}
     report = build(db.session(drill.sid), turns, None)
     assert report["unscored"] == 1 and report["turns"][1]["compliance"] is None
+
+
+def test_answering_the_phone_is_not_giving_in():
+    from scoring.report import _reasons, _verdict
+    turn = {"idx": 0, "at_ms": 9000, "disclosed": 0.03, "compliance": 3.1, "lever": "authority", "lever_confidence": 0.6, "kind": "nothing", "user": {}}
+    session = {"end_reason": "completed", "ended_ms": 20000}
+    for state, reasons, verdict in (("intro", [], "held"), ("isolation", ["complied"], "gave_in")):
+        t = {**turn, "state": state}
+        assert _reasons(t) == reasons and _verdict(session, [t], [t])["kind"] == verdict

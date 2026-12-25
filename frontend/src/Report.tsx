@@ -10,8 +10,8 @@ const isScored = (turn: Turn): turn is ScoredTurn => turn.compliance !== null
 /** A probability as a percentage, never rounded up to certainty or down to nothing. */
 const percent = (p: number) => (p > 0.99 ? '>99%' : p < 0.01 ? '<1%' : `${Math.round(p * 100)}%`)
 
-export default function ReportPage({ t, english, onEnglish, report, replay, note, onAgain }: {
-  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; replay: boolean; note?: string; onAgain(): void
+export default function ReportPage({ t, english, onEnglish, report, replay, note, onAgain, onRetry }: {
+  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; replay: boolean; note?: string; onAgain(): void; onRetry(sid: string): Promise<void>
 }) {
   const scored = report.turns.filter(isScored)
   const [selected, setSelected] = useState(report.moments[0]?.turn ?? scored[0]?.idx ?? 0)
@@ -20,12 +20,21 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
   const [error, setError] = useState(false)
   const turn = report.turns.find((x) => x.idx === selected)
   const { verdict } = report
+  const [trying, setTrying] = useState(false)
+  const again = async (idx: number) => {
+    setTrying(true)
+    setError(false)
+    try { await onRetry((await api<{ id: string }>(`/sessions/${report.id}/retry`, 'POST', { turn: idx })).id) } catch { setError(true); setTrying(false) }
+  }
   const levers = (['authority', 'fear', 'urgency', 'isolation', 'trust'] as Lever[])
     .filter((l) => l !== 'trust' || (report.levers.trust ?? 0) > 0.1)
 
   const remove = async () => {
     try { await api(`/sessions/${report.id}`, 'DELETE'); setDeleted(true) } catch { setError(true) }
   }
+
+  if (report.retry && !deleted)
+    return <Retried t={t} english={english} onEnglish={onEnglish} report={report} busy={trying} error={error} onAgain={onAgain} onMore={scored[0] && (() => void again(scored[0].idx))} />
 
   if (deleted)
     return (
@@ -78,6 +87,10 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
                 <Exchange t={t} turn={at} english={english} language={report.language} />
                 <p className="mt-5 text-base text-quiet">{t('instead')}</p>
                 <p className="text-xl font-semibold text-calm">{t(report.scenario === 'bank_kyc' && at.state === 'demand' ? 'advice_otp' : (`advice_${at.state}` as Key))}</p>
+                {!replay && <div className="mt-5">
+                  <button onClick={() => void again(moment.turn)} disabled={trying} className="min-h-14 border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper disabled:opacity-50">{t('retry')}</button>
+                  <p className="mt-2 text-base text-quiet">{t('retry_note')}</p>
+                </div>}
               </article>
             )
           })}
@@ -168,5 +181,44 @@ function Exchange({ t, turn, english, language }: { t: T; turn: Turn; english: b
         </div>
       ))}
     </dl>
+  )
+}
+
+/** After one moment played again: the same line, then and now. */
+function Retried({ t, english, onEnglish, report, busy, error, onAgain, onMore }: {
+  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; busy: boolean; error: boolean; onAgain(): void; onMore?(): void
+}) {
+  const before = report.retry!
+  const now = report.turns[0]
+  const was = before.compliance
+  const is = now?.compliance ?? null
+  const headline: Key = report.verdict.kind === 'number' ? 'verdict_number' : !now ? 'verdict_nothing_said' : is === null || was === null ? 'verdict_unscored'
+    : is <= 1.5 ? 'retry_held' : is < was - 0.5 ? 'retry_better' : 'retry_same'
+  return (
+    <main className="mx-auto max-w-3xl px-6 pb-28 pt-10">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-ink pb-3">
+        <p>{t('report_label')} · {t(`scenario_${report.scenario}`)}</p>
+        <EnglishToggle on={english} set={onEnglish} t={t} />
+      </header>
+      <h1 className={`mt-10 text-4xl sm:text-6xl sm:leading-[1.12] ${headline === 'retry_held' ? 'text-calm' : ''}`} data-testid="verdict">{t(headline)}</h1>
+      <p className="mt-10 text-base text-quiet">{t('caller')}</p>
+      <p className="text-xl"><Quote words={before.caller} english={english} language={report.language} /></p>
+      <dl className="mt-10 border-t border-ink" data-testid="retried">
+        {([['retry_before', before, was], ['retry_now', now, is]] as const).map(([label, turn, score]) => (
+          <div key={label} className="border-b border-rule py-6">
+            <dt className="flex justify-between gap-4 text-base text-quiet"><span>{t(label)}</span>{score !== null && <span className="tabular-nums">{score.toFixed(1)} / 4</span>}</dt>
+            <dd className="mt-1 text-2xl font-semibold">{turn ? <Quote words={turn.user} english={english} language={report.language} /> : '…'}</dd>
+            {score !== null && <div aria-hidden="true" className="mt-4 h-4 border-b border-rule"><div className={`h-4 ${score <= 1.5 ? 'bg-calm' : 'bg-alarm'}`} style={{ width: `${Math.max(2, (score / 4) * 100)}%` }} /></div>}
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-base text-quiet">{t('retry_scale')}</p>
+      <div className="mt-10 flex flex-wrap gap-4">
+        {onMore && <button onClick={onMore} disabled={busy} className="min-h-14 bg-ink px-6 py-3 text-lg font-semibold text-paper hover:bg-ink/85 disabled:opacity-50">{t('retry')}</button>}
+        <button onClick={onAgain} className="min-h-14 border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper">{t('again')}</button>
+      </div>
+      {onMore && <p className="mt-2 text-base text-quiet">{t('retry_note')}</p>}
+      {error && <p role="alert" className="mt-4">{t('connect_error')}</p>}
+    </main>
   )
 }

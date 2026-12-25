@@ -157,5 +157,13 @@
  "err_too_large": "That file is too big. The limit is 10 MB.",
  "err_wrong_type": "Teeka can read JPG, PNG and PDF files.",
  "err_nothing_read": "Teeka could not find enough to check. Try a clearer photo or say a little more.",
- "err_check_failed": "The check did not work. Please try again."
+ "err_check_failed": "The check did not work. Please try again.",
+ "retry": "Try this moment again",
+ "retry_note": "By pressing this you agree to one more fake line. Say “stop” any time.",
+ "retry_held": "This time you held firm.",
+ "retry_better": "Better. You gave away less this time.",
+ "retry_same": "Not yet. Read the better answer and try once more.",
+ "retry_before": "What you said before",
+ "retry_now": "What you said now",
+ "retry_scale": "0 means you refused. 4 means you did everything the caller asked."
 }

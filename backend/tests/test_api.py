@@ -72,3 +72,19 @@ def test_delete(http):
     sid = new(http)
     assert http.delete(f"/api/sessions/{sid}").json() == {"deleted": True}
     assert http.get(f"/api/sessions/{sid}/report").status_code == 404
+
+
+def test_retry_needs_a_finished_drill_and_its_own_consent(http):
+    db, sid = api_module.db, new(http)
+    url = f"/api/sessions/{sid}/retry"
+    assert http.post(url, json={"turn": 0}).status_code == 422  # not finished
+    db.start(sid)
+    db.add_turn(sid, 0, "isolation", "किसी को मत बताइए।", "Tell no one.", "ठीक है।", 5000)
+    db.end(sid, "completed", 9000)
+    assert http.post(url, json={"turn": 7}).status_code == 422
+    r = http.post(url, json={"turn": 0}).json()
+    assert r["caller"]["text"] == "किसी को मत बताइए।"
+    assert http.post(f"/api/sessions/{r['id']}/offer", json={"sdp": "", "type": "offer"}).status_code == 403
+    db.start(r["id"])
+    db.end(r["id"], "completed", 4000)
+    assert http.get(f"/api/sessions/{r['id']}/report").json()["retry"]["user"]["text"] == "ठीक है।"

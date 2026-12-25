@@ -59,7 +59,7 @@ export default function App() {
     return <Call t={t} language={language} driver={screen.driver} mock={screen.mock}
       onReport={(report) => { const replay = !!demo && report.id === demo.report.id; setScreen({ at: 'report', report, replay, note: replay ? demo.note : undefined }) }} onLeave={home} />
   if (screen.at === 'report')
-    return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} />
+    return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} onRetry={(sid) => start({ sid, persona: screen.report.mock ? 'resistant' : undefined })} />
   if (isDemo && location.pathname.startsWith('/demo')) return null
   if (HOSTED) return <Hosted onPlay={(name, report) => void playDemo(report, name)} />
   if (screen.at === 'check')

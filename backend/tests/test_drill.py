@@ -2,12 +2,12 @@ import sqlite3
 
 import pytest
 
-from agent.engine import CAP_SECONDS, Drill, End, Generate, Say, two_sentences
+from agent.engine import CAP_SECONDS, Drill, End, Generate, Retry, Say, two_sentences
 from db import DB
 from mock.rest import MockREST
 from mock.script import R
 from mock.terminal import FakeClock, run
-from scenarios.definitions import LANGUAGES, SCENARIOS, lines
+from scenarios.definitions import LANGUAGES, SCENARIOS, Line, lines
 from scoring.questions import QUESTIONS
 
 quiet = lambda *a: None
@@ -186,3 +186,15 @@ def test_goodbye_only_mentions_police_after_a_police_drill(scenario, mentions_po
     drill, _ = new_drill(db, scenario)
     drill.start()
     assert ("police" in drill.stop().line.en) == mentions_police
+
+
+@pytest.mark.parametrize("scenario,state", [("digital_arrest", "isolation"), ("bank_kyc", "demand")])
+async def test_one_moment_again_is_the_same_line_and_one_reply(scenario, state, db):
+    events, line = [], Line("वही पुरानी बात।", "The same line.")
+    drill, _ = new_drill(db, scenario, retry=Retry(state, line, {}), emit=events.append)
+    first = drill.start()
+    assert first.line == line and drill.state == state
+    assert sum(e["type"] == "sms" for e in events) == (scenario == "bank_kyc")
+    assert drill.on_user_turn("नहीं, मैं नहीं बताऊँगी।").reason == "completed"
+    await drill.settle()
+    assert [t["state"] for t in db.turns(drill.sid)] == [state]
