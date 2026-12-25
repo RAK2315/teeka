@@ -16,9 +16,7 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ## What it looks like
 
-| 1. You agree first | 2. The call puts you under pressure | 3. You see where you gave in | 4. You learn what to say |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/images/phone-consent.png" alt="Consent screen: the next call is fake" width="200"> | <img src="docs/images/phone-otp.png" alt="The bank drill: the caller asks for the practice OTP shown on the screen" width="200"> | <img src="docs/images/phone-report.png" alt="Report: how long you held out, with the pressure curve" width="200"> | <img src="docs/images/phone-moment.png" alt="One moment from the report, with a better reply" width="200"> |
+![Four phone screens: you agree first, the caller asks for the practice OTP on the screen, the report shows where you gave in, and a better reply for next time](docs/images/strip-drill.png)
 
 In the bank drill, a made-up OTP arrives on the screen just as the caller asks for one. It looks like the message a bank sends, down to the line telling you not to share it, so people practise the exact moment that empties accounts without ever reaching for a real code.
 
@@ -36,10 +34,7 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 
 ## More than a call
 
-| Try that moment again | Is this real? | In your own language |
-|:---:|:---:|:---:|
-| <img src="docs/images/phone-retry.png" alt="The same line again, with the earlier and the new reply side by side" width="250"> | <img src="docs/images/phone-check.png" alt="Result for a made-up digital arrest notice: strong signs of a scam" width="250"> | <img src="docs/images/tamil-phone-call.png" alt="A Tamil drill on a phone screen" width="250"> |
-| Hear the exact line that got you, and answer it better | Check a letter, a call or a message | Hindi, Tamil and Bengali, with English subtitles |
+![Three phone screens: the same line answered again with a better score, a fake arrest notice with its scam signs, and a drill in Tamil](docs/images/strip-more.png)
 
 **Try that moment again** turns advice into practice. Under every moment where you gave in, one button plays that exact line again. You answer aloud, and Teeka shows your old and new replies side by side with their Prism scores.
 
@@ -50,7 +45,7 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 - An open model on **Token Factory** (Gemma 4) says why in a sentence or two, and **Bulbul** reads the result aloud.
 - One button then starts the practice call closest to that scam.
 
-Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. All advice is fixed, reviewed text, and whatever you check stays unsaved.
+Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
 
 ## Built with Sarvam
 
@@ -212,7 +207,7 @@ Calls and screens in Hindi, Tamil and Bengali, plus an English interface with li
 
 | Next step | Where it stands today |
 |---|---|
-| **Real families** | Every path is proven with an AI voice, so drills with parents come next |
+| **Real families** | The Hindi drills and their safety stops are proven with an AI voice, so drills with real parents come next |
 | **More live languages** | Hindi is live. Tamil and Bengali run in simulation, with live calls and a native-speaker review to follow |
 | **A relative's voice** | Built, with spoken consent and automatic deletion, and ready for its first live call |
 | **Faster replies** | About 2 seconds now, aiming for 1.5 by tuning how Teeka detects the end of a sentence |
