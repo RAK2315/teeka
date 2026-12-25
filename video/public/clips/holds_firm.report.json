@@ -1,0 +1,52 @@
+{
+ "beat": "holds_firm.report",
+ "fps": 30,
+ "ok": true,
+ "seconds": 15.48,
+ "tracks": {
+  "main": {
+   "file": "clips/holds_firm.report.main.mp4",
+   "start": 0,
+   "seconds": 15.48,
+   "css": {
+    "w": 1200,
+    "h": 675
+   }
+  }
+ },
+ "marks": {
+  "verdict": {
+   "at": 0.494,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 137,
+    "width": 720,
+    "height": 134.375
+   }
+  },
+  "curve": {
+   "at": 5.004,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 40.375,
+    "width": 720,
+    "height": 32
+   }
+  },
+  "good": {
+   "at": 9.954,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 59.96875,
+    "width": 720,
+    "height": 282.78125
+   }
+  }
+ }
+}

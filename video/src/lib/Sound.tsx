@@ -9,6 +9,7 @@ import { FPS } from "../theme";
 // under), -38 dBFS in the pauses (19 dB under). It fades in over 2 s and out over 3 s.
 const UNDER = -44;
 const BETWEEN = -38;
+const CALL = -52; // under a filmed call, whose two voices are the point
 const GLIDE = 0.45; // seconds to move between the two levels
 const MAX_GAIN = 1;
 
@@ -44,7 +45,8 @@ export function Music({ only }: { only?: number[] }) {
     let d = Infinity;
     for (const [a, z] of speech) d = Math.min(d, t < a ? a - t : t > z ? t - z : 0);
     const u = Math.min(1, d / GLIDE);
-    const target = UNDER + (BETWEEN - UNDER) * (u * u * (3 - 2 * u));
+    const inCall = beats.some((b) => b.quiet && t > startOf(b.n) - t0 && t < startOf(b.n) - t0 + b.sec);
+    const target = inCall ? CALL : UNDER + (BETWEEN - UNDER) * (u * u * (3 - 2 * u));
     const gain = Math.min(MAX_GAIN, 10 ** ((target - musicDb(t0 + t)) / 20));
     const fade = Math.min(interpolate(t, [0, 2], [0, 1], { extrapolateRight: "clamp" }), interpolate(t, [total - 3, total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     return gain * fade;

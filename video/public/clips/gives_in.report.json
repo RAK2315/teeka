@@ -1,0 +1,63 @@
+{
+ "beat": "gives_in.report",
+ "fps": 30,
+ "ok": true,
+ "seconds": 17.04,
+ "tracks": {
+  "main": {
+   "file": "clips/gives_in.report.main.mp4",
+   "start": 0,
+   "seconds": 17.04,
+   "css": {
+    "w": 1200,
+    "h": 675
+   }
+  }
+ },
+ "marks": {
+  "verdict": {
+   "at": 0.511,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 137,
+    "width": 720,
+    "height": 201.5625
+   }
+  },
+  "curve": {
+   "at": 5.036,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 39.5625,
+    "width": 720,
+    "height": 32
+   }
+  },
+  "moment": {
+   "at": 10.001,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 24.15625,
+    "width": 720,
+    "height": 341
+   }
+  },
+  "advice": {
+   "at": 14.519,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 240,
+    "y": 337.15625,
+    "width": 720,
+    "height": 28
+   }
+  }
+ }
+}

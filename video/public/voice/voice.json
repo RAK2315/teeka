@@ -36,28 +36,34 @@
   "seconds": 3.354
  },
  {
-  "id": "stop1",
-  "beat": "stop",
-  "text": "As soon as you say stop, the scammer is gone, and a calm voice tells you that you're safe.",
-  "seconds": 4.746
- },
- {
   "id": "report1",
   "beat": "report",
-  "text": "When the call is over, Teeka shows you how the pressure built up, and which of your replies gave something away.",
-  "seconds": 4.924
+  "text": "She got scared, so she told him everything he wanted, and now Teeka shows her exactly where it went wrong.",
+  "seconds": 5.143
  },
  {
   "id": "report2",
   "beat": "report",
-  "text": "Here, it noticed the moment we told him which bank we use, and it suggests what we could say next time.",
-  "seconds": 5.323
+  "text": "The first slip was naming her bank, and right below it, Teeka gives her something better to say.",
+  "seconds": 4.478
  },
  {
-  "id": "number1",
-  "beat": "number",
-  "text": "In the bank call, an OTP pops up on your screen just like a real one would, and if you start reading it out, the call ends right there and the number is never saved.",
-  "seconds": 7.449
+  "id": "retry1",
+  "beat": "call2",
+  "text": "So she tries again, and this time it's a call from her bank.",
+  "seconds": 2.5
+ },
+ {
+  "id": "held1",
+  "beat": "held",
+  "text": "She read the message, she kept the code to herself, and this time she gave nothing away.",
+  "seconds": 4.313
+ },
+ {
+  "id": "held2",
+  "beat": "held",
+  "text": "And if she had started reading it out, Teeka would have cut the call right there, without ever saving the number.",
+  "seconds": 5.141
  },
  {
   "id": "how1",

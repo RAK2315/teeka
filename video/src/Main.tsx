@@ -3,13 +3,17 @@ import { AbsoluteFill, Freeze, interpolate, Sequence, useCurrentFrame } from "re
 import { BEATS, frames, startOf, XFADE } from "./config";
 import { Captions } from "./lib/Captions";
 import { Music, Voice } from "./lib/Sound";
+import { Call1, Call2 } from "./scenes/Calls";
+import { Close } from "./scenes/Close";
 import { Consent } from "./scenes/Consent";
 import { Hook } from "./scenes/Hook";
+import { How } from "./scenes/How";
 import { Promise as PromiseScene } from "./scenes/Promise";
+import { Held, Report } from "./scenes/Reports";
 import { c } from "./theme";
 
 // Beats follow one another with a short crossfade: the new beat fades in over the held last frame of the one before.
-const SCENES: Record<string, ComponentType> = { hook: Hook, promise: PromiseScene, consent: Consent };
+const SCENES: Record<string, ComponentType> = { hook: Hook, promise: PromiseScene, consent: Consent, call1: Call1, report: Report, call2: Call2, held: Held, how: How, close: Close };
 
 export function Main() {
   return (
