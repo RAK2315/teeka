@@ -27,6 +27,7 @@ from scoring.report import build
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "frontend" / "dist"
 
+# One SQLite connection, so every route that touches it is async: they all run on one thread.
 db = DB()
 webrtc = SmallWebRTCRequestHandler()
 calls: dict[str, asyncio.Task] = {}
@@ -62,19 +63,19 @@ def _session(sid: str) -> dict:
 
 
 @app.get("/api/config")
-def get_config():
+async def get_config():
     return {"mock": config.is_mock(), "scenarios": list(SCENARIOS), "languages": LANGUAGES, "personas": PERSONAS if config.is_mock() else []}
 
 
 @app.post("/api/sessions")
-def new_session(body: NewSession):
+async def new_session(body: NewSession):
     if body.scenario not in SCENARIOS or body.language not in LANGUAGES:
         raise HTTPException(422, "unknown scenario or language")
     return {"id": db.create_session(body.scenario, body.language, config.is_mock())}
 
 
 @app.post("/api/sessions/{sid}/consent")
-def consent(sid: str, body: Consent):
+async def consent(sid: str, body: Consent):
     _session(sid)
     if not body.agreed:
         raise HTTPException(422, "consent was not given")
@@ -139,7 +140,7 @@ async def delete(sid: str):
 
 
 @app.post("/api/sessions/{sid}/family/sentence")
-def family_sentence(sid: str):
+async def family_sentence(sid: str):
     session = _session(sid)
     if session["scenario"] != family_voice.SCENARIO:
         raise HTTPException(422, "only the family emergency drill can use a family voice")
