@@ -1,0 +1,10 @@
+// Bundled, so the demo works with the network off. Only the weights used.
+import '@fontsource/fraunces/latin-600.css'
+import '@fontsource/public-sans/latin-400.css'
+import '@fontsource/public-sans/latin-600.css'
+import '@fontsource/mukta/devanagari-400.css'
+import '@fontsource/mukta/devanagari-600.css'
+import '@fontsource/mukta-malar/tamil-400.css'
+import '@fontsource/mukta-malar/tamil-600.css'
+import '@fontsource/hind-siliguri/bengali-400.css'
+import '@fontsource/hind-siliguri/bengali-600.css'
