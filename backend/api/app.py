@@ -18,6 +18,7 @@ from agent import family_voice
 from agent.bot import run_call
 from agent.engine import Drill
 from agent.recorder import Recorder
+from api import check
 from db import DB
 from mock.script import PERSONAS
 from sarvam_rest import get_client
@@ -44,6 +45,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Teeka", lifespan=lifespan)
+app.include_router(check.router)
 
 
 class NewSession(BaseModel):

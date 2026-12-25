@@ -51,7 +51,7 @@ export function liveCall(sid: string, persona?: string): CallDriver {
   }
 }
 
-export type Golden = { audio: string; placeholder: boolean; duration_ms: number; events: CallEvent[]; report: Report }
+export type Golden = { audio: string; placeholder: boolean; note?: string; duration_ms: number; events: CallEvent[]; report: Report }
 
 /** Plays a recorded drill through the same screen. No microphone, no server, no key. */
 export function replayCall(golden: Golden): CallDriver {

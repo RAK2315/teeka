@@ -18,11 +18,11 @@ export function EnglishToggle({ on, set, t }: { on: boolean; set(v: boolean): vo
   )
 }
 
-export default function Consent({ t, language, onLanguage, english, onEnglish, onStart, onDemo }: {
+export default function Consent({ t, language, onLanguage, english, onEnglish, first, onStart, onDemo, onCheck }: {
   t: T; language: Language; onLanguage(l: Language): void; english: boolean; onEnglish(v: boolean): void
-  onStart(c: Choice): Promise<void>; onDemo(): void
+  first?: Scenario; onStart(c: Choice): Promise<void>; onDemo(): void; onCheck(): void
 }) {
-  const [scenario, setScenario] = useState<Scenario>('digital_arrest')
+  const [scenario, setScenario] = useState<Scenario>(first ?? 'digital_arrest')
   const [config, setConfig] = useState<Config | null>(null)
   const [persona, setPersona] = useState('wavering')
   const [error, setError] = useState<Key | null>(null)
@@ -62,6 +62,10 @@ export default function Consent({ t, language, onLanguage, english, onEnglish, o
 
       <h1 className="mt-12 text-4xl sm:text-5xl">{t('tagline')}</h1>
       <p className="mt-4 text-xl text-quiet">{t('intro')}</p>
+
+      <button onClick={onCheck} className="mt-8 flex min-h-14 w-full items-center justify-between gap-4 border-2 border-ink px-5 py-3 text-left text-lg font-semibold hover:bg-ink hover:text-paper">
+        {t('check_link')}<span aria-hidden="true">→</span>
+      </button>
 
       <fieldset className="mt-12">
         <legend className="font-semibold">{t('language')}</legend>

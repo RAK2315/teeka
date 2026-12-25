@@ -66,12 +66,29 @@ def _spread(value: float, n: int) -> list[float]:
     return p
 
 
+_SIGNS = {"threat": r"गिरफ़्तार|कट जाएगी|arrest|case|blocked", "secrecy": r"न बताएँ|मत बताइए|tell no|don't tell", "rush": r"घंटे|आज|today|hour|minute",
+          "money": r"पैसे|₹|pay|money|transfer", "secret_code": r"ओटीपी|\botp\b|\bpin\b", "link": r"ऐप|लिंक|https?:|\blink\b|\bapp\b"}
+
+
+def _check(text: str, questions: dict) -> dict:
+    """Is this real?, by keyword."""
+    p = {n: 0.94 if re.search(rx, text, re.I) else 0.04 for n, rx in _SIGNS.items()}
+    hits = sum(v > 0.5 for v in p.values())
+    p["scam"] = [0.06, 0.55, 0.85, 0.96][min(hits, 3)]
+    drill = "digital_arrest" if re.search(r"गिरफ़्तार|arrest|police", text, re.I) else "bank_kyc"
+    answers = {n: {"type": "noul", "noul": p[n]} for n in p}
+    answers["drill"] = {"type": "choice", "choice": drill, "confidence": 0.9, "probabilities": {k: 0.9 if k == drill else 0.05 for k in questions["drill"]["criteria"]}}
+    return {"model": "sarvam-prism", "answers": answers, "usage": {"input_tokens": 200, "output_tokens": 0}}
+
+
 class MockREST:
     def __init__(self, delay: float = 0.0):
         self.delay = delay
 
     async def decide(self, state, questions: dict) -> dict:
         await asyncio.sleep(self.delay)
+        if "message" in state:
+            return _check(state["message"], questions)
         reply = state["user_latest_reply"]
         disclosed, kind, compliance, panic, verified = _REPLIES.get(reply) or _guess(reply)
         lever = _LEVERS[_STATE_OF.get(state.get("caller_latest_line", ""), "demand")]
@@ -103,6 +120,16 @@ class MockREST:
         await asyncio.sleep(self.delay)
         examples = re.findall(r"^- (.+)$", system, re.M)
         return next((e for e in examples if e not in user), examples[0])
+
+    async def open_chat(self, system: str, user: str) -> str:
+        return "असली पुलिस कभी फ़ोन या चिट्ठी पर पैसे नहीं माँगती, इसलिए यह ठगी के संकेत हैं। पैसे मत भेजिए और अभी अपने परिवार को बताइए।"
+
+    async def read_document(self, data: bytes, mime: str, language: str) -> str:
+        await asyncio.sleep(self.delay)
+        return "डिजिटल गिरफ़्तारी सूचना। दो घंटे के अंदर पैसे जमा कराएँ, नहीं तो गिरफ़्तारी होगी। परिवार को न बताएँ।"
+
+    async def dictate(self, wav: bytes, language: str) -> str:
+        return "एक आदमी ने फ़ोन करके कहा कि आज रात बिजली कट जाएगी और मुझे ऐप डाउनलोड करके पैसे भेजने हैं।"
 
     async def translate(self, text: str, source: str, target: str) -> str:
         await asyncio.sleep(self.delay)

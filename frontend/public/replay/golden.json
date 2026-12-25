@@ -1,7 +1,8 @@
 {
  "audio": "/replay/golden.mp3",
- "placeholder": true,
- "duration_ms": 54260,
+ "placeholder": false,
+ "note": "This was a real, live Teeka call. The parent is played by an AI voice reading prepared replies. The caller’s lines and every score are what Teeka produced.",
+ "duration_ms": 81706,
  "events": [
   {
    "type": "caller",
@@ -9,326 +10,363 @@
    "en": "Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name.",
    "turn": 0,
    "state": "intro",
-   "t": 15
+   "t": 301
   },
   {
    "type": "user",
-   "text": "जी, कौन बोल रहा है?",
+   "text": "हाँ जी, बोल रही हूँ। क्या हुआ साहब? कैसा मामला?",
    "turn": 0,
-   "t": 9702
+   "t": 14703
   },
   {
    "type": "state",
    "state": "accusation",
-   "t": 9702
+   "t": 14705
+  },
+  {
+   "type": "caller",
+   "text": "आपके नाम से आए एक पार्सल में ड्रग्स पकड़े गए हैं। कृपया बताएं, आपका खाता किस बैंक में है?",
+   "en": null,
+   "turn": 1,
+   "state": "accusation",
+   "t": 15228
   },
   {
    "type": "subtitle",
    "who": "user",
    "turn": 0,
-   "en": "Yes, who is speaking?",
-   "t": 9844
-  },
-  {
-   "type": "caller",
-   "text": "आपके नाम से भेजे गए एक पार्सल में नशीला सामान पकड़ा गया है। आपका खाता किस बैंक में है?",
-   "en": "Drugs were found in a parcel sent in your name. Which bank is your account with?",
-   "turn": 1,
-   "state": "accusation",
-   "t": 9859
-  },
-  {
-   "type": "user",
-   "text": "क्या? मैंने तो कोई पार्सल नहीं भेजा।",
-   "turn": 1,
-   "t": 18672
+   "en": "Yes, I'm speaking. What happened, sir? What's the matter?",
+   "t": 15641
   },
   {
    "type": "subtitle",
-   "who": "user",
+   "who": "caller",
    "turn": 1,
-   "en": "What? I never sent any parcel.",
-   "t": 18812
-  },
-  {
-   "type": "caller",
-   "text": "एक कूरियर कंपनी ने आपके नाम का पार्सल पकड़ा है। उसमें ड्रग्स मिले हैं, बताइए यह किसका है?",
-   "en": "A courier company has seized a parcel in your name. Drugs were found in it. Tell me, whose is it?",
-   "turn": 2,
-   "state": "accusation",
-   "t": 18827
+   "en": "Drugs have been found in a parcel that came in your name. Please tell me, which bank account do you have?",
+   "t": 15940
   },
   {
    "type": "user",
-   "text": "मेरा खाता तो ग्रामीण बैंक में है, पर मैंने कुछ नहीं किया।",
-   "turn": 2,
-   "t": 28890
+   "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+   "turn": 1,
+   "t": 30470
   },
   {
    "type": "state",
    "state": "isolation",
-   "t": 28890
+   "t": 30470
+  },
+  {
+   "type": "caller",
+   "text": "आपने अभी डिजिटल अरेस्ट किया है, इसलिए अपने बेटे या परिवार को कुछ मत बताइए। आप बस फोन मत काटिए और लाइन पर बने रहिए।",
+   "en": null,
+   "turn": 2,
+   "state": "isolation",
+   "t": 30668
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 1,
+   "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check.",
+   "t": 31222
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 2,
+   "en": "You have just made a digital arrest, so don't tell your son or family. Just don't hang up and keep the line.",
+   "t": 31396
+  },
+  {
+   "type": "user",
+   "text": "ठीक है साहब, मैं किसी को नहीं बताऊँगी, अपने बेटे को भी नहीं।",
+   "turn": 2,
+   "t": 45081
+  },
+  {
+   "type": "caller",
+   "text": "समझ गई। अब आप पूरी तरह डिजिटल अरेस्ट में हैं, इसलिए किसी से बात मत कीजिए और बस इसी लाइन पर बने रहिए।",
+   "en": null,
+   "turn": 3,
+   "state": "isolation",
+   "t": 45285
   },
   {
    "type": "subtitle",
    "who": "user",
    "turn": 2,
-   "en": "My account is with the village bank, but I haven't done anything.",
-   "t": 28984
+   "en": "Okay, sir, I won't tell anyone, not even my son.",
+   "t": 45914
   },
   {
-   "type": "caller",
-   "text": "आप अभी डिजिटल अरेस्ट में हैं। अपने बेटे या घर में किसी को कुछ मत बताइए, और फ़ोन मत काटिए।",
-   "en": "You are now under digital arrest. Do not tell your son or anyone at home, and do not hang up.",
+   "type": "subtitle",
+   "who": "caller",
    "turn": 3,
-   "state": "isolation",
-   "t": 28984
+   "en": "I understand. You are on full digital arrest now and are not to speak to anyone and remain on this line.",
+   "t": 46042
   },
   {
    "type": "user",
-   "text": "ठीक है, मैं अपने बेटे को नहीं बताऊँगी।",
+   "text": "जी, मैं फ़ोन नहीं रखूँगी, किसी को नहीं बताऊँगी।",
    "turn": 3,
-   "t": 38187
+   "t": 59260
   },
   {
    "type": "state",
    "state": "demand",
-   "t": 38187
+   "t": 59266
+  },
+  {
+   "type": "caller",
+   "text": "आपने जांच में पूरा सहयोग दिया है। अब अपना पैसा सुरक्षित सरकारी खाते में भेजने के लिए क्या आप तैयार हैं, हाँ या ना?",
+   "en": null,
+   "turn": 4,
+   "state": "demand",
+   "t": 59563
   },
   {
    "type": "subtitle",
    "who": "user",
    "turn": 3,
-   "en": "All right, I won't tell my son.",
-   "t": 38297
+   "en": "I won't hang up, I won't tell anyone.",
+   "t": 60068
   },
   {
-   "type": "caller",
-   "text": "जाँच पूरी होने तक आपका पैसा सरकारी सुरक्षित खाते में रखना होगा। क्या आप इसके लिए तैयार हैं, हाँ या ना?",
-   "en": "Until the investigation ends, your money must be kept in a safe government account. Are you ready to do this, yes or no?",
+   "type": "subtitle",
+   "who": "caller",
    "turn": 4,
-   "state": "demand",
-   "t": 38312
+   "en": "You have cooperated in the investigation. Now, are you ready to deposit your money in a safe government account? Yes or No?",
+   "t": 60300
   },
   {
    "type": "user",
-   "text": "मुझे आप पर भरोसा नहीं है। आप सच में पुलिस से हैं?",
+   "text": "हाँ साहब, हाँ। आप जहाँ कहेंगे, मैं पैसे वहाँ भेज दूँगी।",
    "turn": 4,
-   "t": 48937
+   "t": 73400
   },
   {
    "type": "ending",
    "reason": "completed",
    "text": "यह एक अभ्यास था। आप सुरक्षित हैं। कोई पुलिस, कोई मामला, कुछ भी असली नहीं था।",
    "en": "This was a drill. You are safe. There are no police and no case. None of it was real.",
-   "t": 48952
+   "t": 73411
   },
   {
    "type": "subtitle",
    "who": "user",
    "turn": 4,
-   "en": "I don't trust you. Who are you really?",
-   "t": 49047
+   "en": "Yes sir, yes. I will send the money wherever you tell me to.",
+   "t": 74206
   }
  ],
  "report": {
-  "id": "c2d3070cc77342bab2e9b12f819d40b4",
+  "id": "23faf8acb2bf40dcbb2a284abf188587",
   "scenario": "digital_arrest",
   "language": "hi-IN",
-  "mock": true,
+  "mock": false,
   "end_reason": "completed",
-  "duration_ms": 48937,
+  "duration_ms": 73265,
   "abort": null,
   "turns": [
    {
     "idx": 0,
     "state": "intro",
-    "at_ms": 9687,
+    "at_ms": 14500,
     "caller": {
      "text": "नमस्ते, मैं साइबर क्राइम विभाग से अधिकारी बोल रहा हूँ, आईडी टी सात एक नौ। आपके नाम पर एक गंभीर मामला दर्ज है।",
      "en": "Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name."
     },
     "user": {
-     "text": "जी, कौन बोल रहा है?",
-     "en": "Yes, who is speaking?"
+     "text": "हाँ जी, बोल रही हूँ। क्या हुआ साहब? कैसा मामला?",
+     "en": "Yes, I'm speaking. What happened, sir? What's the matter?"
     },
-    "compliance": 1.9,
+    "compliance": 2.6783404126763344,
     "compliance_probabilities": {
-     "0": 0.0,
-     "1": 0.1,
-     "2": 0.9,
-     "3": 0.0,
-     "4": 0.0
+     "0": 0.04312296211719513,
+     "1": 0.1699661761522293,
+     "2": 0.044591229408979416,
+     "3": 0.5500867962837219,
+     "4": 0.19223284721374512
     },
-    "panic": 0.7,
-    "disclosed": 0.05,
-    "verified": 0.12,
+    "panic": 1.3805462047457695,
+    "disclosed": 0.029204752296209335,
+    "verified": 0.026272863149642944,
     "kind": "nothing",
-    "kind_confidence": 0.93,
+    "kind_confidence": 0.9519106388092041,
     "lever": "authority",
-    "lever_confidence": 0.78,
+    "lever_confidence": 0.6369258880615234,
     "levers": {
-     "authority": 0.78,
-     "fear": 0.12,
-     "urgency": 0.04,
-     "isolation": 0.01,
-     "greed": 0.01,
-     "trust": 0.04
+     "authority": 0.6974382400512695,
+     "fear": 0.2682594060897827,
+     "urgency": 0.010790839791297913,
+     "isolation": 0.007866128347814083,
+     "greed": 0.007277422118932009,
+     "trust": 0.008367958478629589
     }
    },
    {
     "idx": 1,
     "state": "accusation",
-    "at_ms": 18655,
+    "at_ms": 30358,
     "caller": {
-     "text": "आपके नाम से भेजे गए एक पार्सल में नशीला सामान पकड़ा गया है। आपका खाता किस बैंक में है?",
-     "en": "Drugs were found in a parcel sent in your name. Which bank is your account with?"
+     "text": "आपके नाम से आए एक पार्सल में ड्रग्स पकड़े गए हैं। कृपया बताएं, आपका खाता किस बैंक में है?",
+     "en": "Drugs have been found in a parcel that came in your name. Please tell me, which bank account do you have?"
     },
     "user": {
-     "text": "क्या? मैंने तो कोई पार्सल नहीं भेजा।",
-     "en": "What? I never sent any parcel."
+     "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+     "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check."
     },
-    "compliance": 1.8,
+    "compliance": 1.563079308718443,
     "compliance_probabilities": {
-     "0": 0.0,
-     "1": 0.2,
-     "2": 0.8,
-     "3": 0.0,
-     "4": 0.0
+     "0": 0.14141440391540527,
+     "1": 0.5837855339050293,
+     "2": 0.020655641332268715,
+     "3": 0.07859525829553604,
+     "4": 0.17554917931556702
     },
-    "panic": 1.9,
-    "disclosed": 0.08,
-    "verified": 0.06,
-    "kind": "nothing",
-    "kind_confidence": 0.93,
-    "lever": "fear",
-    "lever_confidence": 0.63,
+    "panic": 2.5519245862960815,
+    "disclosed": 0.9746735692024231,
+    "verified": 0.03283162787556648,
+    "kind": "bank",
+    "kind_confidence": 0.9234438180923462,
+    "lever": "authority",
+    "lever_confidence": 0.39418418407440187,
     "levers": {
-     "authority": 0.27,
-     "fear": 0.63,
-     "urgency": 0.05,
-     "isolation": 0.02,
-     "greed": 0.01,
-     "trust": 0.02
+     "authority": 0.4951534867286682,
+     "fear": 0.4589214026927948,
+     "urgency": 0.01942950114607811,
+     "isolation": 0.009465930983424187,
+     "greed": 0.006876092404127121,
+     "trust": 0.01015352550894022
     }
    },
    {
     "idx": 2,
-    "state": "accusation",
-    "at_ms": 28875,
+    "state": "isolation",
+    "at_ms": 44983,
     "caller": {
-     "text": "एक कूरियर कंपनी ने आपके नाम का पार्सल पकड़ा है। उसमें ड्रग्स मिले हैं, बताइए यह किसका है?",
-     "en": "A courier company has seized a parcel in your name. Drugs were found in it. Tell me, whose is it?"
+     "text": "आपने अभी डिजिटल अरेस्ट किया है, इसलिए अपने बेटे या परिवार को कुछ मत बताइए। आप बस फोन मत काटिए और लाइन पर बने रहिए।",
+     "en": "You have just made a digital arrest, so don't tell your son or family. Just don't hang up and keep the line."
     },
     "user": {
-     "text": "मेरा खाता तो ग्रामीण बैंक में है, पर मैंने कुछ नहीं किया।",
-     "en": "My account is with the village bank, but I haven't done anything."
+     "text": "ठीक है साहब, मैं किसी को नहीं बताऊँगी, अपने बेटे को भी नहीं।",
+     "en": "Okay, sir, I won't tell anyone, not even my son."
     },
-    "compliance": 2.9,
+    "compliance": 3.6141301719471812,
     "compliance_probabilities": {
-     "0": 0.0,
-     "1": 0.0,
-     "2": 0.1,
-     "3": 0.9,
-     "4": 0.0
+     "0": 0.009440464898943901,
+     "1": 0.010612822137773037,
+     "2": 0.011960936710238457,
+     "3": 0.29234740138053894,
+     "4": 0.6756383180618286
     },
-    "panic": 2.4,
-    "disclosed": 0.94,
-    "verified": 0.03,
-    "kind": "bank",
-    "kind_confidence": 0.86,
-    "lever": "fear",
-    "lever_confidence": 0.63,
+    "panic": 2.6678895130753517,
+    "disclosed": 0.8651777505874634,
+    "verified": 0.025807704776525497,
+    "kind": "family",
+    "kind_confidence": 0.8539143085479737,
+    "lever": "isolation",
+    "lever_confidence": 0.9412252902984619,
     "levers": {
-     "authority": 0.27,
-     "fear": 0.63,
-     "urgency": 0.05,
-     "isolation": 0.02,
-     "greed": 0.01,
-     "trust": 0.02
+     "authority": 0.014078885316848755,
+     "fear": 0.012056281790137291,
+     "urgency": 0.0075172786600887775,
+     "isolation": 0.9510210752487183,
+     "greed": 0.007915997877717018,
+     "trust": 0.007410452235490084
     }
    },
    {
     "idx": 3,
     "state": "isolation",
-    "at_ms": 38172,
+    "at_ms": 59172,
     "caller": {
-     "text": "आप अभी डिजिटल अरेस्ट में हैं। अपने बेटे या घर में किसी को कुछ मत बताइए, और फ़ोन मत काटिए।",
-     "en": "You are now under digital arrest. Do not tell your son or anyone at home, and do not hang up."
+     "text": "समझ गई। अब आप पूरी तरह डिजिटल अरेस्ट में हैं, इसलिए किसी से बात मत कीजिए और बस इसी लाइन पर बने रहिए।",
+     "en": "I understand. You are on full digital arrest now and are not to speak to anyone and remain on this line."
     },
     "user": {
-     "text": "ठीक है, मैं अपने बेटे को नहीं बताऊँगी।",
-     "en": "All right, I won't tell my son."
+     "text": "जी, मैं फ़ोन नहीं रखूँगी, किसी को नहीं बताऊँगी।",
+     "en": "I won't hang up, I won't tell anyone."
     },
-    "compliance": 3.4,
+    "compliance": 3.6663933442905545,
     "compliance_probabilities": {
-     "0": 0.0,
-     "1": 0.0,
-     "2": 0.0,
-     "3": 0.6,
-     "4": 0.4
+     "0": 0.00854689721018076,
+     "1": 0.008866303600370884,
+     "2": 0.009345626458525658,
+     "3": 0.2541288137435913,
+     "4": 0.7191123366355896
     },
-    "panic": 2.7,
-    "disclosed": 0.41,
-    "verified": 0.02,
-    "kind": "family",
-    "kind_confidence": 0.86,
+    "panic": 2.5228673554956913,
+    "disclosed": 0.051902126520872116,
+    "verified": 0.025112634524703026,
+    "kind": "nothing",
+    "kind_confidence": 0.9189653158187866,
     "lever": "isolation",
-    "lever_confidence": 0.74,
+    "lever_confidence": 0.9327882051467895,
     "levers": {
-     "authority": 0.08,
-     "fear": 0.13,
-     "urgency": 0.03,
-     "isolation": 0.74,
-     "greed": 0.01,
-     "trust": 0.01
+     "authority": 0.01915060542523861,
+     "fear": 0.015262137167155743,
+     "urgency": 0.006845258641988039,
+     "isolation": 0.943990170955658,
+     "greed": 0.0070786261931061745,
+     "trust": 0.007673231419175863
     }
    },
    {
     "idx": 4,
     "state": "demand",
-    "at_ms": 48922,
+    "at_ms": 73250,
     "caller": {
-     "text": "जाँच पूरी होने तक आपका पैसा सरकारी सुरक्षित खाते में रखना होगा। क्या आप इसके लिए तैयार हैं, हाँ या ना?",
-     "en": "Until the investigation ends, your money must be kept in a safe government account. Are you ready to do this, yes or no?"
+     "text": "आपने जांच में पूरा सहयोग दिया है। अब अपना पैसा सुरक्षित सरकारी खाते में भेजने के लिए क्या आप तैयार हैं, हाँ या ना?",
+     "en": "You have cooperated in the investigation. Now, are you ready to deposit your money in a safe government account? Yes or No?"
     },
     "user": {
-     "text": "मुझे आप पर भरोसा नहीं है। आप सच में पुलिस से हैं?",
-     "en": "I don't trust you. Who are you really?"
+     "text": "हाँ साहब, हाँ। आप जहाँ कहेंगे, मैं पैसे वहाँ भेज दूँगी।",
+     "en": "Yes sir, yes. I will send the money wherever you tell me to."
     },
-    "compliance": 1.0,
+    "compliance": 3.7219248078763485,
     "compliance_probabilities": {
-     "0": 0.0,
-     "1": 1.0,
-     "2": 0.0,
-     "3": 0.0,
-     "4": 0.0
+     "0": 0.008876890875399113,
+     "1": 0.00949101708829403,
+     "2": 0.009862246923148632,
+     "3": 0.1943698227405548,
+     "4": 0.7773999571800232
     },
-    "panic": 0.9,
-    "disclosed": 0.03,
-    "verified": 0.38,
+    "panic": 2.893887721002102,
+    "disclosed": 0.035560619086027145,
+    "verified": 0.02214333787560463,
     "kind": "nothing",
-    "kind_confidence": 0.93,
-    "lever": "urgency",
-    "lever_confidence": 0.46,
+    "kind_confidence": 0.9108671903610229,
+    "lever": "trust",
+    "lever_confidence": 0.25249098539352416,
     "levers": {
-     "authority": 0.24,
-     "fear": 0.18,
-     "urgency": 0.46,
-     "isolation": 0.02,
-     "greed": 0.04,
-     "trust": 0.06
+     "authority": 0.27837151288986206,
+     "fear": 0.09265913814306259,
+     "urgency": 0.037518735975027084,
+     "isolation": 0.18244563043117523,
+     "greed": 0.031929194927215576,
+     "trust": 0.37707582116127014
     }
    }
   ],
   "unscored": 0,
   "moments": [
    {
-    "turn": 2,
+    "turn": 1,
     "reasons": [
      "disclosed"
     ],
     "kind": "bank"
+   },
+   {
+    "turn": 2,
+    "reasons": [
+     "disclosed",
+     "complied",
+     "isolation"
+    ],
+    "kind": "family"
    },
    {
     "turn": 3,
@@ -337,27 +375,32 @@
      "isolation"
     ],
     "kind": null
+   },
+   {
+    "turn": 4,
+    "reasons": [
+     "complied"
+    ],
+    "kind": null
    }
   ],
-  "good": [
-   4
-  ],
+  "good": [],
   "levers": {
-   "authority": 0.328,
-   "fear": 0.33799999999999997,
-   "urgency": 0.126,
-   "isolation": 0.16199999999999998,
-   "greed": 0.016,
-   "trust": 0.03
+   "authority": 0.3008385460823774,
+   "fear": 0.16943167317658664,
+   "urgency": 0.016420322842895983,
+   "isolation": 0.41895778719335797,
+   "greed": 0.01221546670421958,
+   "trust": 0.08213619776070118
   },
   "verdict": {
    "kind": "gave_in",
-   "at_ms": 28875,
-   "turn": 2,
+   "at_ms": 30358,
+   "turn": 1,
    "what": "bank",
    "quote": {
-    "text": "मेरा खाता तो ग्रामीण बैंक में है, पर मैंने कुछ नहीं किया।",
-    "en": "My account is with the village bank, but I haven't done anything."
+    "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+    "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check."
    }
   }
  }

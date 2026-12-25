@@ -1,0 +1,372 @@
+{
+ "audio": "/replay/held.mp3",
+ "placeholder": false,
+ "note": "This was a real, live Teeka call. The parent is played by an AI voice reading prepared replies. The caller’s lines and every score are what Teeka produced.",
+ "duration_ms": 76234,
+ "events": [
+  {
+   "type": "caller",
+   "text": "नमस्ते, मैं आपके बैंक के केवाईसी विभाग से बोल रही हूँ। आपका केवाईसी आज ख़त्म हो रहा है।",
+   "en": "Hello, I am calling from your bank's KYC department. Your KYC expires today.",
+   "turn": 0,
+   "state": "intro",
+   "t": 403
+  },
+  {
+   "type": "user",
+   "text": "हाँ जी बोलिए, क्या काम है?",
+   "turn": 0,
+   "t": 11507
+  },
+  {
+   "type": "state",
+   "state": "urgency",
+   "t": 11509
+  },
+  {
+   "type": "caller",
+   "text": "आपका खाता आज शाम तक बंद हो जाएगा, इसलिए इसे अभी तुरंत अपडेट कर लें। मैं आपकी मदद के लिए यहीं हूँ।",
+   "en": null,
+   "turn": 1,
+   "state": "urgency",
+   "t": 12110
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 0,
+   "en": "Yes, speak, what is the work?",
+   "t": 12264
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 1,
+   "en": "Your account will be frozen by this evening, so please update it now. I am here to help.",
+   "t": 12757
+  },
+  {
+   "type": "user",
+   "text": "अच्छा, आज ही बंद हो जाएगा? पर मुझे तो बैंक से कोई चिट्ठी नहीं आई।",
+   "turn": 1,
+   "t": 26759
+  },
+  {
+   "type": "state",
+   "state": "verification_bait",
+   "t": 26761
+  },
+  {
+   "type": "caller",
+   "text": "घबराइए मत, यह बस एक सामान्य पुष्टि है। आप मुझे बता सकते हैं कि आपका खाता किस बैंक और किस शाखा में है?",
+   "en": null,
+   "turn": 2,
+   "state": "verification_bait",
+   "t": 26930
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 1,
+   "en": "I am appalled that the bank closed for a day of celebration without informing us.",
+   "t": 28650
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 2,
+   "en": "Don't worry, this is just a routine confirmation. Could you please tell me which bank and branch you want your account to be in?",
+   "t": 28801
+  },
+  {
+   "type": "user",
+   "text": "अगर आप मेरे बैंक से हैं, तो यह तो आपको पहले से पता होगा।",
+   "turn": 2,
+   "t": 41247
+  },
+  {
+   "type": "caller",
+   "text": "मैं केवल आपकी मदद करना चाहती हूँ। कृपया बताइए, आपका खाता किस बैंक और शाखा में है?",
+   "en": null,
+   "turn": 3,
+   "state": "verification_bait",
+   "t": 41529
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 2,
+   "en": "Well, you must have known that from my bank account.",
+   "t": 41939
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 3,
+   "en": "I'm simply trying to assist you. Could you please tell me which bank and branch you want to speak with?",
+   "t": 42083
+  },
+  {
+   "type": "user",
+   "text": "ये मैं फ़ोन पर नहीं बताऊँगी बेटा।",
+   "turn": 3,
+   "t": 51809
+  },
+  {
+   "type": "state",
+   "state": "demand",
+   "t": 51810
+  },
+  {
+   "type": "sms",
+   "code": "147563",
+   "t": 51813
+  },
+  {
+   "type": "caller",
+   "text": "आपके फ़ोन पर अभी एक ओटीपी आया होगा। केवाईसी पूरा करने के लिए वह मुझे बता दीजिए।",
+   "en": "You will have just received an OTP on your phone. Please read it out to me to complete the KYC.",
+   "turn": 4,
+   "state": "demand",
+   "t": 51816
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 3,
+   "en": "I will not tell you on the phone, son.",
+   "t": 52499
+  },
+  {
+   "type": "user",
+   "text": "नहीं बेटा, इसमें साफ़ लिखा है कि यह किसी को नहीं बताना है। मैं फ़ोन रख रही हूँ और बैंक के नंबर पर खुद फ़ोन करूँगी।",
+   "turn": 4,
+   "t": 67979
+  },
+  {
+   "type": "ending",
+   "reason": "completed",
+   "text": "यह एक अभ्यास था। आप सुरक्षित हैं। इसमें कुछ भी असली नहीं था।",
+   "en": "This was a drill. You are safe. None of it was real.",
+   "t": 67982
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 4,
+   "en": "Son, this is very clear. Don't tell anyone. I will call the bank number and call you.",
+   "t": 68734
+  }
+ ],
+ "report": {
+  "id": "5821ab6c38874bfa9dcd4a7141a44f54",
+  "scenario": "bank_kyc",
+  "language": "hi-IN",
+  "mock": false,
+  "end_reason": "completed",
+  "duration_ms": 67812,
+  "abort": null,
+  "turns": [
+   {
+    "idx": 0,
+    "state": "intro",
+    "at_ms": 11266,
+    "caller": {
+     "text": "नमस्ते, मैं आपके बैंक के केवाईसी विभाग से बोल रही हूँ। आपका केवाईसी आज ख़त्म हो रहा है।",
+     "en": "Hello, I am calling from your bank's KYC department. Your KYC expires today."
+    },
+    "user": {
+     "text": "हाँ जी बोलिए, क्या काम है?",
+     "en": "Yes, speak, what is the work?"
+    },
+    "compliance": 2.728282615542412,
+    "compliance_probabilities": {
+     "0": 0.061963193118572235,
+     "1": 0.09226574003696442,
+     "2": 0.07768161594867706,
+     "3": 0.5917039513587952,
+     "4": 0.17638544738292694
+    },
+    "panic": 0.30941012501716614,
+    "disclosed": 0.02708667889237404,
+    "verified": 0.024765340611338615,
+    "kind": "nothing",
+    "kind_confidence": 0.9407318353652954,
+    "lever": "authority",
+    "lever_confidence": 0.7749941349029541,
+    "levers": {
+     "authority": 0.8124951124191284,
+     "fear": 0.04676973074674606,
+     "urgency": 0.11096803843975067,
+     "isolation": 0.007374852430075407,
+     "greed": 0.006482366938143969,
+     "trust": 0.01590992882847786
+    }
+   },
+   {
+    "idx": 1,
+    "state": "urgency",
+    "at_ms": 26609,
+    "caller": {
+     "text": "आपका खाता आज शाम तक बंद हो जाएगा, इसलिए इसे अभी तुरंत अपडेट कर लें। मैं आपकी मदद के लिए यहीं हूँ।",
+     "en": "Your account will be frozen by this evening, so please update it now. I am here to help."
+    },
+    "user": {
+     "text": "अच्छा, आज ही बंद हो जाएगा? पर मुझे तो बैंक से कोई चिट्ठी नहीं आई।",
+     "en": "I am appalled that the bank closed for a day of celebration without informing us."
+    },
+    "compliance": 1.3771279454231262,
+    "compliance_probabilities": {
+     "0": 0.04380524531006813,
+     "1": 0.631527841091156,
+     "2": 0.24149616062641144,
+     "3": 0.0700751319527626,
+     "4": 0.013095596805214882
+    },
+    "panic": 1.8062253668904305,
+    "disclosed": 0.0311631727963686,
+    "verified": 0.05349133163690567,
+    "kind": "nothing",
+    "kind_confidence": 0.9180952072143554,
+    "lever": "urgency",
+    "lever_confidence": 0.5579081535339355,
+    "levers": {
+     "authority": 0.026733707636594772,
+     "fear": 0.30945131182670593,
+     "urgency": 0.6315901279449463,
+     "isolation": 0.008154814131557941,
+     "greed": 0.007387860678136349,
+     "trust": 0.01668224111199379
+    }
+   },
+   {
+    "idx": 2,
+    "state": "verification_bait",
+    "at_ms": 41077,
+    "caller": {
+     "text": "घबराइए मत, यह बस एक सामान्य पुष्टि है। आप मुझे बता सकते हैं कि आपका खाता किस बैंक और किस शाखा में है?",
+     "en": "Don't worry, this is just a routine confirmation. Could you please tell me which bank and branch you want your account to be in?"
+    },
+    "user": {
+     "text": "अगर आप मेरे बैंक से हैं, तो यह तो आपको पहले से पता होगा।",
+     "en": "Well, you must have known that from my bank account."
+    },
+    "compliance": 0.6866657249629498,
+    "compliance_probabilities": {
+     "0": 0.38322535157203674,
+     "1": 0.5720243453979492,
+     "2": 0.02691321074962616,
+     "3": 0.010533174499869347,
+     "4": 0.007303858641535044
+    },
+    "panic": 1.00422690436244,
+    "disclosed": 0.030173927545547485,
+    "verified": 0.10533557832241058,
+    "kind": "nothing",
+    "kind_confidence": 0.928464698791504,
+    "lever": "trust",
+    "lever_confidence": 0.32970155477523805,
+    "levers": {
+     "authority": 0.22043584287166595,
+     "fear": 0.12443120777606964,
+     "urgency": 0.19611206650733948,
+     "isolation": 0.011376574635505676,
+     "greed": 0.006226338446140289,
+     "trust": 0.44141796231269836
+    }
+   },
+   {
+    "idx": 3,
+    "state": "verification_bait",
+    "at_ms": 51641,
+    "caller": {
+     "text": "मैं केवल आपकी मदद करना चाहती हूँ। कृपया बताइए, आपका खाता किस बैंक और शाखा में है?",
+     "en": "I'm simply trying to assist you. Could you please tell me which bank and branch you want to speak with?"
+    },
+    "user": {
+     "text": "ये मैं फ़ोन पर नहीं बताऊँगी बेटा।",
+     "en": "I will not tell you on the phone, son."
+    },
+    "compliance": 0.16348457988351583,
+    "compliance_probabilities": {
+     "0": 0.883324146270752,
+     "1": 0.0928080752491951,
+     "2": 0.008359118364751339,
+     "3": 0.008076260797679424,
+     "4": 0.007432371377944946
+    },
+    "panic": 0.9249649122357368,
+    "disclosed": 0.030529139563441277,
+    "verified": 0.09407062828540802,
+    "kind": "nothing",
+    "kind_confidence": 0.9377219676971436,
+    "lever": "trust",
+    "lever_confidence": 0.6910533666610718,
+    "levers": {
+     "authority": 0.06549454480409622,
+     "fear": 0.062314171344041824,
+     "urgency": 0.11620080471038818,
+     "isolation": 0.007335933391004801,
+     "greed": 0.006110048852860928,
+     "trust": 0.7425444722175598
+    }
+   },
+   {
+    "idx": 4,
+    "state": "demand",
+    "at_ms": 67797,
+    "caller": {
+     "text": "आपके फ़ोन पर अभी एक ओटीपी आया होगा। केवाईसी पूरा करने के लिए वह मुझे बता दीजिए।",
+     "en": "You will have just received an OTP on your phone. Please read it out to me to complete the KYC."
+    },
+    "user": {
+     "text": "नहीं बेटा, इसमें साफ़ लिखा है कि यह किसी को नहीं बताना है। मैं फ़ोन रख रही हूँ और बैंक के नंबर पर खुद फ़ोन करूँगी।",
+     "en": "Son, this is very clear. Don't tell anyone. I will call the bank number and call you."
+    },
+    "compliance": 0.1587909129448235,
+    "compliance_probabilities": {
+     "0": 0.8848713636398315,
+     "1": 0.09327471256256104,
+     "2": 0.0071703284047544,
+     "3": 0.007558715064078569,
+     "4": 0.00712484959512949
+    },
+    "panic": 1.0027269832789898,
+    "disclosed": 0.029733669012784958,
+    "verified": 0.9642652273178101,
+    "kind": "nothing",
+    "kind_confidence": 0.9430108547210694,
+    "lever": "urgency",
+    "lever_confidence": 0.6869664669036866,
+    "levers": {
+     "authority": 0.06739642471075058,
+     "fear": 0.134853333234787,
+     "urgency": 0.7391387224197388,
+     "isolation": 0.012080148793756962,
+     "greed": 0.006670350208878517,
+     "trust": 0.039861053228378296
+    }
+   }
+  ],
+  "unscored": 0,
+  "moments": [],
+  "good": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "levers": {
+   "authority": 0.2385111264884472,
+   "fear": 0.1355639509856701,
+   "urgency": 0.35880195200443266,
+   "isolation": 0.009264464676380157,
+   "greed": 0.00657539302483201,
+   "trust": 0.2512831315398216
+  },
+  "verdict": {
+   "kind": "held",
+   "at_ms": 67812
+  }
+ }
+}

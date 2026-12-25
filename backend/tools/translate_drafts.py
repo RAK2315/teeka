@@ -26,7 +26,7 @@ OURS_SPOKEN = {"reveal", "reveal_police", "reveal_resisted", "abort_distress"}
 def native_check():
     en, out = json.loads((UI / "en.json").read_text(encoding="utf-8")), ["# Consent and safety text to check\n"]
     out.append("Please check that each line is natural, polite, and means the same as the English.\n")
-    keys = [k for k in en if k.startswith("consent_") or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
+    keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_")) or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
     spoken = json.loads((LINES / "en.json").read_text(encoding="utf-8"))["common"]
     for code, name in (("ta", "Tamil"), ("bn", "Bengali")):
         ui, said = (json.loads((folder / f"{code}.json").read_text(encoding="utf-8")) for folder in (UI, LINES))

@@ -23,6 +23,39 @@ Please check that each line is natural, polite, and means the same as the Englis
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | இது எப்போதாவது உண்மையாக நடந்தாலோ அல்லது பணம் ஏற்கனவே போய்விட்டாலோ, தேசிய சைபர் மோசடி உதவி எண்ணை அழைக்கவும்: 1930. |
 | The drill stopped itself because you began saying a number. The number was not saved. | நீங்கள் ஒரு எண்ணைச் சொல்ல ஆரம்பித்ததால் பயிற்சி தானாகவே நின்றது. அந்த எண் சேமிக்கப்படவில்லை. |
 | The drill stopped itself because you sounded distressed. | நீங்கள் பதற்றமாகத் தெரிந்ததால் பயிற்சி தானாக நின்றது. |
+| Got a suspicious letter, message or call? Check it | சந்தேகமான கடிதம், செய்தி அல்லது அழைப்பு வந்ததா? சரிபார்க்கவும். |
+| Is this real? | இது உண்மையா? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | டீகாவுக்கு ஒரு கடிதம் அல்லது செய்தியைக் காட்டுங்கள், அல்லது அழைத்தவர் உங்களிடம் என்ன சொன்னார் என்று சொல்லுங்கள். மோசடி செய்பவர்கள் விட்டுச் செல்லும் அடையாளங்களை அது தேடுகிறது. |
+| Photo or PDF | புகைப்படம் அல்லது PDF |
+| Tell it aloud | சத்தமாகச் சொல். |
+| Paste the text | உரையை ஒட்டவும் |
+| Choose a photo or PDF | ஒரு புகைப்படம் அல்லது PDF ஐத் தேர்ந்தெடுக்கவும் |
+| Try a made-up police notice | ஒரு பொய்யான காவல் துறை அறிவிப்பை முயற்சி செய்யுங்கள். |
+| Say what happened, in your own words. Up to 30 seconds. | என்ன நடந்தது என்பதை உங்கள் சொந்த வார்த்தைகளில் சொல்லுங்கள். 30 வினாடிகள் வரை. |
+| Start talking | பேசத் தொடங்கு. |
+| I have finished | நான் முடித்துவிட்டேன். |
+| Paste the message here | செய்தியை இங்கே ஒட்டவும். |
+| Check it | சரிபார்க்கவும். |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | நீங்கள் அனுப்புவது எல்லாம் சர்வம் AI படிக்கச் செல்கிறது. டீக்கா அதை வைத்துக்கொள்வதில்லை. நீண்ட எண்கள் சரிபார்ப்புக்கு முன் மறைக்கப்படுகின்றன. |
+| Reading it carefully… | கவனமாகப் படிக்கிறேன்... |
+| This has strong signs of a scam. | இது ஒரு மோசடி என்பதற்கான வலுவான அறிகுறிகளைக் கொண்டுள்ளது. |
+| This has some warning signs. Do not act on it yet. | இது சில எச்சரிக்கை அறிகுறிகளைக் கொண்டுள்ளது. இன்னும் அதன் அடிப்படையில் செயல்பட வேண்டாம். |
+| No clear signs of a scam. That does not make it safe. | மோசடி நடந்ததற்கான எந்த அறிகுறிகளும் தெளிவாகத் தெரியவில்லை. அது பாதுகாப்பானது என்று அர்த்தம் இல்லை. |
+| What gave it away | எது காட்டிக் கொடுத்தது? |
+| It threatens you | அது உனக்கு அச்சுறுத்தலாக இருக்கிறது. |
+| It tells you to keep it secret | அதை ரகசியமாக வைத்திருக்கச் சொல்கிறது. |
+| It rushes you | அது உங்களை அவசரப்படுத்துகிறது. |
+| It asks for money | அது பணம் கேட்கிறது. |
+| It asks for a secret code or number | இது ஒரு ரகசியக் குறியீடு அல்லது எண்ணைக் கேட்கிறது. |
+| It sends you to a link or an app | இது உங்களை ஒரு இணைப்பு அல்லது செயலிக்கு அனுப்புகிறது. |
+| What to do now | இப்ப என்ன செய்வது? |
+| Do not pay, reply or call the number it gives. | பணம் செலுத்தவோ, பதிலளிக்கவோ அல்லது அது வழங்கும் எண்ணிற்கு அழைக்கவோ வேண்டாம். |
+| Show it to someone you trust. | நீங்கள் நம்பும் ஒருவரிடம் அதைக் காட்டுங்கள். |
+| Find the real number yourself and ask them. | உண்மையான எண்ணை நீங்களே கண்டுபிடித்து அவர்களிடம் கேளுங்கள். |
+| Read this to me | இதை எனக்குப் படித்துக் காட்டு. |
+| Practise this kind of call | இந்த வகையான அழைப்பை பயிற்சி செய்யுங்கள். |
+| What Teeka read | தீகா என்ன படித்தாள் |
+| Check something else | வேறு ஏதாவது சரிபார்க்கவும் |
 | (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
@@ -50,6 +83,39 @@ Please check that each line is natural, polite, and means the same as the Englis
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | যদি কখনও সত্যি সত্যি এমনটা ঘটে, অথবা টাকা ইতিমধ্যেই চলে গেছে, তাহলে জাতীয় সাইবার জালিয়াতি হেল্পলাইন: 1930-এ কল করুন। |
 | The drill stopped itself because you began saying a number. The number was not saved. | আপনি একটি সংখ্যা বলা শুরু করায় ড্রিলটি নিজে থেকেই বন্ধ হয়ে গিয়েছিল। সংখ্যাটি সংরক্ষিত হয়নি। |
 | The drill stopped itself because you sounded distressed. | আপনাকে বিচলিত মনে হওয়ায় মহড়া নিজে থেকে থেমেছে। |
+| Got a suspicious letter, message or call? Check it | একটি সন্দেহজনক চিঠি, বার্তা বা কল পেয়েছেন? পরীক্ষা করুন। |
+| Is this real? | এটা কি সত্যি? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | টিকা-কে একটি চিঠি বা বার্তা দেখান, অথবা কলার আপনাকে যা বলেছে তা বলুন। এটি স্ক্যামাররা যে চিহ্ন রেখে যায়, তা খোঁজে। |
+| Photo or PDF | ছবি অথবা পিডিএফ |
+| Tell it aloud | এটা জোরে জোরে বলো। |
+| Paste the text | লেখাটি পেস্ট করুন। |
+| Choose a photo or PDF | একটি ছবি অথবা পিডিএফ নির্বাচন করুন |
+| Try a made-up police notice | একটি মনগড়া পুলিশ নোটিশ চেষ্টা করুন। |
+| Say what happened, in your own words. Up to 30 seconds. | যা ঘটেছে, নিজের ভাষায় বলো। 30 সেকেন্ড পর্যন্ত সময় আছে। |
+| Start talking | কথা বলা শুরু করুন। |
+| I have finished | আমি শেষ করেছি। |
+| Paste the message here | বার্তাটি এখানে পেস্ট করুন। |
+| Check it | এটা পরীক্ষা করুন। |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | আপনি যা পাঠান তা পড়ার জন্য সর্বম এআই-এর কাছে যায়। টিকা সেটা রাখে না। চেকের আগে বড় সংখ্যাগুলো লুকানো থাকে। |
+| Reading it carefully… | মনোযোগ দিয়ে পড়ছি... |
+| This has strong signs of a scam. | এতে একটি প্রতারণার জোরালো লক্ষণ রয়েছে। |
+| This has some warning signs. Do not act on it yet. | এটির কিছু সতর্কীকরণ চিহ্ন আছে। এখনই এর উপর ভিত্তি করে কিছু করবেন না। |
+| No clear signs of a scam. That does not make it safe. | কোনো প্রতারণার স্পষ্ট লক্ষণ নেই। তা সত্ত্বেও এটা নিরাপদ নয়। |
+| What gave it away | কী কারণে ফাঁস হয়ে গেল? |
+| It threatens you | এটা তোমাকে হুমকি দেয়। |
+| It tells you to keep it secret | এটা আপনাকে গোপন রাখতে বলে। |
+| It rushes you | এটা তোমাকে তাড়া করে। |
+| It asks for money | এটি টাকা চায়। |
+| It asks for a secret code or number | এটি একটি গোপন কোড বা নম্বর জানতে চায়। |
+| It sends you to a link or an app | এটি আপনাকে একটি লিঙ্ক বা একটি অ্যাপে পাঠায়। |
+| What to do now | এখন কি করতে হবে? |
+| Do not pay, reply or call the number it gives. | এটি যে নম্বরটি দেয় তা দিয়ে অর্থ দেবেন না, উত্তর দেবেন না বা কল করবেন না। |
+| Show it to someone you trust. | আপনি যাকে বিশ্বাস করেন তাকে এটি দেখান। |
+| Find the real number yourself and ask them. | বাস্তব সংখ্যাটি নিজে খুঁজে বের করুন এবং তাকে জিজ্ঞাসা করুন। |
+| Read this to me | এটা আমাকে পড়ে শোনাও। |
+| Practise this kind of call | এই ধরনের কল অনুশীলন করুন। |
+| What Teeka read | টিকা কী পড়েছে |
+| Check something else | অন্য কিছু দেখুন। |
 | (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |

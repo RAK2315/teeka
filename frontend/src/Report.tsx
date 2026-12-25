@@ -10,8 +10,8 @@ const isScored = (turn: Turn): turn is ScoredTurn => turn.compliance !== null
 /** A probability as a percentage, never rounded up to certainty or down to nothing. */
 const percent = (p: number) => (p > 0.99 ? '>99%' : p < 0.01 ? '<1%' : `${Math.round(p * 100)}%`)
 
-export default function ReportPage({ t, english, onEnglish, report, replay, onAgain }: {
-  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; replay: boolean; onAgain(): void
+export default function ReportPage({ t, english, onEnglish, report, replay, note, onAgain }: {
+  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; replay: boolean; note?: string; onAgain(): void
 }) {
   const scored = report.turns.filter(isScored)
   const [selected, setSelected] = useState(report.moments[0]?.turn ?? scored[0]?.idx ?? 0)
@@ -136,6 +136,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, onAg
         )}
         {error && <p role="alert">{t('connect_error')}</p>}
       </footer>
+      {note && <p lang="en" className="mt-8 text-base text-quiet">{note}</p>}
       {report.mock && <p className="mt-8 text-base text-quiet">{t('mock_note')}</p>}
     </main>
   )
