@@ -273,6 +273,8 @@ class Drill:
         return self._end(reason, "abort_credential" if reason.startswith("credential") else "abort_distress")
 
     def _end(self, reason: str, line_key: str) -> End:
+        if line_key == "reveal" and self.scenario.id == "digital_arrest":
+            line_key = "reveal_police"
         self.ended = End(lines(self.language, "common", line_key)[0], reason)
         self.db.end(self.sid, reason, int(self.elapsed() * 1000))
         self.emit({"type": "ending", "reason": reason, "text": self.ended.line.text, "en": self.ended.line.en})

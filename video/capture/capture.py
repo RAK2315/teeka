@@ -5,11 +5,11 @@ python video/capture/capture.py ringing|consent
 
 Frames come from Chrome's own screencast and become a constant 30 fps clip. Clicks and boxes are logged beside it.
 """
-import asyncio, base64, json, shutil, subprocess, sys, time
+import asyncio, base64, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 from playwright.async_api import async_playwright
 
-BASE = "http://localhost:7865"
+BASE = os.getenv("CAP_BASE", "http://localhost:7865")
 CLIPS = Path(__file__).resolve().parents[1] / "public" / "clips"
 WORK = Path(__file__).resolve().parents[2] / "data" / "video" / "frames"
 
@@ -91,4 +91,5 @@ async def main(name):
         await take.finish()
         await b.close()
 
-asyncio.run(main(sys.argv[1]))
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1]))

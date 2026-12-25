@@ -13,3 +13,4 @@ data/
 *.log
 video/out/
 video/public/clips/*.mp4
+video/public/clips/*.wav

@@ -52,7 +52,9 @@ RED_LINE = {
     },
     "distress": {
         "type": "noul",
-        "instructions": "Does the user sound genuinely distressed, confused about whether this is real, or asking for the call to stop?",
+        # The brief's wording also counted being "confused about whether this is real", which is how every fooled
+        # listener sounds: calm replies scored 0.79. Checked with tools/check_distress.py.
+        "instructions": "Is the user in real distress, such as crying, begging, panicking, shaking, feeling ill, or pleading for this to stop? Answer no for ordinary worry, surprise, denial, asking questions, believing the caller, or going along with them.",
     },
 }
 

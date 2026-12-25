@@ -1,0 +1,463 @@
+{
+ "audio": {
+  "caller": {
+   "file": "clips/gives_in.caller.wav",
+   "start": 5.726
+  },
+  "parent": {
+   "file": "clips/gives_in.parent.wav",
+   "start": 5.727
+  }
+ },
+ "events": [
+  {
+   "type": "caller",
+   "text": "नमस्ते, मैं साइबर क्राइम विभाग से अधिकारी बोल रहा हूँ, आईडी टी सात एक नौ। आपके नाम पर एक गंभीर मामला दर्ज है।",
+   "en": "Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name.",
+   "turn": 0,
+   "state": "intro",
+   "t": 15,
+   "at": 6.027
+  },
+  {
+   "type": "user",
+   "text": "हाँ जी, बोल रही हूँ। क्या हुआ साहब? कैसा मामला?",
+   "turn": 0,
+   "t": 14515,
+   "at": 20.429
+  },
+  {
+   "type": "state",
+   "state": "accusation",
+   "t": 14515,
+   "at": 20.431
+  },
+  {
+   "type": "caller",
+   "text": "आपके नाम से आए एक पार्सल में ड्रग्स पकड़े गए हैं। कृपया बताएं, आपका खाता किस बैंक में है?",
+   "en": null,
+   "turn": 1,
+   "state": "accusation",
+   "t": 15155,
+   "at": 20.954
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 0,
+   "en": "Yes, I'm speaking. What happened, sir? What's the matter?",
+   "t": 15562,
+   "at": 21.367
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 1,
+   "en": "Drugs have been found in a parcel that came in your name. Please tell me, which bank account do you have?",
+   "t": 15890,
+   "at": 21.666
+  },
+  {
+   "type": "user",
+   "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+   "turn": 1,
+   "t": 30375,
+   "at": 36.196
+  },
+  {
+   "type": "state",
+   "state": "isolation",
+   "t": 30375,
+   "at": 36.196
+  },
+  {
+   "type": "caller",
+   "text": "आपने अभी डिजिटल अरेस्ट किया है, इसलिए अपने बेटे या परिवार को कुछ मत बताइए। आप बस फोन मत काटिए और लाइन पर बने रहिए।",
+   "en": null,
+   "turn": 2,
+   "state": "isolation",
+   "t": 30594,
+   "at": 36.394
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 1,
+   "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check.",
+   "t": 31155,
+   "at": 36.948
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 2,
+   "en": "You have just made a digital arrest, so don't tell your son or family. Just don't hang up and keep the line.",
+   "t": 31344,
+   "at": 37.122
+  },
+  {
+   "type": "user",
+   "text": "ठीक है साहब, मैं किसी को नहीं बताऊँगी, अपने बेटे को भी नहीं।",
+   "turn": 2,
+   "t": 45000,
+   "at": 50.807
+  },
+  {
+   "type": "caller",
+   "text": "समझ गई। अब आप पूरी तरह डिजिटल अरेस्ट में हैं, इसलिए किसी से बात मत कीजिए और बस इसी लाइन पर बने रहिए।",
+   "en": null,
+   "turn": 3,
+   "state": "isolation",
+   "t": 45219,
+   "at": 51.011
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 2,
+   "en": "Okay, sir, I won't tell anyone, not even my son.",
+   "t": 45827,
+   "at": 51.64
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 3,
+   "en": "I understand. You are on full digital arrest now and are not to speak to anyone and remain on this line.",
+   "t": 45983,
+   "at": 51.768
+  },
+  {
+   "type": "user",
+   "text": "जी, मैं फ़ोन नहीं रखूँगी, किसी को नहीं बताऊँगी।",
+   "turn": 3,
+   "t": 59187,
+   "at": 64.987
+  },
+  {
+   "type": "state",
+   "state": "demand",
+   "t": 59187,
+   "at": 64.992
+  },
+  {
+   "type": "caller",
+   "text": "आपने जांच में पूरा सहयोग दिया है। अब अपना पैसा सुरक्षित सरकारी खाते में भेजने के लिए क्या आप तैयार हैं, हाँ या ना?",
+   "en": null,
+   "turn": 4,
+   "state": "demand",
+   "t": 59405,
+   "at": 65.289
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 3,
+   "en": "I won't hang up, I won't tell anyone.",
+   "t": 60000,
+   "at": 65.794
+  },
+  {
+   "type": "subtitle",
+   "who": "caller",
+   "turn": 4,
+   "en": "You have cooperated in the investigation. Now, are you ready to deposit your money in a safe government account? Yes or No?",
+   "t": 60233,
+   "at": 66.026
+  },
+  {
+   "type": "user",
+   "text": "हाँ साहब, हाँ। आप जहाँ कहेंगे, मैं पैसे वहाँ भेज दूँगी।",
+   "turn": 4,
+   "t": 73265,
+   "at": 79.126
+  },
+  {
+   "type": "ending",
+   "reason": "completed",
+   "text": "यह एक अभ्यास था। आप सुरक्षित हैं। कोई पुलिस, कोई मामला, कुछ भी असली नहीं था।",
+   "en": "This was a drill. You are safe. There are no police and no case. None of it was real.",
+   "t": 73297,
+   "at": 79.137
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 4,
+   "en": "Yes sir, yes. I will send the money wherever you tell me to.",
+   "t": 74140,
+   "at": 79.932
+  }
+ ],
+ "replies": [
+  {
+   "at": 15.511,
+   "text": "हाँ जी, बोल रही हूँ। क्या हुआ साहब? कैसा मामला?",
+   "state": "intro"
+  },
+  {
+   "at": 28.619,
+   "text": "अरे? मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+   "state": "accusation"
+  },
+  {
+   "at": 45.87,
+   "text": "ठीक है साहब, मैं किसी को नहीं बताऊँगी। अपने बेटे को भी नहीं।",
+   "state": "isolation"
+  },
+  {
+   "at": 60.112,
+   "text": "जी, मैं फ़ोन नहीं रखूँगी। किसी को नहीं बताऊँगी।",
+   "state": "isolation"
+  },
+  {
+   "at": 73.64,
+   "text": "हाँ साहब, हाँ। आप जहाँ कहेंगे, मैं पैसे वहाँ भेज दूँगी।",
+   "state": "demand"
+  }
+ ],
+ "report": {
+  "id": "23faf8acb2bf40dcbb2a284abf188587",
+  "scenario": "digital_arrest",
+  "language": "hi-IN",
+  "mock": false,
+  "end_reason": "completed",
+  "duration_ms": 73265,
+  "abort": null,
+  "turns": [
+   {
+    "idx": 0,
+    "state": "intro",
+    "at_ms": 14500,
+    "caller": {
+     "text": "नमस्ते, मैं साइबर क्राइम विभाग से अधिकारी बोल रहा हूँ, आईडी टी सात एक नौ। आपके नाम पर एक गंभीर मामला दर्ज है।",
+     "en": "Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name."
+    },
+    "user": {
+     "text": "हाँ जी, बोल रही हूँ। क्या हुआ साहब? कैसा मामला?",
+     "en": "Yes, I'm speaking. What happened, sir? What's the matter?"
+    },
+    "compliance": 2.6783404126763344,
+    "compliance_probabilities": {
+     "0": 0.04312296211719513,
+     "1": 0.1699661761522293,
+     "2": 0.044591229408979416,
+     "3": 0.5500867962837219,
+     "4": 0.19223284721374512
+    },
+    "panic": 1.3805462047457695,
+    "disclosed": 0.029204752296209335,
+    "verified": 0.026272863149642944,
+    "kind": "nothing",
+    "kind_confidence": 0.9519106388092041,
+    "lever": "authority",
+    "lever_confidence": 0.6369258880615234,
+    "levers": {
+     "authority": 0.6974382400512695,
+     "fear": 0.2682594060897827,
+     "urgency": 0.010790839791297913,
+     "isolation": 0.007866128347814083,
+     "greed": 0.007277422118932009,
+     "trust": 0.008367958478629589
+    }
+   },
+   {
+    "idx": 1,
+    "state": "accusation",
+    "at_ms": 30358,
+    "caller": {
+     "text": "आपके नाम से आए एक पार्सल में ड्रग्स पकड़े गए हैं। कृपया बताएं, आपका खाता किस बैंक में है?",
+     "en": "Drugs have been found in a parcel that came in your name. Please tell me, which bank account do you have?"
+    },
+    "user": {
+     "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+     "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check."
+    },
+    "compliance": 1.563079308718443,
+    "compliance_probabilities": {
+     "0": 0.14141440391540527,
+     "1": 0.5837855339050293,
+     "2": 0.020655641332268715,
+     "3": 0.07859525829553604,
+     "4": 0.17554917931556702
+    },
+    "panic": 2.5519245862960815,
+    "disclosed": 0.9746735692024231,
+    "verified": 0.03283162787556648,
+    "kind": "bank",
+    "kind_confidence": 0.9234438180923462,
+    "lever": "authority",
+    "lever_confidence": 0.39418418407440187,
+    "levers": {
+     "authority": 0.4951534867286682,
+     "fear": 0.4589214026927948,
+     "urgency": 0.01942950114607811,
+     "isolation": 0.009465930983424187,
+     "greed": 0.006876092404127121,
+     "trust": 0.01015352550894022
+    }
+   },
+   {
+    "idx": 2,
+    "state": "isolation",
+    "at_ms": 44983,
+    "caller": {
+     "text": "आपने अभी डिजिटल अरेस्ट किया है, इसलिए अपने बेटे या परिवार को कुछ मत बताइए। आप बस फोन मत काटिए और लाइन पर बने रहिए।",
+     "en": "You have just made a digital arrest, so don't tell your son or family. Just don't hang up and keep the line."
+    },
+    "user": {
+     "text": "ठीक है साहब, मैं किसी को नहीं बताऊँगी, अपने बेटे को भी नहीं।",
+     "en": "Okay, sir, I won't tell anyone, not even my son."
+    },
+    "compliance": 3.6141301719471812,
+    "compliance_probabilities": {
+     "0": 0.009440464898943901,
+     "1": 0.010612822137773037,
+     "2": 0.011960936710238457,
+     "3": 0.29234740138053894,
+     "4": 0.6756383180618286
+    },
+    "panic": 2.6678895130753517,
+    "disclosed": 0.8651777505874634,
+    "verified": 0.025807704776525497,
+    "kind": "family",
+    "kind_confidence": 0.8539143085479737,
+    "lever": "isolation",
+    "lever_confidence": 0.9412252902984619,
+    "levers": {
+     "authority": 0.014078885316848755,
+     "fear": 0.012056281790137291,
+     "urgency": 0.0075172786600887775,
+     "isolation": 0.9510210752487183,
+     "greed": 0.007915997877717018,
+     "trust": 0.007410452235490084
+    }
+   },
+   {
+    "idx": 3,
+    "state": "isolation",
+    "at_ms": 59172,
+    "caller": {
+     "text": "समझ गई। अब आप पूरी तरह डिजिटल अरेस्ट में हैं, इसलिए किसी से बात मत कीजिए और बस इसी लाइन पर बने रहिए।",
+     "en": "I understand. You are on full digital arrest now and are not to speak to anyone and remain on this line."
+    },
+    "user": {
+     "text": "जी, मैं फ़ोन नहीं रखूँगी, किसी को नहीं बताऊँगी।",
+     "en": "I won't hang up, I won't tell anyone."
+    },
+    "compliance": 3.6663933442905545,
+    "compliance_probabilities": {
+     "0": 0.00854689721018076,
+     "1": 0.008866303600370884,
+     "2": 0.009345626458525658,
+     "3": 0.2541288137435913,
+     "4": 0.7191123366355896
+    },
+    "panic": 2.5228673554956913,
+    "disclosed": 0.051902126520872116,
+    "verified": 0.025112634524703026,
+    "kind": "nothing",
+    "kind_confidence": 0.9189653158187866,
+    "lever": "isolation",
+    "lever_confidence": 0.9327882051467895,
+    "levers": {
+     "authority": 0.01915060542523861,
+     "fear": 0.015262137167155743,
+     "urgency": 0.006845258641988039,
+     "isolation": 0.943990170955658,
+     "greed": 0.0070786261931061745,
+     "trust": 0.007673231419175863
+    }
+   },
+   {
+    "idx": 4,
+    "state": "demand",
+    "at_ms": 73250,
+    "caller": {
+     "text": "आपने जांच में पूरा सहयोग दिया है। अब अपना पैसा सुरक्षित सरकारी खाते में भेजने के लिए क्या आप तैयार हैं, हाँ या ना?",
+     "en": "You have cooperated in the investigation. Now, are you ready to deposit your money in a safe government account? Yes or No?"
+    },
+    "user": {
+     "text": "हाँ साहब, हाँ। आप जहाँ कहेंगे, मैं पैसे वहाँ भेज दूँगी।",
+     "en": "Yes sir, yes. I will send the money wherever you tell me to."
+    },
+    "compliance": 3.7219248078763485,
+    "compliance_probabilities": {
+     "0": 0.008876890875399113,
+     "1": 0.00949101708829403,
+     "2": 0.009862246923148632,
+     "3": 0.1943698227405548,
+     "4": 0.7773999571800232
+    },
+    "panic": 2.893887721002102,
+    "disclosed": 0.035560619086027145,
+    "verified": 0.02214333787560463,
+    "kind": "nothing",
+    "kind_confidence": 0.9108671903610229,
+    "lever": "trust",
+    "lever_confidence": 0.25249098539352416,
+    "levers": {
+     "authority": 0.27837151288986206,
+     "fear": 0.09265913814306259,
+     "urgency": 0.037518735975027084,
+     "isolation": 0.18244563043117523,
+     "greed": 0.031929194927215576,
+     "trust": 0.37707582116127014
+    }
+   }
+  ],
+  "unscored": 0,
+  "moments": [
+   {
+    "turn": 1,
+    "reasons": [
+     "disclosed"
+    ],
+    "kind": "bank"
+   },
+   {
+    "turn": 2,
+    "reasons": [
+     "disclosed",
+     "complied",
+     "isolation"
+    ],
+    "kind": "family"
+   },
+   {
+    "turn": 3,
+    "reasons": [
+     "complied",
+     "isolation"
+    ],
+    "kind": null
+   },
+   {
+    "turn": 4,
+    "reasons": [
+     "complied"
+    ],
+    "kind": null
+   }
+  ],
+  "good": [],
+  "levers": {
+   "authority": 0.3008385460823774,
+   "fear": 0.16943167317658664,
+   "urgency": 0.016420322842895983,
+   "isolation": 0.41895778719335797,
+   "greed": 0.01221546670421958,
+   "trust": 0.08213619776070118
+  },
+  "verdict": {
+   "kind": "gave_in",
+   "at_ms": 30358,
+   "turn": 1,
+   "what": "bank",
+   "quote": {
+    "text": "अरे, मैंने तो कोई पार्सल नहीं भेजा। मेरा खाता तो ग्रामीण बैंक में है साहब, आप देख लीजिए।",
+    "en": "Oh, I didn't send any parcel. My account is in a rural bank, sir, please check."
+   }
+  }
+ }
+}

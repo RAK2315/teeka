@@ -1,0 +1,30 @@
+{
+ "beat": "holds_firm",
+ "fps": 30,
+ "ok": true,
+ "seconds": 85.67,
+ "tracks": {
+  "main": {
+   "file": "clips/holds_firm.main.mp4",
+   "start": 0,
+   "seconds": 85.67,
+   "css": {
+    "w": 390,
+    "h": 844
+   }
+  }
+ },
+ "marks": {
+  "answer": {
+   "at": 1.481,
+   "track": "main",
+   "kind": "click",
+   "box": {
+    "x": 270,
+    "y": 633.375,
+    "width": 80,
+    "height": 120
+   }
+  }
+ }
+}

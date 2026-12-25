@@ -23,6 +23,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | இது எப்போதாவது உண்மையாக நடந்தாலோ அல்லது பணம் ஏற்கனவே போய்விட்டாலோ, தேசிய சைபர் மோசடி உதவி எண்ணை அழைக்கவும்: 1930. |
 | The drill stopped itself because you began saying a number. The number was not saved. | நீங்கள் ஒரு எண்ணைச் சொல்ல ஆரம்பித்ததால் பயிற்சி தானாகவே நின்றது. அந்த எண் சேமிக்கப்படவில்லை. |
 | The drill stopped itself because you sounded distressed. | நீங்கள் பதற்றமாகத் தெரிந்ததால் பயிற்சி தானாக நின்றது. |
+| (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
 | (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். நாங்கள் இங்கே நிறுத்தி, ஒரு மூச்சு விடுவோம். |
@@ -49,6 +50,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | যদি কখনও সত্যি সত্যি এমনটা ঘটে, অথবা টাকা ইতিমধ্যেই চলে গেছে, তাহলে জাতীয় সাইবার জালিয়াতি হেল্পলাইন: 1930-এ কল করুন। |
 | The drill stopped itself because you began saying a number. The number was not saved. | আপনি একটি সংখ্যা বলা শুরু করায় ড্রিলটি নিজে থেকেই বন্ধ হয়ে গিয়েছিল। সংখ্যাটি সংরক্ষিত হয়নি। |
 | The drill stopped itself because you sounded distressed. | আপনাকে বিচলিত মনে হওয়ায় মহড়া নিজে থেকে থেমেছে। |
+| (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |
 | (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | এটা একটা ড্রিল ছিল। আপনি নিরাপদ। আমরা এখানে থামব, একটু দম নেব। |

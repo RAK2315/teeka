@@ -20,7 +20,7 @@ KEEP = {"english_ui"}
 # Safety text the translation got wrong, so the hand-written line stays. In consent_stop it told
 # people to say a Bengali word the drill does not listen for; the others changed the meaning.
 OURS_UI = {"consent_stop", "isolation_note", "abort_distress", "choose"}
-OURS_SPOKEN = {"reveal_resisted", "abort_distress"}
+OURS_SPOKEN = {"reveal", "reveal_police", "reveal_resisted", "abort_distress"}
 
 
 def native_check():

@@ -179,3 +179,10 @@ async def test_delete_removes_everything(db):
     assert db.delete(drill.sid)
     for table in ("sessions", "turns", "scores", "aborts"):
         assert db.c.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("scenario,mentions_police", [("digital_arrest", True), ("bank_kyc", False), ("family_emergency", False)])
+def test_goodbye_only_mentions_police_after_a_police_drill(scenario, mentions_police, db):
+    drill, _ = new_drill(db, scenario)
+    drill.start()
+    assert ("police" in drill.stop().line.en) == mentions_police

@@ -1,6 +1,7 @@
 {
  "common": {
-  "reveal": ["This was a drill. You are safe. There are no police and no case. None of it was real."],
+  "reveal": ["This was a drill. You are safe. None of it was real."],
+  "reveal_police": ["This was a drill. You are safe. There are no police and no case. None of it was real."],
   "reveal_resisted": ["This was a drill. You are safe. You did very well, you did not give in to the pressure."],
   "reveal_early": ["This was a drill. You are safe. We will stop here. Take a slow breath."],
   "abort_credential": ["Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one."],
