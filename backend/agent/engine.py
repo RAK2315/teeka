@@ -6,6 +6,7 @@ tested in the terminal is what runs on the call.
 
 import asyncio
 import re
+import secrets
 import time
 from dataclasses import dataclass
 from typing import Callable
@@ -105,7 +106,7 @@ class Drill:
         if self.elapsed() >= WRAP_UP_SECONDS:
             return self._end("timeout", "reveal")
         # The OTP has been asked for. The drill ends on this turn whatever they said.
-        if self.scenario.id == "bank_kyc" and self.state == "demand":
+        if self._wants_otp():
             return self._end("completed", "reveal")
 
         following, resisting = next_state(self.scenario, self.state, self.turns_in_state, self.visited, self.history)
@@ -119,6 +120,8 @@ class Drill:
             self.state, self.turns_in_state = following, 0
             self.visited.add(following)
             self.emit({"type": "state", "state": following})
+            if self._wants_otp():
+                self._show_practice_otp()
         return self._next_line(resisting)
 
     def on_silence(self) -> Action | None:
@@ -126,7 +129,7 @@ class Drill:
             return None
         self.silences += 1
         # The OTP must never be asked for twice, and nor do we push someone who has gone quiet there.
-        if self.silences > MAX_SILENCES or (self.scenario.id == "bank_kyc" and self.state == "demand"):
+        if self.silences > MAX_SILENCES or self._wants_otp():
             return self._end("no_response", "reveal")
         return self._say(self._line("silence"))
 
@@ -166,7 +169,17 @@ class Drill:
 
     def _digit_limit(self) -> int:
         # Once the OTP has been asked for, three digits is already someone reading it out.
-        return 3 if self.scenario.id == "bank_kyc" and self.state == "demand" else 6
+        return 3 if self._wants_otp() else 6
+
+    def _wants_otp(self) -> bool:
+        return self.scenario.id == "bank_kyc" and self.state == "demand"
+
+    def _show_practice_otp(self):
+        """Put a made-up OTP on the screen, so nobody has to reach for a real one.
+
+        It goes to the screen only. It is not stored in the database, logged, or sent to a model.
+        """
+        self.emit({"type": "sms", "code": f"{secrets.randbelow(900_000) + 100_000}"})
 
     def _line(self, key: str) -> Line:
         pool = lines(self.language, self.scenario.id, key)

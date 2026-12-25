@@ -25,6 +25,7 @@ export type CallEvent = { t: number } & (
   | { type: 'user'; text: string; turn: number }
   | { type: 'subtitle'; who: 'caller' | 'user'; turn: number; en: string }
   | { type: 'state'; state: string }
+  | { type: 'sms'; code: string }
   | { type: 'ending'; reason: string; text: string; en: string }
 )
 

@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const BARS = 41
 
 /** Live level of the caller's voice. `pretend` moves it in mock mode, where the audio is silence. */
-export default function Waveform({ stream, pretend }: { stream: MediaStream | null; pretend: boolean }) {
+export default function Waveform({ stream, pretend, small = false }: { stream: MediaStream | null; pretend: boolean; small?: boolean }) {
   const bars = useRef<(SVGRectElement | null)[]>([])
   const fake = useRef(pretend)
   useEffect(() => { fake.current = pretend }, [pretend])
@@ -44,7 +44,7 @@ export default function Waveform({ stream, pretend }: { stream: MediaStream | nu
   }, [stream])
 
   return (
-    <svg viewBox={`0 0 ${BARS * 8} 96`} className="mt-10 h-24 w-full max-w-sm" aria-hidden="true">
+    <svg viewBox={`0 0 ${BARS * 8} 96`} className={`w-full max-w-sm ${small ? 'mt-3 h-12' : 'mt-10 h-24'}`} aria-hidden="true">
       {Array.from({ length: BARS }, (_, i) => (
         <rect key={i} ref={(el) => { bars.current[i] = el }} x={i * 8 + 2} y={46.5} width={4} height={3} rx={2} fill="currentColor" opacity={0.35 + 0.65 * (i / BARS)} />
       ))}

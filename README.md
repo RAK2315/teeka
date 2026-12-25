@@ -14,13 +14,13 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ## What it looks like
 
-| You agree first | You see where you gave in | You learn what to say instead |
-|---|---|---|
-| ![Consent screen](docs/images/consent.png) | ![Report with the pressure curve](docs/images/report-curve.png) | ![The moments that mattered](docs/images/report-moments.png) |
+| 1. You agree first | 2. The call puts you under pressure | 3. You see where you gave in | 4. You learn what to say |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/phone-consent.png" alt="Consent screen: the next call is fake" width="200"> | <img src="docs/images/phone-otp.png" alt="The bank drill: the caller asks for the practice OTP shown on the screen" width="200"> | <img src="docs/images/phone-report.png" alt="Report: how long you held out, with the pressure curve" width="200"> | <img src="docs/images/phone-moment.png" alt="One moment from the report, with a better reply" width="200"> |
 
-<img src="docs/images/tamil-phone-call.png" alt="A Tamil drill on a phone-sized screen" width="260">
+In the bank drill, a made-up OTP arrives on the screen just as the caller asks for one. It looks like the message a bank sends, down to the line telling you not to share it, so people practise the exact moment that empties accounts without ever reaching for a real code.
 
-The pictures come from simulated drills, which is why a "Mock mode" box is visible. Live calls use the same screens without it.
+The pictures come from simulated drills. Live calls use the same screens.
 
 ## Built with Sarvam
 
@@ -144,7 +144,7 @@ These are enforced in code, not only in the prompt.
 - A "drill, not a real call" banner stays on screen throughout.
 - Saying "stop" or "band karo", or pressing the button, ends the drill at once.
 - The server ends every call within three minutes.
-- **Numbers.** In the bank drill the caller asks for an OTP once, because that is the moment people need to practise. It is never collected. The drill ends on the next turn whatever is said, and if a number is spoken the call is cut immediately. Runs of six or more digits, spoken or written, are hidden before a transcript is stored, logged, or sent to the language model, Prism or translation.
+- **Numbers.** In the bank drill the caller asks for an OTP once, because that is the moment people need to practise. A made-up code is shown on the screen, marked as practice, so nobody needs to use a real one. It is new each time and is never stored. No code is ever collected. The drill ends on the next turn whatever is said, and if a number is spoken the call is cut immediately. Runs of six or more digits, spoken or written, are hidden before a transcript is stored, logged, or sent to the language model, Prism or translation.
 - The caller's lines are checked before they are spoken. A line that names a real organisation or asks for a credential is replaced with a scripted one.
 - Family voice cloning needs the relative to read a sentence on screen, during that session. The sentence contains two random words, so an old recording does not pass. There is no file upload. The voice is deleted when the call ends, and deletion is retried at the next start if it fails.
 - Transcripts stay in a local SQLite file and can be deleted from the report.
@@ -157,7 +157,11 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 ## Languages
 
+<img src="docs/images/tamil-phone-call.png" alt="A Tamil drill on a phone-sized screen" width="200" align="right">
+
 Hindi, Tamil and Bengali calls, each with its interface, plus an English interface with live English subtitles. The Tamil and Bengali text comes from Sarvam's `sarvam-translate:v1` through `translate_drafts.py`, apart from a few lines corrected by hand where the translation changed the meaning. No native speaker has checked it yet. `docs/native-check.md` lists the consent and safety text for a native speaker to review.
+
+<br clear="right">
 
 ## Known limits
 

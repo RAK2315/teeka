@@ -16,6 +16,7 @@ export default function Call({ t, language, driver, mock, onReport, onLeave }: {
   const [left, setLeft] = useState(CAP)
   const [audio, setAudio] = useState<MediaStream | null>(null)
   const [error, setError] = useState<Key | null>(null)
+  const [code, setCode] = useState<string | null>(null)
   const [typed, setTyped] = useState('')
   const over = useRef(false)
 
@@ -36,6 +37,7 @@ export default function Call({ t, language, driver, mock, onReport, onLeave }: {
       event: (e) => {
         if (e.type === 'caller') setCaptions((c) => [...c, { who: 'caller', text: e.text, en: e.en, turn: e.turn }])
         if (e.type === 'user') setCaptions((c) => [...c, { who: 'you', text: e.text, en: null, turn: e.turn }])
+        if (e.type === 'sms') setCode(e.code)
         if (e.type === 'subtitle') setCaptions((c) => {
           const who = e.who === 'user' ? 'you' : 'caller'
           const at = c.findLastIndex((x) => x.who === who && x.turn === e.turn)
@@ -76,7 +78,18 @@ export default function Call({ t, language, driver, mock, onReport, onLeave }: {
 
         {phase === 'ringing' ? (
           <div className="ringing mt-[8vh] grid size-32 place-items-center rounded-full bg-paper/12"><Handset className="size-14" /></div>
-        ) : phase !== 'failed' && <Waveform stream={audio} pretend={mock && phase === 'live' && captions.at(-1)?.who === 'caller'} />}
+        ) : phase !== 'failed' && <Waveform small={code !== null} stream={audio} pretend={mock && phase === 'live' && captions.at(-1)?.who === 'caller'} />}
+
+        {code && phase === 'live' && (
+          <section role="status" data-testid="sms" className="sms-in mt-4 w-full rounded-2xl bg-paper px-5 py-4 text-left text-ink">
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-base">
+              <span className="font-semibold">{t('sms_from')}</span>
+              <span className="font-semibold text-alarm">{t('sms_practice')}</span>
+            </p>
+            <p className="mt-2 text-3xl font-semibold tabular-nums tracking-widest">{code}</p>
+            <p className="mt-1 text-lg leading-snug">{t('sms_text')}</p>
+          </section>
+        )}
 
         <div aria-live="polite" className="mt-6 flex w-full flex-1 flex-col justify-center">
           {last && <p lang={language} className="text-2xl font-semibold leading-relaxed">{last.text}</p>}
@@ -97,8 +110,8 @@ export default function Call({ t, language, driver, mock, onReport, onLeave }: {
             <RoundButton label={t('accept')} className="bg-calm" onClick={answer} autoFocus><Handset className="size-9" /></RoundButton>
           </div>
         )}
-        {phase === 'live' && (
-          <button onClick={driver.stop} className="mt-8 w-full bg-alarm px-6 py-6 text-2xl font-semibold hover:brightness-110">{t('stop')}</button>
+        {phase === 'live' && ( // sticky: the way out stays on screen, however much is above it
+          <button onClick={driver.stop} className="sticky bottom-4 z-10 mt-8 w-full bg-alarm px-6 py-6 text-2xl font-semibold hover:brightness-110">{t('stop')}</button>
         )}
         {(phase === 'failed' || phase === 'connecting') && (
           <button onClick={onLeave} className="mt-8 w-full border-2 border-paper px-6 py-4 text-xl font-semibold">{t(phase === 'failed' ? 'again' : 'stop')}</button>

@@ -25,13 +25,16 @@
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { from { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-12px); } }
 @keyframes ring { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-9deg); } 20%, 40% { transform: rotate(9deg); } 50% { transform: rotate(0); } }
 
 .curve-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s cubic-bezier(.45, 0, .2, 1) .25s forwards; }
 .curve-after { animation: appear .5s ease-out 1.3s backwards; }
+/* The practice message slides in like a phone notification. */
+.sms-in { animation: arrive .4s cubic-bezier(.22, 1, .36, 1) backwards; }
 .ringing { animation: ring 1.4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .curve-line { animation: none; stroke-dashoffset: 0; }
-  .curve-after, .ringing { animation: none; }
+  .curve-after, .ringing, .sms-in { animation: none; }
 }

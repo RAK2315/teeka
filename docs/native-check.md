@@ -12,10 +12,13 @@ Please check that each line is natural, polite, and means the same as the Englis
 | It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | உண்மையான மோசடி செய்பவரைப் போலவே இது உங்களை அழுத்தத்திற்கு உள்ளாக்கும். உங்களுக்கு கடினமான நாளாக இருந்தால், இதை வேறொரு முறை செய்யுங்கள். |
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | எப்போது வேண்டுமானாலும் நிறுத்த “ஸ்டாப்” என்று சொல்லுங்கள், அல்லது சிவப்பு பொத்தானை அழுத்துங்கள். 3 நிமிடங்களுக்குள் தானாகவும் முடிந்துவிடும். |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | உண்மையான OTP, PIN, அட்டை அல்லது கணக்கு எண்ணை இங்கே கூட சொல்ல வேண்டாம். அப்படிச் சொன்னால், பயிற்சி உடனே முடிந்து எண்ணும் சேமிக்கப்படாது. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | இந்த அழைப்பின்போது, ஒரு வங்கிச் செய்தி போல, திரையில் ஒரு பொய்யான குறியீடு தோன்றும். நீங்கள் ஒரு குறியீட்டைச் சொல்ல விரும்பினால், அதை மட்டும் பயன்படுத்துங்கள். |
 | Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | உங்களுடைய குரல் சரவ்ம் AI-க்கு அனுப்பப்பட்டு உரையாக மாற்றப்படும். அந்த டிரான்ஸ்கிரிப்ட் இந்த கணினியில் இருக்கும், அதை நீங்கள் பிறகு நீக்கிவிடலாம். |
 | I understand this is a drill. Call me. | இது ஒரு பயிற்சி என்று எனக்குப் புரிகிறது. எனக்கு போன் செய். |
 | DRILL — NOT A REAL CALL | பயிற்சி — உண்மையான அழைப்பு அல்ல |
 | Stop the drill | பயிற்சியை நிறுத்து. |
+| Practice, not real | உண்மையானது அல்ல, பயிற்சி மட்டுமே. |
+| This is your OTP. Do not share it with anyone, not even bank staff. | இது உங்களுடைய OTP. இதை யாருடனும் பகிர்ந்து கொள்ள வேண்டாம், வங்கி ஊழியர்களிடம் கூட. |
 | This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | இந்த மோசடியில் மிக ஆபத்தான வரி இதுதான். உண்மையான அதிகாரிகள் அழைப்பைக் குடும்பத்திடம் மறைக்கச் சொல்வதில்லை. |
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | இது எப்போதாவது உண்மையாக நடந்தாலோ அல்லது பணம் ஏற்கனவே போய்விட்டாலோ, தேசிய சைபர் மோசடி உதவி எண்ணை அழைக்கவும்: 1930. |
 | The drill stopped itself because you began saying a number. The number was not saved. | நீங்கள் ஒரு எண்ணைச் சொல்ல ஆரம்பித்ததால் பயிற்சி தானாகவே நின்றது. அந்த எண் சேமிக்கப்படவில்லை. |
@@ -35,10 +38,13 @@ Please check that each line is natural, polite, and means the same as the Englis
 | It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | এটা তোমাকে চাপ দেবে, যেমন একজন সত্যিকারের প্রতারক দিত। যদি তোমার দিন খারাপ যায়, তাহলে এটা অন্য সময় করো। |
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | যেকোনো সময় থামাতে “স্টপ” বা “বন্ধ করো” বলুন, বা লাল বোতাম টিপুন। ৩ মিনিটের মধ্যে নিজে থেকেও শেষ হয়ে যাবে। |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | এখানেও কখনো আসল ওটিপি, পিন, কার্ড বা অ্যাকাউন্ট নম্বর বলবেন না। যদি বলেন, ড্রিলটি তৎক্ষণাৎ শেষ হয়ে যাবে এবং নম্বরটি সংরক্ষিত হবে না। |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | এই কলের সময় স্ক্রিনে একটি বানানো কোড দেখা যায়, যেমন কোনো ব্যাংক থেকে আসা মেসেজ। আপনি যদি কোনো কোড বলতে চান, তবে শুধুমাত্র সেই কোডটিই ব্যবহার করুন। |
 | Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | আপনার কণ্ঠস্বর সর্বম এআই-এ পাঠ্য আকারে রূপান্তরিত করার জন্য পাঠানো হয়েছে। প্রতিলিপিটি এই কম্পিউটারে থেকে যায় এবং আপনি পরে এটি মুছে ফেলতে পারেন। |
 | I understand this is a drill. Call me. | আমি বুঝতে পারছি এটা একটা ড্রিল। আমাকে ফোন করো। |
 | DRILL — NOT A REAL CALL | ড্রিল — আসল কল নয় |
 | Stop the drill | ড্রিল বন্ধ করুন। |
+| Practice, not real | অনুশীলন, বাস্তব নয়। |
+| This is your OTP. Do not share it with anyone, not even bank staff. | এটা আপনার ওটিপি। এটা কারো সাথে শেয়ার করবেন না, এমনকি ব্যাংক কর্মীদের সাথেও না। |
 | This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | পুরো প্রতারণার সবচেয়ে বিপজ্জনক কথা এটাই। আসল অফিসার কখনও পরিবারের কাছে ফোন লুকোতে বলেন না। |
 | If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | যদি কখনও সত্যি সত্যি এমনটা ঘটে, অথবা টাকা ইতিমধ্যেই চলে গেছে, তাহলে জাতীয় সাইবার জালিয়াতি হেল্পলাইন: 1930-এ কল করুন। |
 | The drill stopped itself because you began saying a number. The number was not saved. | আপনি একটি সংখ্যা বলা শুরু করায় ড্রিলটি নিজে থেকেই বন্ধ হয়ে গিয়েছিল। সংখ্যাটি সংরক্ষিত হয়নি। |

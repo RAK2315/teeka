@@ -71,6 +71,43 @@ async def test_otp_is_asked_once_at_the_end_and_never_stored(db):
     assert db.abort(drill.sid)["reason"] == "credential_regex"
 
 
+@pytest.mark.parametrize("scenario,shown", [("bank_kyc", 1), ("digital_arrest", 0), ("family_emergency", 0)])
+async def test_practice_otp_is_shown_once_and_only_where_it_is_asked_for(scenario, shown, db, caplog):
+    events, seen = [], []
+
+    class Spy(MockREST):
+        async def decide(self, state, questions):
+            seen.append(str(state))
+            return await super().decide(state, questions)
+
+        async def translate(self, text, *a):
+            seen.append(text)
+            return await super().translate(text, *a)
+
+    drill, _ = new_drill(db, scenario, client=Spy(), emit=events.append)
+    drill.start()
+    while not drill.ended:
+        drill.on_user_turn("जी")
+        await drill.settle()
+    codes = [e["code"] for e in events if e["type"] == "sms"]
+    assert len(codes) == shown
+    for code in codes:
+        assert len(code) == 6 and code.isdigit()
+        assert code not in "\n".join(db.c.iterdump()) and not any(code in s for s in seen)
+
+
+async def test_reading_out_the_practice_otp_cuts_the_call(db):
+    events = []
+    drill, _ = new_drill(db, "bank_kyc", emit=events.append)
+    drill.start()
+    while drill.state != "demand":
+        drill.on_user_turn("जी")
+        await drill.settle()
+    code = next(e["code"] for e in events if e["type"] == "sms")
+    assert drill.on_user_turn(f"हाँ, {' '.join(code)}").reason == "credential_regex"
+    assert "[number hidden]" in db.turns(drill.sid)[-1]["user_text"]
+
+
 async def test_silence_after_otp_ends_rather_than_asking_again(db):
     drill, _ = new_drill(db, "bank_kyc")
     drill.state = "demand"

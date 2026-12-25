@@ -98,6 +98,7 @@ export default function Consent({ t, language, onLanguage, english, onEnglish, o
         <p className="mt-4">{t('consent_pressure')}</p>
         <p className="mt-4 font-semibold">{t('consent_stop')}</p>
         <p className="mt-4">{t('consent_numbers')}</p>
+        {scenario === 'bank_kyc' && <p className="mt-4">{t('consent_otp')}</p>}
         <p className="mt-4 text-base text-quiet">{t('consent_data')}</p>
 
         <button onClick={start} disabled={busy || !config}

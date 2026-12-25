@@ -8,7 +8,7 @@
  {"id": "stop1", "beat": "stop", "text": "As soon as you say stop, the scammer is gone, and a calm voice tells you that you're safe."},
  {"id": "report1", "beat": "report", "text": "When the call is over, Teeka shows you how the pressure built up, and which of your replies gave something away."},
  {"id": "report2", "beat": "report", "text": "Here, it noticed the moment we told him which bank we use, and it suggests what we could say next time."},
- {"id": "number1", "beat": "number", "text": "And if you ever read out something like an OTP, the call ends right there, and the number is hidden before anything gets saved."},
+ {"id": "number1", "beat": "number", "text": "In the bank call, an OTP pops up on your screen just like a real one would, and if you start reading it out, the call ends right there and the number is never saved."},
  {"id": "how1", "beat": "how", "text": "Behind all of this, Saaras listens to what you say, Sarvam 105B decides how the caller answers, Bulbul gives him a voice, and Prism scores each of your replies."},
  {"id": "close1", "beat": "close", "text": "There will always be a scam call that gets past the filters, so while everyone else built a filter, we built a vaccine."}
 ]

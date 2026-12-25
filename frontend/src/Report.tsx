@@ -77,7 +77,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, onAg
                 {isolation && <><Finding t={t} title={t('isolation')} p={at.lever_confidence} /><p className="mt-1">{t('isolation_note')}</p></>}
                 <Exchange t={t} turn={at} english={english} language={report.language} />
                 <p className="mt-5 text-base text-quiet">{t('instead')}</p>
-                <p className="text-xl font-semibold text-calm">{t(`advice_${at.state}` as Key)}</p>
+                <p className="text-xl font-semibold text-calm">{t(report.scenario === 'bank_kyc' && at.state === 'demand' ? 'advice_otp' : (`advice_${at.state}` as Key))}</p>
               </article>
             )
           })}
