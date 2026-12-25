@@ -2,12 +2,12 @@
  "beat": "ringing",
  "fps": 30,
  "ok": true,
- "seconds": 14.52,
+ "seconds": 14.49,
  "tracks": {
   "main": {
    "file": "clips/ringing.main.mp4",
    "start": 0,
-   "seconds": 14.52,
+   "seconds": 14.49,
    "css": {
     "w": 390,
     "h": 844

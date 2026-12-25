@@ -9,14 +9,14 @@
   /* #8A8378 is 3.3:1 on paper: fine for large text and rules, too faint for small text. */
   --color-quiet: #6b655b;
   --color-rule: #d9d3c6;
-  --font-head: 'Fraunces', 'Mukta', 'Mukta Malar', 'Hind Siliguri', serif;
-  --font-body: 'Public Sans', 'Mukta', 'Mukta Malar', 'Hind Siliguri', sans-serif;
+  --font-head: 'Poppins', 'Mukta Malar', 'Hind Siliguri', sans-serif;
+  --font-body: 'Poppins', 'Mukta Malar', 'Hind Siliguri', sans-serif;
 }
 
 @layer base {
   html { background: var(--color-paper); color: var(--color-ink); }
-  body { font-family: var(--font-body); font-size: 1.125rem; line-height: 1.6; }
-  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  body { font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
@@ -45,6 +45,14 @@
 @media (prefers-reduced-motion: reduce) { .live-dot, .reading { animation: none; } }
 
 /* Public front page */
+/* The answer button asks to be pressed: a halo that keeps going out from it. */
+.halo { position: relative; }
+.halo::before, .halo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #7fd0a3; opacity: 0; animation: halo 1.8s ease-out infinite; }
+.halo::after { animation-delay: .9s; }
+.halo > * { position: relative; z-index: 1; }
+@keyframes halo { from { transform: scale(1); opacity: .55; } to { transform: scale(2); opacity: 0; } }
+.nudge { animation: nudge 1.1s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(6px); } }
 .phone { animation: buzz 3s linear infinite; }
 @keyframes buzz { 0%, 13%, 20%, 33%, 100% { transform: rotate(0); } 2%, 6%, 10%, 22%, 26%, 30% { transform: rotate(-1.4deg); } 4%, 8%, 12%, 24%, 28%, 32% { transform: rotate(1.4deg); } }
 .rings { position: absolute; inset: 50% auto auto 50%; }
@@ -58,4 +66,4 @@
 .scan { position: absolute; inset: 0 0 auto; height: 18%; background: linear-gradient(transparent, rgb(200 55 45 / .28)); border-bottom: 3px solid var(--color-alarm); animation: scan 1.9s cubic-bezier(.45, 0, .4, 1) forwards; }
 @keyframes scan { from { top: -18%; } 90% { opacity: 1; } to { top: 82%; opacity: 0; } }
 .sign { animation: appear .4s ease-out backwards; }
-@media (prefers-reduced-motion: reduce) { .phone, .answer, .say, .sign, .rings i { animation: none; } .scan { display: none; } }
+@media (prefers-reduced-motion: reduce) { .phone, .answer, .say, .sign, .rings i, .nudge, .halo::before, .halo::after { animation: none; } .scan { display: none; } }

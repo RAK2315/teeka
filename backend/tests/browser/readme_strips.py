@@ -19,7 +19,7 @@ async def main():
             cells = "".join(f'<figure><figcaption>{t}</figcaption><img src="{(IMAGES / f"{f}.png").as_uri()}"></figure>' for t, f in items)
             html = ROOT / "data" / "strip.html"
             html.write_text(f"""<style>
-              @font-face {{ font-family: F; src: url({(FONTS / "fraunces-latin-600-normal.woff2").as_uri()}) }}
+              @font-face {{ font-family: F; src: url({(FONTS / "poppins-latin-600-normal.woff2").as_uri()}) }}
               body {{ margin: 0 }} main {{ display: flex; justify-content: space-between; width: 1600px; box-sizing: border-box; padding: 44px {50 if len(items) == 4 else 130}px 54px; background: #d9d3c6 }}
               figure {{ margin: 0; width: 346px }} figcaption {{ font: 600 {31 if len(items) == 4 else 33}px F; color: #1c1a17; text-align: center; margin-bottom: 24px; white-space: nowrap }}
               img {{ display: block; width: 100%; box-sizing: border-box; border: 9px solid #0c0b0a; border-radius: 44px }}</style><main>{cells}</main>""", encoding="utf-8")

@@ -23,8 +23,6 @@ async def look(b, name, size, call):
             await page.screenshot(path=OUT / f"{name}-{n}.png")
     wide = await page.evaluate("document.documentElement.scrollWidth - innerWidth")
     await page.get_by_role("button", name="Listen to the call").nth(call).dblclick()  # an impatient visitor
-    await page.wait_for_selector(".ringing")
-    await page.locator("button", has=page.locator("span.bg-calm")).click()
     await page.wait_for_selector("[data-testid=timer]")
     await page.wait_for_timeout(5000)
     await page.screenshot(path=OUT / f"{name}-call.png")

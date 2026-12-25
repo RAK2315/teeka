@@ -7,6 +7,6 @@
 | `public/music/budding-of-consciousness.mp3` | Quiet bed under the voice | "The Budding of Consciousness" by Yoiyami, CC0 1.0, opengameart.org |
 | `public/sfx/click.wav` | Mouse click | Built from Kenney "UI Audio", CC0, kenney.nl |
 | `public/sfx/ring.wav` | Ring tone | Generated, the same tones as Teeka's own ringing screen |
-| `public/fonts/*` | Fraunces, Public Sans, Mukta | SIL Open Font License |
+| `public/fonts/*` | Poppins | SIL Open Font License |
 
 Description line for the upload: "Waits are trimmed; nothing is staged."

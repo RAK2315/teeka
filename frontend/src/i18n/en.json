@@ -18,7 +18,7 @@
  "consent_otp": "During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one.",
  "consent_data": "Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards.",
  "agree": "I understand this is a drill. Call me.",
- "banner": "DRILL — NOT A REAL CALL",
+ "banner": "DRILL - NOT A REAL CALL",
  "incoming": "Incoming call",
  "unknown": "Unknown number",
  "accept": "Answer",

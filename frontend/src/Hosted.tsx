@@ -98,20 +98,28 @@ function Hero({ onPlay }: { onPlay: Play }) {
       <div className="mx-auto grid min-h-[min(100dvh,60rem)] max-w-6xl items-center gap-x-10 gap-y-12 px-6 py-12 md:grid-cols-[1.25fr_1fr]">
         <div>
           <p className="font-head text-3xl font-semibold">Teeka <span lang="hi" className="font-normal text-paper/75">टीका</span></p>
-          <h1 className="mt-8 text-5xl sm:text-7xl lg:text-8xl">Everyone built a filter. <span className="text-[#7fd0a3]">We built a vaccine.</span></h1>
-          <p className="mt-8 max-w-lg text-xl text-paper/85">A practice scam call that teaches people to hang up on the real one.</p>
+          <h1 className="mt-8 text-[2.6rem] sm:text-6xl lg:text-7xl">Everyone built a filter. <span className="block text-[#7fd0a3]">We built a vaccine.</span></h1>
+          <p className="mt-7 max-w-lg text-xl text-paper/85">A practice scam call that teaches people to hang up on the real one.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button onClick={() => onPlay('golden', false)} className="flex min-h-16 items-center gap-4 bg-[#7fd0a3] px-7 py-4 text-xl font-semibold text-ink hover:bg-paper">
+              <Handset small /> Try it: answer the call
+            </button>
+            <p className="text-base text-paper/80">Plays a real drill, with sound.<br />No sign-up, no microphone.</p>
+          </div>
         </div>
         <div className="relative mx-auto w-full max-w-[19rem]">
           <div className="rings" aria-hidden="true"><i /><i /><i /></div>
           <div className="phone relative flex aspect-[39/76] flex-col items-center overflow-hidden rounded-[2.6rem] border-[10px] border-black bg-ink text-center shadow-[0_0_0_2px_#45403a]">
-            <p className="w-full bg-alarm py-2.5 text-sm font-semibold">DRILL — NOT A REAL CALL</p>
+            <p className="w-full bg-alarm py-2.5 text-sm font-semibold">DRILL - NOT A REAL CALL</p>
             <p className="mt-8 text-paper/75">Incoming call</p>
             <p className="font-head text-3xl font-semibold">Unknown number</p>
             <p key={line} aria-hidden="true" className="say mt-10 min-h-20 px-5 font-head text-2xl font-semibold text-[#ff8a7d]">{LINES[line]}</p>
-            <button onClick={() => onPlay('golden', false)} className="mt-auto mb-9 flex flex-col items-center gap-3 text-lg font-semibold">
-              <span className="answer grid size-20 place-items-center rounded-full bg-calm"><Handset /></span>
-              Answer the call
-            </button>
+            <div className="mt-auto mb-7 flex flex-col items-center">
+              <p aria-hidden="true" className="nudge mb-5 rounded-full bg-paper px-4 py-1.5 text-base font-semibold text-ink">Tap to answer ↓</p>
+              <button onClick={() => onPlay('golden', false)} aria-label="Answer the call" className="halo rounded-full before:pointer-events-none after:pointer-events-none">
+                <span className="grid size-20 cursor-pointer place-items-center rounded-full bg-calm hover:brightness-125"><span className="answer"><Handset /></span></span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -182,8 +190,8 @@ function useSeen<E extends Element>() {
   return [ref, seen] as const
 }
 
-const Handset = () => (
-  <svg viewBox="0 0 24 24" className="size-9" fill="currentColor" aria-hidden="true">
+const Handset = ({ small = false }: { small?: boolean }) => (
+  <svg viewBox="0 0 24 24" className={small ? 'size-7 shrink-0' : 'size-9'} fill="currentColor" aria-hidden="true">
     <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
   </svg>
 )

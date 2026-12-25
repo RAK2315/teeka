@@ -15,6 +15,7 @@ const curveBox = { x: 230, y: 40, width: 740, height: 500 };
 /** The real report of the first call: the verdict, the climbing curve, then the first slip and the better reply. */
 export function Report() {
   const m = failed.marks;
+  const advice = m.advice!.box!; // "Say this instead" sits just above it
   return (
     <Footage
       clip={failed}
@@ -23,8 +24,8 @@ export function Report() {
       spots={[
         { t0: 0.9, t1: 2.8, box: m.verdict!.box! },
         { t0: 4.4, t1: 6.9, box: curveBox },
-        { t0: 8.5, t1: 10.7, box: { x: 240, y: 34, width: 720, height: 262 } },
-        { t0: 10.75, t1: 13.2, box: { x: 240, y: 318, width: 720, height: 50 } },
+        { t0: 8.5, t1: 10.7, box: { x: 240, y: 36, width: 720, height: advice.y - 28 - 20 - 36 } },
+        { t0: 10.75, t1: 13.2, box: { x: 240, y: advice.y - 24, width: 720, height: 54 } },
       ]}
     />
   );

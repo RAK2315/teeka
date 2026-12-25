@@ -8,10 +8,10 @@ type Caption = { who: 'caller' | 'you' | 'guide'; text: string; en: string | nul
 
 const CAP = 180
 
-export default function Call({ t, language, driver, mock, onReport, onLeave }: {
-  t: T; language: Language; driver: CallDriver; mock: boolean; onReport(r: Report): void; onLeave(): void
+export default function Call({ t, language, driver, mock, answered, onReport, onLeave }: {
+  t: T; language: Language; driver: CallDriver; mock: boolean; answered?: boolean; onReport(r: Report): void; onLeave(): void
 }) {
-  const [phase, setPhase] = useState<Phase>('ringing')
+  const [phase, setPhase] = useState<Phase>(answered ? 'connecting' : 'ringing')
   const [captions, setCaptions] = useState<Caption[]>([])
   const [left, setLeft] = useState(CAP)
   const [audio, setAudio] = useState<MediaStream | null>(null)
@@ -57,6 +57,12 @@ export default function Call({ t, language, driver, mock, onReport, onLeave }: {
       failed: (key) => { setError(key); setPhase('failed') },
     })
   }
+
+  // On the public page the visitor has already pressed "answer", so do not ask twice.
+  useEffect(() => {
+    if (answered) answer()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const guide = captions.find((c) => c.who === 'guide')
   const last = guide ?? captions.findLast((c) => c.who === 'caller')

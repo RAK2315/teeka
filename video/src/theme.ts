@@ -2,18 +2,17 @@ import { continueRender, delayRender, Easing, staticFile } from "remotion";
 
 // Teeka's own fonts and colours (frontend/src/index.css). Rendering waits until the font files are in.
 const FONTS = [
-  ["Fraunces", "fraunces-latin-600", "600"],
-  ["Public Sans", "public-sans-latin-400", "400"],
-  ["Public Sans", "public-sans-latin-600", "600"],
-  ["Mukta", "mukta-devanagari-600", "600"],
+  ["Poppins", "poppins-latin-400", "400"],
+  ["Poppins", "poppins-latin-600", "600"],
+  ["Poppins Hindi", "poppins-devanagari-600", "600"],
 ] as const;
 const fontsReady = delayRender("fonts");
 void Promise.all(
   FONTS.map(async ([family, file, weight]) => document.fonts.add(await new FontFace(family, `url(${staticFile(`fonts/${file}-normal.woff2`)})`, { weight }).load())),
 ).then(() => continueRender(fontsReady));
 
-export const display = "Fraunces, Mukta";
-export const sans = "'Public Sans', Mukta";
+export const display = "Poppins, 'Poppins Hindi'";
+export const sans = "Poppins, 'Poppins Hindi'";
 
 export const c = {
   paper: "#f4f1ea",

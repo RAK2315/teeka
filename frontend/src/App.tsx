@@ -13,7 +13,7 @@ const HOSTED = import.meta.env.VITE_HOSTED === '1'
 type Screen =
   | { at: 'consent'; first?: Scenario }
   | { at: 'check' }
-  | { at: 'call'; driver: CallDriver; mock: boolean }
+  | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
     setLanguage(golden.report.language)
     // /demo#report opens the sample report directly
     if (reportOnly) return setScreen({ at: 'report', report: golden.report, replay: true, note: golden.note })
-    setScreen({ at: 'call', driver: replayCall(golden), mock: golden.placeholder })
+    setScreen({ at: 'call', driver: replayCall(golden), mock: golden.placeholder, answered: HOSTED && !isDemo })
   }
   useEffect(() => {
     if (isDemo) void playDemo()
@@ -56,7 +56,7 @@ export default function App() {
   }
 
   if (screen.at === 'call')
-    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock}
+    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered}
       onReport={(report) => { const replay = !!demo && report.id === demo.report.id; setScreen({ at: 'report', report, replay, note: replay ? demo.note : undefined }) }} onLeave={home} />
   if (screen.at === 'report')
     return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} onRetry={(sid) => start({ sid, persona: screen.report.mock ? 'resistant' : undefined })} />
