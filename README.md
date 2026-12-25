@@ -83,7 +83,7 @@ Two turns are a first reading, not a benchmark. The target is 1.5 s, and the wai
 
 ## See it in one click
 
-Open `/demo`. It plays a recorded drill through the real interface with no microphone, no API key and no network. `/demo#report` opens the sample report directly.
+**https://teeka-scam-drill.vercel.app** plays a sample drill through the real interface, with no microphone and no API key. [`/demo#report`](https://teeka-scam-drill.vercel.app/demo#report) opens the sample report directly. In a local copy, open `/demo`; it needs no network.
 
 The replay currently in the repository is a placeholder made from a scripted run with silent audio, and its report says so. It is to be replaced by a real recorded drill.
 
@@ -164,4 +164,4 @@ Hindi, Tamil and Bengali calls, each with its interface, plus an English interfa
 - Live testing so far covers short Hindi calls in the digital arrest drill. The spoken stop word and the spoken-number cut-off pass in simulation but have not been tested by voice yet. Talking over the caller, live Tamil and Bengali calls, the other two drills and family voice cloning are also still to be tested.
 - Replies take a little under two seconds, which is slower than the 1.5 s target.
 - Bulbul v4 has three Bengali personas, so some roles share a voice.
-- It runs on localhost. Hosting live calls would need HTTPS and a TURN server. `/demo` works from any static host: deploy `frontend/dist`.
+- It runs on localhost. Hosting live calls would need HTTPS and a TURN server. The public copy is replay only. Build it with `VITE_HOSTED=1` and deploy `frontend/dist`.

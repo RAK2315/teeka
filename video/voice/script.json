@@ -1,0 +1,19 @@
+[
+ {"id": "hook1", "beat": "hook", "text": "Somewhere in India, a phone is ringing."},
+ {"id": "hook2", "beat": "hook", "text": "The caller says he's police, and that your parcel had drugs in it."},
+ {"id": "hook3", "beat": "hook", "text": "Stay on the line, and tell no one."},
+ {"id": "promise1", "beat": "promise", "text": "You can't block every call like that."},
+ {"id": "promise2", "beat": "promise", "text": "But you can practise for it."},
+ {"id": "promise3", "beat": "promise", "text": "This is Teeka: a fire drill for scam calls."},
+ {"id": "consent1", "beat": "consent", "text": "First, it asks."},
+ {"id": "consent2", "beat": "consent", "text": "You're told the next call is fake, and you can stop it any time."},
+ {"id": "stop1", "beat": "stop", "text": "Say stop, and it stops."},
+ {"id": "report1", "beat": "report", "text": "Then it shows you exactly where the pressure worked."},
+ {"id": "report2", "beat": "report", "text": "The moment you named your bank."},
+ {"id": "report3", "beat": "report", "text": "And what to say next time."},
+ {"id": "number1", "beat": "number", "text": "Read out a number, and the call cuts off."},
+ {"id": "number2", "beat": "number", "text": "Teeka never saves it."},
+ {"id": "how1", "beat": "how", "text": "Saaras listens, Sarvam 105B writes the caller's lines, Bulbul speaks them, and Prism scores every reply."},
+ {"id": "close1", "beat": "close", "text": "Everyone built a filter."},
+ {"id": "close2", "beat": "close", "text": "We built a vaccine."}
+]

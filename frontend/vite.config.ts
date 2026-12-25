@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+let out = 'dist'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -11,9 +13,10 @@ export default defineConfig({
       // So /demo works on a plain static host with no rewrite rules.
       name: 'demo-page',
       apply: 'build',
+      configResolved(config) { out = config.build.outDir },
       closeBundle() {
-        mkdirSync('dist/demo', { recursive: true })
-        copyFileSync('dist/index.html', 'dist/demo/index.html')
+        mkdirSync(`${out}/demo`, { recursive: true })
+        copyFileSync(`${out}/index.html`, `${out}/demo/index.html`)
       },
     },
   ],
