@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hook1",
+  "beat": "hook",
+  "text": "Imagine your mother picks up a call from an unknown number, and the man on the other end says he's from the police.",
+  "seconds": 4.968
+ },
+ {
+  "id": "hook2",
+  "beat": "hook",
+  "text": "He tells her that a parcel in her name was caught with drugs inside, and that she isn't allowed to tell anyone in the family.",
+  "seconds": 5.614
+ },
+ {
+  "id": "promise1",
+  "beat": "promise",
+  "text": "You can warn her about calls like this, but it's hard to remember a warning when you're scared, so we wanted to give her a way to practise.",
+  "seconds": 6.702
+ },
+ {
+  "id": "promise2",
+  "beat": "promise",
+  "text": "That's why we built Teeka, which is the Hindi word for vaccine, and it works like a fire drill for scam calls.",
+  "seconds": 5.67
+ },
+ {
+  "id": "consent1",
+  "beat": "consent",
+  "text": "Before anything starts, Teeka tells you clearly that the call you're about to get is fake, and it only goes ahead if you say yes.",
+  "seconds": 6.501
+ },
+ {
+  "id": "consent2",
+  "beat": "consent",
+  "text": "You can also stop it whenever you like, so let's pick up and see what happens.",
+  "seconds": 3.354
+ },
+ {
+  "id": "stop1",
+  "beat": "stop",
+  "text": "As soon as you say stop, the scammer is gone, and a calm voice tells you that you're safe.",
+  "seconds": 4.746
+ },
+ {
+  "id": "report1",
+  "beat": "report",
+  "text": "When the call is over, Teeka shows you how the pressure built up, and which of your replies gave something away.",
+  "seconds": 4.924
+ },
+ {
+  "id": "report2",
+  "beat": "report",
+  "text": "Here, it noticed the moment we told him which bank we use, and it suggests what we could say next time.",
+  "seconds": 5.323
+ },
+ {
+  "id": "number1",
+  "beat": "number",
+  "text": "In the bank call, an OTP pops up on your screen just like a real one would, and if you start reading it out, the call ends right there and the number is never saved.",
+  "seconds": 7.449
+ },
+ {
+  "id": "how1",
+  "beat": "how",
+  "text": "Behind all of this, Saaras listens to what you say, Sarvam 105B decides how the caller answers, Bulbul gives him a voice, and Prism scores each of your replies.",
+  "seconds": 10.008
+ },
+ {
+  "id": "close1",
+  "beat": "close",
+  "text": "There will always be a scam call that gets past the filters, so while everyone else built a filter, we built a vaccine.",
+  "seconds": 6.227
+ }
+]

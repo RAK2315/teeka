@@ -1,0 +1,63 @@
+{
+ "beat": "consent",
+ "fps": 30,
+ "ok": true,
+ "seconds": 14.82,
+ "tracks": {
+  "main": {
+   "file": "clips/consent.main.mp4",
+   "start": 0,
+   "seconds": 14.82,
+   "css": {
+    "w": 1200,
+    "h": 675
+   }
+  }
+ },
+ "marks": {
+  "title": {
+   "at": 0.615,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 288,
+    "y": 30.78125,
+    "width": 624,
+    "height": 40
+   }
+  },
+  "stop": {
+   "at": 0.636,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 288,
+    "y": 264.375,
+    "width": 624,
+    "height": 57.59375
+   }
+  },
+  "button": {
+   "at": 0.653,
+   "track": "main",
+   "kind": "box",
+   "box": {
+    "x": 288,
+    "y": 491.5625,
+    "width": 624,
+    "height": 68
+   }
+  },
+  "agree": {
+   "at": 10.28,
+   "track": "main",
+   "kind": "click",
+   "box": {
+    "x": 288,
+    "y": 491.5625,
+    "width": 624,
+    "height": 68
+   }
+  }
+ }
+}

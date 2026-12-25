@@ -9,6 +9,7 @@ Raw takes are named after their text, so an edited sentence gets a new take.
 import asyncio
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import wave
@@ -51,6 +52,22 @@ async def main():
                     print(f"{s['id']:9} {r.getnframes() / RATE:5.1f}s")
                     w.writeframes(r.readframes(r.getnframes()) + bytes(int(RATE * 0.45) * 2))
             print(voice, f"{w.tell() / RATE:.1f}s with pauses")
+        if mode == "all":
+            for_video(voice, script)
+
+
+def for_video(voice, script):
+    """Level each sentence to -19 dBFS for the edit, and list the lengths beside them."""
+    public, listing = HERE.parent / "public" / "voice", []
+    public.mkdir(parents=True, exist_ok=True)
+    for s in script:
+        src, dst = OUT / voice / "final" / f"{s['id']}.wav", public / f"{s['id']}.wav"
+        report = subprocess.run(["ffmpeg", "-i", src, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+        mean = float(re.search(r"mean_volume: (\S+)", report)[1])
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", f"volume={-19 - mean}dB,alimiter=limit=0.84:level=0", "-ar", "48000", dst], check=True)
+        with wave.open(str(dst)) as r:
+            listing.append({**s, "seconds": round(r.getnframes() / r.getframerate(), 3)})
+    (public / "voice.json").write_text(json.dumps(listing, indent=1), encoding="utf-8")
 
 
 asyncio.run(main())

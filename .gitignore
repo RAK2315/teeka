@@ -11,3 +11,5 @@ frontend/dist/
 data/
 .pytest_cache/
 *.log
+video/out/
+video/public/clips/*.mp4
