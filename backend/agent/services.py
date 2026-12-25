@@ -40,7 +40,8 @@ def build(drill, *, clips: dict[str, bytes] | None = None, persona: str = "waver
     llm = SarvamLLMService(
         api_key=config.api_key(),
         # The system message changes every turn, so DrillGate sends it in the context instead.
-        settings=SarvamLLMService.Settings(model="sarvam-105b-conversations", reasoning_effort="none", max_tokens=120),
+        # No reasoning_effort: this model does not reason, and Pipecat refuses every request that sets it.
+        settings=SarvamLLMService.Settings(model="sarvam-105b-conversations", max_tokens=120),
     )
     if clips is not None:
         from agent.family_voice import ClipTTS

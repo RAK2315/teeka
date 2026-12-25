@@ -29,11 +29,9 @@ VOICES = {
     },
 }
 
-SHORTLIST = {
-    "officer": ["ashok_hi_news", "anand_hi_news", "ashok_hi_character", "mukul_hi_suspense"],
+SHORTLIST = {  # no voice appears in both lists, so the two officers can never be the same man
+    "officer": ["ashok_hi_news", "ashok_hi_character", "mukul_hi_suspense", "advait_hi_character", "shubh_hi_customer", "aditya_hi_conversational"],
     "senior": ["mahesh_hi_documentary", "anand_hi_documentary", "ratan_hi_documentary"],
-    "bank": ["aparna_hi_kyc", "sanchita_hi_kyc", "ritu_hi_customer_warm"],
-    "guide": ["aarti_hi_customer", "aparna_hi_customer"],
 }
 
 CALLER_ROLE = {"digital_arrest": "officer", "bank_kyc": "bank", "family_emergency": "relative"}

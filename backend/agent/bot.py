@@ -21,6 +21,7 @@ from agent.engine import CAP_SECONDS, WRAP_UP_SECONDS, Drill
 from agent.processors import DrillGate, LineGuard, SafetyTap
 from agent.recorder import Recorder
 from agent.services import build
+from agent.trace import Trace
 
 
 async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
@@ -28,6 +29,7 @@ async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
     stt, llm, tts, settings_for_voice = build(drill, clips=clips, persona=persona)
     gate = DrillGate(drill, settings_for_voice)
     recorder = Recorder.if_enabled(drill)
+    trace = Trace.if_enabled(drill, gate)
 
     # No VAD analyzer: Sarvam's server-side VAD decides turns, and its docs say adding one gets in the way.
     user, assistant = LLMContextAggregatorPair(
@@ -47,6 +49,7 @@ async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
     worker = PipelineWorker(
         Pipeline([*steps, assistant]),
         params=PipelineParams(audio_in_sample_rate=16000, audio_out_sample_rate=24000, enable_metrics=True),
+        observers=[trace] if trace else [],
         processor_unusable_policy=ProcessorUnusablePolicy.END,
         # The browser only gets text that has been through the number mask, as our own messages.
         rtvi_observer_params=RTVIObserverParams(
@@ -117,6 +120,8 @@ async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
         await drill.settle()
         if recorder:
             recorder.save()
+        if trace:
+            trace.save()
         if clips is not None:
             await family_voice.cleanup(drill.sid, drill.client, drill.db)
         logger.info(f"drill {drill.sid[:8]} ended: {drill.ended.reason}, {len(drill.turns)} turns, {drill.elapsed():.0f}s")

@@ -2,6 +2,7 @@
 
 Scenario lines are translated from Hindi, interface text from English. Then regenerates
 docs/native-check.md, the consent and safety text a native speaker should read.
+Finished translations are cached in data/translate-cache.json, so a rerun never pays twice.
 """
 import asyncio
 import json
@@ -9,6 +10,8 @@ import re
 import sys
 
 from _env import ROOT, client
+
+from sarvam_rest import SarvamError
 
 LINES = ROOT / "backend" / "scenarios" / "lines"
 UI = ROOT / "frontend" / "src" / "i18n"
@@ -33,9 +36,23 @@ async def main():
     if "--check-only" not in sys.argv:
         c, limit = client(), asyncio.Semaphore(4)
 
+        saved = ROOT / "data" / "translate-cache.json"
+        cache = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else {}
+
         async def tr(text, source, target):
+            key = f"{target}|{text}"
             async with limit:
-                return await c.translate(text, source, target)
+                for wait in (5, 10, 20, 40, 60, None):
+                    if key in cache:
+                        break
+                    try:
+                        cache[key] = await c.translate(text, source, target)
+                        saved.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+                    except SarvamError as e:
+                        if "429" not in str(e) or wait is None:
+                            raise
+                        await asyncio.sleep(wait)
+            return cache[key]
 
         hi = json.loads((LINES / "hi.json").read_text(encoding="utf-8"))
         en = json.loads((UI / "en.json").read_text(encoding="utf-8"))
