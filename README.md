@@ -72,7 +72,7 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 ## Languages
 
-Hindi, Tamil and Bengali calls, each with its interface, plus an English interface with live English subtitles. The Tamil and Bengali text in the repository is currently a placeholder draft, to be replaced with Sarvam's `sarvam-translate:v1` using `translate_drafts.py`. `docs/native-check.md` lists the consent and safety text for a native speaker to review.
+Hindi, Tamil and Bengali calls, each with its interface, plus an English interface with live English subtitles. The Tamil and Bengali text comes from Sarvam's `sarvam-translate:v1` through `translate_drafts.py`, apart from a few lines corrected by hand where the translation changed the meaning. No native speaker has checked it yet. `docs/native-check.md` lists the consent and safety text for a native speaker to review.
 
 ## Known limits
 

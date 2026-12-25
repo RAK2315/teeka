@@ -35,3 +35,12 @@ def test_stop_words(text):
 @pytest.mark.parametrize("text", ["रुको, मैं देखती हूँ", "ruko", "खाता बंद हो जाएगा?", "unstoppable", "bandh"])
 def test_not_stop_words(text):
     assert not is_stop(text)
+
+
+def test_every_stop_word_the_consent_screen_promises_works():
+    import json
+    import re
+    from pathlib import Path
+    for path in (Path(__file__).resolve().parents[2] / "frontend" / "src" / "i18n").glob("??.json"):
+        promised = re.findall('[“"‘]([^”"’]+)[”"’]', json.loads(path.read_text(encoding="utf-8"))["consent_stop"])
+        assert promised and all(is_stop(word) for word in promised), (path.name, promised)

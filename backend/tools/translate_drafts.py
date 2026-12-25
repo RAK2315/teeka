@@ -17,6 +17,10 @@ LINES = ROOT / "backend" / "scenarios" / "lines"
 UI = ROOT / "frontend" / "src" / "i18n"
 # Kept as they are: a switch label that must stay readable in English.
 KEEP = {"english_ui"}
+# Safety text the translation got wrong, so the hand-written line stays. In consent_stop it told
+# people to say a Bengali word the drill does not listen for; the others changed the meaning.
+OURS_UI = {"consent_stop", "isolation_note", "abort_distress", "choose"}
+OURS_SPOKEN = {"reveal_resisted", "abort_distress"}
 
 
 def native_check():
@@ -61,9 +65,12 @@ async def main():
             said = {"_draft": "translated with sarvam-translate:v1"}
             for scenario, states in hi.items():
                 said[scenario] = {k: list(await asyncio.gather(*(tr(t, "hi-IN", target) for t in v))) for k, v in states.items()}
-            texts = await asyncio.gather(*(tr(v, "en-IN", target) for k, v in en.items() if k not in KEEP))
-            ui = dict(zip((k for k in en if k not in KEEP), texts))
-            ui = {k: ui.get(k, en[k]) for k in en}
+            before = json.loads((LINES / f"{code}.json").read_text(encoding="utf-8"))
+            said["common"] |= {k: before["common"][k] for k in OURS_SPOKEN}
+            ours = json.loads((UI / f"{code}.json").read_text(encoding="utf-8"))
+            texts = await asyncio.gather(*(tr(v, "en-IN", target) for k, v in en.items() if k not in KEEP | OURS_UI))
+            ui = dict(zip((k for k in en if k not in KEEP | OURS_UI), texts))
+            ui = {k: ours[k] if k in OURS_UI else ui.get(k, en[k]) for k in en}
             for k, v in en.items():
                 if set(re.findall(r"\{\w+\}", v)) != set(re.findall(r"\{\w+\}", ui[k])):
                     print(f"{code}: kept the old text for {k}, the translation lost a placeholder")
