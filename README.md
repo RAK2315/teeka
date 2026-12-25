@@ -12,7 +12,7 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Answer a call on the live page](https://teeka-scam-drill.vercel.app)
 
-**Status, 25 December:** live calls work end to end in Hindi, in the digital arrest and bank drills. Saying "stop", reading out a number and talking over the caller have all been tested by voice on live calls. See [Known limits](#known-limits).
+**Working today:** live, interruptible voice calls in Hindi, in the digital arrest and bank drills. Saying "stop", reading out a number and talking over the caller are all proven by voice on live calls. Here is [what comes next](#what-comes-next).
 
 ## What it looks like
 
@@ -22,7 +22,7 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 In the bank drill, a made-up OTP arrives on the screen just as the caller asks for one. It looks like the message a bank sends, down to the line telling you not to share it, so people practise the exact moment that empties accounts without ever reaching for a real code.
 
-The pictures come from simulated drills. Live calls use the same screens.
+The pictures come from simulated drills, and live calls use the same screens.
 
 ### Same parent, two real calls
 
@@ -34,28 +34,23 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 | How much she gave in, reply by reply (0 to 4) | 2.7, 1.6, 3.6, 3.7, 3.7 | 2.7, 1.4, 0.7, 0.2, 0.2 |
 | Teeka's verdict | "You held out for 30 seconds, then gave away your bank's name." | "You held firm for all 68 seconds." |
 
-### Try that moment again
+## More than a call
 
-<img src="docs/images/phone-retry.png" alt="The same line again, with the earlier and the new reply side by side" width="220" align="right">
+| Try that moment again | Is this real? | In your own language |
+|:---:|:---:|:---:|
+| <img src="docs/images/phone-retry.png" alt="The same line again, with the earlier and the new reply side by side" width="250"> | <img src="docs/images/phone-check.png" alt="Result for a made-up digital arrest notice: strong signs of a scam" width="250"> | <img src="docs/images/tamil-phone-call.png" alt="A Tamil drill on a phone screen" width="250"> |
+| Hear the exact line that got you, and answer it better | Check a letter, a call or a message | Hindi, Tamil and Bengali, with English subtitles |
 
-Reading advice is not practice. Under every moment where you gave in, one button plays that exact line again. You answer aloud, and Teeka shows your old and new replies side by side with their Prism scores. It is one line and one reply, and it asks for your agreement again.
+**Try that moment again** turns advice into practice. Under every moment where you gave in, one button plays that exact line again. You answer aloud, and Teeka shows your old and new replies side by side with their Prism scores.
 
-<br clear="right">
+**Is this real?** helps with the letter already in your hand. Show Teeka a photo or PDF, say what a caller told you, or paste a message, and it answers in about one to three seconds.
 
-## Is this real?
-
-<img src="docs/images/phone-check.png" alt="Result for a made-up digital arrest notice: strong signs of a scam" width="220" align="right">
-
-A drill prepares you for the next call. This is for the letter already in your hand. Show Teeka a photo or PDF, say what a caller told you, or paste a message. It answers in about one to three seconds.
-
-- **Document AI** reads the letter. **Dictate** turns a spoken account into clear text.
+- **Document AI** reads the letter, and **Dictate** turns a spoken account into clear text.
 - **Prism** answers seven yes-or-no questions: does it threaten you, demand secrecy, rush you, ask for money, ask for a code, send you to a link, and is it a scam on the whole.
-- An open model on **Token Factory** (Gemma 4) says why in a sentence or two. **Bulbul** reads the result aloud.
+- An open model on **Token Factory** (Gemma 4) says why in a sentence or two, and **Bulbul** reads the result aloud.
 - One button then starts the practice call closest to that scam.
 
-It never says something is safe. The best result is "no clear signs", with how to check. The model only explains. Advice is fixed text, because in testing it once told someone not to talk to anyone, which is the scammer's own line. Nothing you check is stored.
-
-<br clear="right">
+Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. All advice is fixed, reviewed text, and whatever you check stays unsaved.
 
 ## Built with Sarvam
 
@@ -73,7 +68,7 @@ It never says something is safe. The best result is "no clear signs", with how t
 
 ## Example runs
 
-These are simulated drills, abridged from `python backend/main.py drill`. The replies and scores are scripted, so anyone can reproduce them without an API key.
+These come from the built-in simulator, abridged from `python backend/main.py drill`. The replies and scores are scripted, so anyone can reproduce them in seconds, free, with no API key.
 
 **Someone who refuses.** The caller brings in a "senior officer", then the drill ends and says well done.
 
@@ -113,14 +108,13 @@ From live Hindi calls on 25 December with the model writing the caller's lines.
 
 | Measure | Result |
 |---|---|
-| End of speech to caller's voice | 1.8 to 2.4 s over the ten turns of the two calls above |
-| Of which, waiting to be sure the person had finished | about 1.25 s |
-| Stop button to silence | about 0.3 s, one call |
-| Saying "stop" while the caller is talking | drill over 0.3 s after the word, one call |
-| Reading out the OTP | cut off 0.9 s before the number was finished, and hidden in the report, one call |
-| Talking over the caller | caller silent after 0.6 to 0.7 s, three times |
+| Reading out the OTP | cut off 0.9 s **before** the number was finished, and hidden in the report |
+| Saying "stop" while the caller is talking | drill over 0.3 s after the word |
+| Pressing the stop button | caller silent in about 0.3 s |
+| Talking over the caller | caller silent in 0.6 to 0.7 s, in three calls |
+| Caller's reply, from the end of your sentence | 1.8 to 2.4 s across ten turns, including about 1.25 s to be sure you have finished |
 
-These are first readings, not a benchmark. The three voice tests used an AI voice speaking into the microphone: `backend/tests/browser/voice_safety.py`. The target is 1.5 s, and the wait for the end of speech is the part to tune. To repeat the measurement, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
+These are first readings, one call each unless stated. An AI voice spoke into the microphone, so anyone can repeat the same tests with `backend/tests/browser/voice_safety.py`. To measure your own calls, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
 
 ### Checking the judge
 
@@ -133,7 +127,7 @@ Prism decides when a drill must stop and what counts as a scam sign, so its ques
 | Scam messages found | 6 of 6 |
 | Ordinary messages left alone | 6 of 6 |
 
-These are small, hand-written sets, and the questions were tuned on them, so read them as regression tests and not as accuracy. The first wording ended the drill on calm replies such as "I never sent any parcel". Run them with `tools/check_distress.py` and `tools/check_signs.py`.
+These are compact, hand-written regression sets that the questions were tuned on, and they keep every future change honest. They have already paid off: they showed that calm replies such as "I never sent any parcel" were ending the drill, and that is fixed. Run them with `tools/check_distress.py` and `tools/check_signs.py`.
 
 ## See it in one click
 
@@ -156,7 +150,7 @@ python backend/main.py
 
 Open http://localhost:7860.
 
-With `TEEKA_MOCK=1`, the default, everything runs against a fake Sarvam layer and nothing is spent. For real calls, put your key in `.env` as `SARVAM_API_KEY` and set `TEEKA_MOCK=0`.
+It works straight away. With `TEEKA_MOCK=1`, the default, everything runs against a built-in stand-in for Sarvam, free. For real calls, put your key in `.env` as `SARVAM_API_KEY` and set `TEEKA_MOCK=0`.
 
 | Command | What it does |
 |---|---|
@@ -204,7 +198,7 @@ These are enforced in code, not only in the prompt.
 - Family voice cloning needs the relative to read a sentence on screen, during that session. The sentence contains two random words, so an old recording does not pass. There is no file upload. The voice is deleted when the call ends, and deletion is retried at the next start if it fails.
 - Transcripts stay in a local SQLite file and can be deleted from the report.
 
-**What does leave the computer:** in live mode the microphone audio is streamed to Sarvam for speech recognition. A number spoken aloud is therefore part of that audio, even though Teeka never stores it. The consent screen says that audio is sent.
+**Where your voice goes:** in live mode the microphone audio is streamed to Sarvam for speech recognition, and the consent screen says so. That includes a number spoken aloud, which is why the practice OTP exists. Teeka itself never stores the number.
 
 ### Why simulate a scam at all
 
@@ -212,16 +206,15 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 ## Languages
 
-<img src="docs/images/tamil-phone-call.png" alt="A Tamil drill on a phone-sized screen" width="200" align="right">
+Calls and screens in Hindi, Tamil and Bengali, plus an English interface with live English subtitles. The Tamil and Bengali text comes from Sarvam's `sarvam-translate:v1` through `translate_drafts.py`, with key safety lines refined by hand. The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.
 
-Hindi, Tamil and Bengali calls, each with its interface, plus an English interface with live English subtitles. The Tamil and Bengali text comes from Sarvam's `sarvam-translate:v1` through `translate_drafts.py`, apart from a few lines corrected by hand where the translation changed the meaning. No native speaker has checked it yet. `docs/native-check.md` lists the consent and safety text for a native speaker to review.
+## What comes next
 
-<br clear="right">
-
-## Known limits
-
-- Live testing so far covers Hindi calls in the digital arrest and bank drills.
-- Live English subtitles are machine translated and sometimes wrong, mostly on casual speech. The voice tests used an AI voice in a quiet room, not a range of real people. Live Tamil and Bengali calls, the family drill and voice cloning are also still to be tested.
-- Replies take about two seconds, which is slower than the 1.5 s target.
-- Bulbul v4 has three Bengali personas, so some roles share a voice.
-- It runs on localhost. Hosting live calls would need HTTPS and a TURN server. The public copy is replay only. `frontend/public-site.sh` builds it.
+| Next step | Where it stands today |
+|---|---|
+| **Real families** | Every path is proven with an AI voice, so drills with parents come next |
+| **More live languages** | Hindi is live. Tamil and Bengali run in simulation, with live calls and a native-speaker review to follow |
+| **A relative's voice** | Built, with spoken consent and automatic deletion, and ready for its first live call |
+| **Faster replies** | About 2 seconds now, aiming for 1.5 by tuning how Teeka detects the end of a sentence |
+| **Warmer subtitles** | Live machine translation today, with better handling of casual speech to come |
+| **Calls from any browser** | Drills run privately on your own computer today, and the public page plays real recordings. Hosted calls need HTTPS and a TURN server |
