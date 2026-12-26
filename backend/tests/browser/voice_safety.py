@@ -50,7 +50,9 @@ class Call:
         self.page, self.rest, self.heard = page, rest, 0
 
     async def begin(self, scenario, language="hi"):
-        await self.page.goto(BASE)
+        await self.page.goto(BASE + (f"/?judge={os.environ['TEEKA_JUDGE_CODE']}" if os.getenv("TEEKA_JUDGE_CODE") else ""))
+        if await self.page.get_by_role("button", name="Listen to one first").count():
+            await self.page.get_by_role("button", name="Call me").first.click()  # the public front page
         await to_consent(self.page, scenario, language)
         await agree(self.page)
         await self.answer()
@@ -197,6 +199,11 @@ async def main(names):
 
         async def one(name):
             page = await b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            if folder := os.getenv("CAP_FILES"):  # try a build at its real address before publishing it
+                async def serve(route, request):
+                    path = Path(folder) / (request.url.split("?")[0].removeprefix(BASE).strip("/") or "index.html")
+                    await route.fulfill(path=path) if path.is_file() else await route.abort()
+                await page.route(f"{BASE}/**", serve)
             await page.add_init_script(HOOK)
             await page.add_init_script(SOCKET_HOOK)
             try:

@@ -10,7 +10,7 @@ Scammers in India call people pretending to be police. They say a parcel in your
 
 Most products try to block that call. Teeka calls you on purpose. It runs a realistic scam on you, in your own language, while you are safe, and then shows you where the pressure worked. It is a fire drill for scam calls.
 
-### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Answer a call on the live page](https://teeka-scam-drill.vercel.app)
+### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Take a real call in your browser](https://teeka-scam-drill.vercel.app)
 
 **Working today:** live, interruptible voice calls in ten Indian languages. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
@@ -131,11 +131,13 @@ Prism decides when a drill must stop and what counts as a scam sign, so its ques
 
 These are compact, hand-written regression sets that the questions were tuned on, and they keep every future change honest. They have already paid off: they showed that calm replies such as "I never sent any parcel" were ending the drill, and that is fixed. Run them with `tools/check_distress.py` and `tools/check_signs.py`.
 
-## See it in one click
+## Try it in your browser
 
-**https://teeka-scam-drill.vercel.app** plays both calls through the real interface, with no microphone and no API key. [`/demo#report`](https://teeka-scam-drill.vercel.app/demo#report) opens the first report directly. In a local copy, open `/demo`; it needs no network.
+**https://teeka-scam-drill.vercel.app** places a real call. Press "Call me", choose a dose and a language, agree, and talk back. There is no sign-up. Calls are limited per visitor and per day, and transcripts are deleted within the hour.
 
-The two replays are the live calls described above, recorded with sound.
+No microphone? "Listen to one first" plays the two live calls described above, and [`/demo#report`](https://teeka-scam-drill.vercel.app/demo#report) opens the first report directly. In a local copy, `/demo` needs no network.
+
+The page is on Vercel and the call server is on Render, set up by [`render.yaml`](render.yaml). `frontend/public-site.sh` builds the page.
 
 ## Set up
 
@@ -227,4 +229,4 @@ Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, 
 | **A relative's voice** | Cloning, the consent check and deletion work on the live service. A full family call with it comes next |
 | **Even faster replies** | About 1.5 seconds now. The next gain is in how Teeka detects the end of a sentence |
 | **Warmer subtitles** | Live machine translation today, with better handling of casual speech to come |
-| **Calls from any browser** | Drills run privately on your own computer today, and the public page plays real recordings. Hosted calls need HTTPS and a TURN server |
+| **More room for callers** | Anyone can take a live call at the public link today, two at a time and with daily limits, on a free server. A bigger server comes next |
