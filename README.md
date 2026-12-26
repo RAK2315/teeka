@@ -47,6 +47,8 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 
 **Scams going round now.** Scammers change their story, so Teeka keeps up. Once a day a Sarvam **Managed Agent** searches government sites, reads the new warnings, and returns each scam with what gives it away and the page it came from. Code drops anything without an official page, and anything containing a link or a long number. Where a scam matches a practice call, one press starts it.
 
+**Talk it through** is for the minutes after a real call. A calm helper, built on Sarvam **Voice Agents**, listens in the person's own language and asks one question at a time. If money has gone or a code was shared, it says it is not their fault and sends them to 1930 and their bank first. It never asks for a number, never says a call was genuine, and never promises the money back.
+
 Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
 
 ### The vaccine card, and a mystery call
@@ -69,6 +71,7 @@ The fourth dose is a **mystery call**. The caller from "your bank" may be a scam
 | **Token Factory** (Gemma 4) | Explains the warning signs in plain words | [`api/check.py`](backend/api/check.py) |
 | **Voice cloning** | Lets a consenting relative lend their voice to the family drill | [`agent/family_voice.py`](backend/agent/family_voice.py) |
 | **Managed Agents** (the agent system behind Cowork) | Searches official Indian websites once a day for new scam warnings | [`scout.py`](backend/scout.py) |
+| **Voice Agents** | The calm helper people can talk to after a worrying call | [`api/helper.py`](backend/api/helper.py), [`Helper.tsx`](frontend/src/Helper.tsx) |
 
 ## Example runs
 
@@ -209,6 +212,8 @@ These are enforced in code, not only in the prompt.
 - On your own computer, transcripts stay in a local SQLite file and can be deleted from the report. The hosted copy deletes them within the hour, limits calls per visitor and per day, and never clones a voice.
 
 **Where your voice goes:** in live mode the microphone audio is streamed to Sarvam for speech recognition, and the consent screen says so. That includes a number spoken aloud, which is why the practice OTP exists. Teeka itself never stores the number.
+
+The helper is the one part of Teeka where the call is recorded, by Sarvam's Voice Agents service, and its start screen says so before anyone speaks. The browser connects to Sarvam with a single-use address from our server, so the key never leaves the server.
 
 ### Why simulate a scam at all
 

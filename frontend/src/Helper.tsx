@@ -47,6 +47,7 @@ export default function Helper({ t, language, english, onEnglish, onBack }: { t:
       const own = language.slice(0, 2) as Ui
       const [sdk] = await Promise.all([import('@sarvam/voice-agents-sdk/browser'), load(own)])
       if (gone.current) return
+      const hello = translator(own)('help_hello')
       const audio = new sdk.BrowserAudioInterface(16000)
       const call = new sdk.ConversationAgent({
         ...helperRoute(),
@@ -56,7 +57,7 @@ export default function Helper({ t, language, english, onEnglish, onBack }: { t:
           org_id: 'teeka', workspace_id: 'teeka', app_id: 'helper', // the server fills in the real ones
           user_identifier: 'visitor', user_identifier_type: 'custom', interaction_type: sdk.InteractionType.CALL,
           input_sample_rate: 16000, output_sample_rate: 16000,
-          initial_language_name: NAMES[language] as never, initial_bot_message: translator(own)('help_hello'),
+          initial_language_name: NAMES[language] as never, initial_bot_message: hello,
         },
         transcriptCallback: async (m) => {
           const who = String(m.role) === 'user' ? 'you' : 'helper'
@@ -77,6 +78,7 @@ export default function Helper({ t, language, english, onEnglish, onBack }: { t:
         outputGainNode.connect(analyser)
         setSound(analyser)
       }
+      setLines((all) => [{ who: 'helper', text: hello }, ...all]) // spoken first, but Sarvam sends no text for it
       setPhase('live')
     } catch (e) {
       failed((e as Error).name === 'RateLimitError' ? 'help_limit' : problem(e))
