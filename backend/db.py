@@ -39,10 +39,13 @@ class DB:
         self.c.execute("PRAGMA foreign_keys=ON")
         self.c.execute("PRAGMA secure_delete=ON")  # deleted transcripts are overwritten, not just unlinked
         self.c.executescript(SCHEMA)
+        if "mystery" not in {r["name"] for r in self.c.execute("PRAGMA table_info(sessions)")}:
+            self.c.execute("ALTER TABLE sessions ADD COLUMN mystery INTEGER NOT NULL DEFAULT 0")
+            self.c.execute("ALTER TABLE sessions ADD COLUMN created_at REAL")
 
-    def create_session(self, scenario: str, language: str, mock: bool) -> str:
+    def create_session(self, scenario: str, language: str, mock: bool, mystery: bool = False) -> str:
         sid = uuid.uuid4().hex
-        self.c.execute("INSERT INTO sessions(id,scenario,language,mock) VALUES(?,?,?,?)", (sid, scenario, language, int(mock)))
+        self.c.execute("INSERT INTO sessions(id,scenario,language,mock,mystery,created_at) VALUES(?,?,?,?,?,?)", (sid, scenario, language, int(mock), int(mystery), time.time()))
         return sid
 
     def session(self, sid: str) -> dict | None:
@@ -90,6 +93,9 @@ class DB:
 
     def delete(self, sid: str) -> bool:
         return self.c.execute("DELETE FROM sessions WHERE id=?", (sid,)).rowcount > 0
+
+    def older_than(self, seconds: float) -> list[str]:
+        return [r["id"] for r in self.c.execute("SELECT id FROM sessions WHERE created_at < ?", (time.time() - seconds,))]
 
     def save_voice(self, sid, voice_id):
         self.c.execute("INSERT OR REPLACE INTO voices VALUES(?,?,?)", (sid, voice_id, time.time()))

@@ -16,3 +16,13 @@ def api_key() -> str:
     if not key:
         raise RuntimeError("SARVAM_API_KEY is not set in .env (needed because TEEKA_MOCK=0)")
     return key
+
+
+def is_public() -> bool:
+    """TEEKA_PUBLIC=1 on the hosted server: WebSocket calls, daily limits, and transcripts deleted within the hour."""
+    return os.getenv("TEEKA_PUBLIC") == "1"
+
+
+def origins() -> list[str]:
+    """The sites allowed to use a hosted server from the browser."""
+    return [o.strip() for o in os.getenv("TEEKA_ORIGINS", "https://teeka-scam-drill.vercel.app").split(",") if o.strip()]

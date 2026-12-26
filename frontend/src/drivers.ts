@@ -1,12 +1,31 @@
 import { PipecatClient } from '@pipecat-ai/client-js'
 import { SmallWebRTCTransport } from '@pipecat-ai/small-webrtc-transport'
+import { WebSocketTransport } from '@pipecat-ai/websocket-transport'
+import type { Key } from './i18n'
 import type { CallDriver, CallEvent, Report } from './types'
+
+/** Empty when this page and the server are the same site, which is how it runs on your own computer. */
+const SERVER = (import.meta.env.VITE_API ?? '').replace(/\/$/, '')
+const JUDGE = new URLSearchParams(location.search).get('judge') ?? ''
+
+export type Config = { mock: boolean; public: boolean; family: string[]; personas: string[] }
+let config: Promise<Config> | undefined
+/** Asked once. A server that was asleep gets time to wake up. */
+export const getConfig = () => (config ??= wake().catch((e) => { config = undefined; throw e }))
+async function wake(): Promise<Config> {
+  for (let tries = 0; ; tries++) {
+    try { return await api<Config>('/config') } catch (e) { if (!SERVER || tries >= 14) throw e }
+    await new Promise((done) => setTimeout(done, 5000))
+  }
+}
+
+export const problem = (e: unknown): Key => (({ limit: 'err_limit', busy: 'err_busy' }) as Record<string, Key>)[(e as Error).message] ?? 'connect_error'
 
 export async function api<R>(path: string, method = 'GET', body?: unknown): Promise<R> {
   const raw = body instanceof Blob
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${SERVER}/api${path}`, {
     method,
-    headers: body && !raw ? { 'content-type': 'application/json' } : undefined,
+    headers: { ...(body && !raw ? { 'content-type': 'application/json' } : {}), ...(JUDGE ? { 'x-teeka-judge': JUDGE } : {}) },
     body: raw ? body : body ? JSON.stringify(body) : undefined,
   })
   const data = await res.json().catch(() => ({}))
@@ -14,17 +33,18 @@ export async function api<R>(path: string, method = 'GET', body?: unknown): Prom
   return data
 }
 
-export function liveCall(sid: string, persona?: string): CallDriver {
+export function liveCall(sid: string, hosted: boolean, persona?: string): CallDriver {
   let client: PipecatClient | undefined
   let audio: HTMLAudioElement | undefined
   let closed = false
+  const socket = hosted ? new WebSocketTransport({ recorderSampleRate: 16000, playerSampleRate: 24000 }) : undefined
   return {
     connect(on) {
       let done = false
       const over = () => { if (!done && !closed) { done = true; on.over() } }
       const fail = (key: 'mic_error' | 'connect_error') => { if (!done && !closed) { done = true; on.failed(key) } }
       client = new PipecatClient({
-        transport: new SmallWebRTCTransport(),
+        transport: socket ?? new SmallWebRTCTransport(),
         enableMic: true,
         enableCam: false,
         callbacks: {
@@ -41,8 +61,14 @@ export function liveCall(sid: string, persona?: string): CallDriver {
           onDisconnected: over,
         },
       })
-      const endpoint = new URL(`/api/sessions/${sid}/offer${persona ? `?persona=${persona}` : ''}`, location.href).href
-      client.connect({ webrtcRequestParams: { endpoint } }).then(() => { if (!closed) on.connected() }, () => fail('connect_error'))
+      const url = new URL(`${SERVER}/api/sessions/${sid}/${hosted ? 'ws' : 'offer'}${persona ? `?persona=${persona}` : ''}`, location.href).href
+      client.connect(hosted ? { wsUrl: url.replace(/^http/, 'ws') } : { webrtcRequestParams: { endpoint: url } }).then(() => {
+        if (closed) return
+        // The transport plays the caller itself and offers no stream, so borrow its analyser for the waveform.
+        const player = (socket as unknown as { _mediaManager?: { _wavStreamPlayer?: { analyser?: AnalyserNode } } })?._mediaManager?._wavStreamPlayer
+        if (player?.analyser) on.audio(player.analyser)
+        on.connected()
+      }, () => fail('connect_error'))
     },
     stop: () => client?.sendClientMessage('stop'),
     say: (text) => client?.sendClientMessage('say', { text }),

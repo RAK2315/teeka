@@ -44,3 +44,8 @@ def test_every_stop_word_the_consent_screen_promises_works():
     for path in (Path(__file__).resolve().parents[2] / "frontend" / "src" / "i18n").glob("??.json"):
         promised = re.findall('[“"‘]([^”"’]+)[”"’]', json.loads(path.read_text(encoding="utf-8"))["consent_stop"])
         assert promised and all(is_stop(word) for word in promised), (path.name, promised)
+
+
+def test_talking_about_a_closed_account_is_not_the_stop_word():
+    assert not is_stop("আপনারা কি আমার অ্যাকাউন্ট বন্ধ করে দেবেন?")
+    assert is_stop("বন্ধ করুন") and is_stop("এটা বন্ধ করো, আমি পারছি না")

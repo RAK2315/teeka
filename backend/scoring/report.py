@@ -4,6 +4,8 @@ Times come from stored timestamps. Every other figure is a stored Prism answer, 
 plain average of them (the tactics bars).
 """
 
+from scenarios.definitions import HONEST
+
 GAVE_AWAY = 0.5
 WENT_ALONG = 3
 ISOLATION = 0.6
@@ -20,6 +22,7 @@ def build(session: dict, turns: list[dict], abort: dict | None) -> dict:
         levers = {n: sum(t["levers"][n] for t in scored) / len(scored) for n in names}
     return {
         "id": session["id"], "scenario": session["scenario"], "language": session["language"], "mock": bool(session["mock"]),
+        "mystery": bool(session["mystery"]), "honest": session["scenario"] in HONEST,
         "end_reason": session["end_reason"], "duration_ms": session["ended_ms"],
         "abort": abort and {"reason": abort["reason"], "probability": abort["probability"], "at_ms": abort["at_ms"]},
         "turns": out, "unscored": len(out) - len(scored),

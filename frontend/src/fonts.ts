@@ -1,4 +1,5 @@
-// Bundled, so the demo works with the network off. Only the weights used. Poppins covers Latin and Hindi.
+// Bundled, so the demo works with the network off. Only the weights used. Poppins covers Latin, Hindi and Marathi. A browser
+// only fetches a font when its script is on the page.
 import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-600.css'
 import '@fontsource/poppins/devanagari-400.css'
@@ -7,3 +8,15 @@ import '@fontsource/mukta-malar/tamil-400.css'
 import '@fontsource/mukta-malar/tamil-600.css'
 import '@fontsource/hind-siliguri/bengali-400.css'
 import '@fontsource/hind-siliguri/bengali-600.css'
+import '@fontsource/hind-guntur/telugu-400.css'
+import '@fontsource/hind-guntur/telugu-600.css'
+import '@fontsource/hind-vadodara/gujarati-400.css'
+import '@fontsource/hind-vadodara/gujarati-600.css'
+import '@fontsource/mukta-mahee/gurmukhi-400.css'
+import '@fontsource/mukta-mahee/gurmukhi-600.css'
+import '@fontsource/noto-sans-kannada/kannada-400.css'
+import '@fontsource/noto-sans-kannada/kannada-600.css'
+import '@fontsource/manjari/malayalam-400.css'
+import '@fontsource/manjari/malayalam-700.css'
+import '@fontsource/noto-sans-oriya/oriya-400.css'
+import '@fontsource/noto-sans-oriya/oriya-600.css'

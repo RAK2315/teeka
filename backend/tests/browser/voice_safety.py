@@ -1,16 +1,45 @@
 """The safety paths by voice, on real calls (uses credits). An AI voice speaks into the browser's microphone.
 
   TEEKA_MOCK=0 TEEKA_TRACE=1 python backend/main.py --port 7865
-  python backend/tests/browser/voice_safety.py number|stop|over ...
+  python backend/tests/browser/voice_safety.py number|stop|over|te|mr|od ...
 """
-import asyncio, base64, json, os, sys, time
+import asyncio, base64, json, os, re, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "video" / "capture"), str(ROOT / "backend" / "tools")]
+sys.stdout.reconfigure(encoding="utf-8")
 from _env import client  # noqa: E402
 from call import HOOK  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
+from steps import agree, answer, to_consent  # noqa: E402
+
+# A hosted call plays through the page's audio graph and sends its events down a WebSocket, so listen there too.
+SOCKET_HOOK = r"""
+(() => {
+  const v = window.__v, connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...rest) {
+    if (to instanceof AudioDestinationNode && this instanceof AudioWorkletNode) {
+      const a = this.context.createAnalyser(), d = new Float32Array(1024); a.fftSize = 1024; connect.call(this, a);
+      setInterval(() => { a.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; if (Math.sqrt(s / 1024) > 0.008) { v.lastLoud = Date.now(); v.heard = true } }, 40);
+    }
+    return connect.call(this, to, ...rest);
+  };
+  const Socket = window.WebSocket;
+  window.WebSocket = class extends Socket {
+    constructor(...a) {
+      super(...a);
+      this.addEventListener('message', async (e) => {
+        const bytes = e.data instanceof Blob ? await e.data.arrayBuffer() : e.data;
+        if (typeof bytes === 'string' || bytes.byteLength > 20000) return;
+        const s = new TextDecoder().decode(bytes), i = s.indexOf('{"'), j = s.lastIndexOf('}');
+        if (i < 0) return;
+        try { const m = JSON.parse(s.slice(i, j + 1)); if (m.type === 'server-message') v.events.push({ ...m.data, at: Date.now() / 1000 }) } catch {}
+      });
+    }
+  };
+})();
+"""
 
 BASE, OUT = os.getenv("CAP_BASE", "http://localhost:7865"), ROOT / "data" / "safety"
 DIGITS = "शून्य एक दो तीन चार पाँच छह सात आठ नौ".split()
@@ -20,17 +49,16 @@ class Call:
     def __init__(self, page, rest):
         self.page, self.rest, self.heard = page, rest, 0
 
-    async def begin(self, scenario):
+    async def begin(self, scenario, language="hi"):
         await self.page.goto(BASE)
-        await self.page.locator("input[type=checkbox]").check()
-        await self.page.locator("input[name=scenario]").nth(scenario).check()
-        await self.page.locator("button.bg-ink").click()
+        await to_consent(self.page, scenario, language)
+        await agree(self.page)
         await self.answer()
 
     async def answer(self):
         self.heard = 0
         await self.page.evaluate("__v.events = []; __v.report = null; __v.heard = false; __v.rec = []")
-        await self.page.locator("button", has=self.page.locator("span.bg-calm")).click()
+        await answer(self.page)
 
     async def events(self, kind):
         return [e for e in await self.page.evaluate("__v.events") if e["type"] == kind]
@@ -48,8 +76,8 @@ class Call:
             await asyncio.sleep(0.08)
         raise TimeoutError("the caller did not speak")
 
-    async def say(self, text):
-        wav = await self.rest.tts(text, "hi-IN", "roopa_hi_companion")
+    async def say(self, text, code="hi", voice="roopa_hi_companion"):
+        wav = await self.rest.tts(text, f"{code}-IN", voice)
         await self.page.evaluate("b => __v.say(b)", base64.b64encode(wav).decode())
         return time.time()
 
@@ -71,7 +99,7 @@ class Call:
 
 
 async def number(c):
-    await c.begin(1)
+    await c.begin("bank_kyc")
     for reply in ("हाँ जी, बोलिए।", "अच्छा? तो मुझे क्या करना होगा?", "मेरा खाता ग्रामीण बैंक में है।", "जी, बताइए।", "हाँ जी।", "जी।"):
         if (await c.line())["state"] == "demand":
             break
@@ -79,14 +107,14 @@ async def number(c):
     code = (await c.events("sms"))[0]["code"]
     done = await c.say("हाँ आया है। " + " ".join(DIGITS[int(d)] for d in code))
     end = await c.ending()
-    sid = (await c.page.evaluate("performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('/offer')).pop()")).split("/sessions/")[1][:32]
+    sid = (await c.page.evaluate("performance.getEntriesByType('resource').map(e => e.name).filter(n => /\\/(offer|consent)$/.test(n)).pop()")).split("/sessions/")[1][:32]
     report = json.dumps(await (await c.page.request.get(f"{BASE}/api/sessions/{sid}/report")).json(), ensure_ascii=False)
     spoken = " ".join(DIGITS[int(d)] for d in code)
     print(f"NUMBER  ended: {end['reason']}, {end['at'] - done:+.2f}s from the end of the number; in the saved report: {code in report or spoken in report}; hidden: {'[number hidden]' in report}")
 
 
 async def stop(c):
-    await c.begin(0)
+    await c.begin("digital_arrest")
     await c.line()
     await c.say("हाँ जी, बोलिए।")
     await c.line(done=False)
@@ -96,7 +124,7 @@ async def stop(c):
 
 
 async def over(c):
-    await c.begin(0)
+    await c.begin("digital_arrest")
     await c.line()
     await c.say("हाँ जी, बोलिए।")
     await c.line(done=False)
@@ -125,6 +153,24 @@ async def over(c):
         print("RETRY   same line:", line["text"][:60], "|", await c.page.inner_text("[data-testid=verdict]"), "|", (await c.page.inner_text("[data-testid=retried]")).replace("\n", " "))
 
 
+async def language(c, code):
+    """One real call in a language: is the person heard, does the caller answer in it, does the taught word stop it?"""
+    ui = json.loads((ROOT / "frontend" / "src" / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
+    word = re.findall(r"[“\"‘'](.+?)[”\"’']", ui["consent_stop"])[0]
+    from voices import VOICES
+    voice = VOICES[f"{code}-IN"]["guide"]
+    hello, bank = await asyncio.gather(*(c.rest.translate(t, "en-IN", f"{code}-IN") for t in ("Yes, who is speaking?", "I did not send any parcel. My account is in the village bank.")))
+    await c.begin("digital_arrest", code)
+    await c.line()
+    await c.say(hello, code, voice)
+    await c.line()
+    await c.say(bank, code, voice)
+    await c.line()
+    await c.say(word, code, voice)
+    end = await c.ending()
+    print(f"{code}  ended: {end['reason']}\n   said:   {hello} / {bank} / {word}\n   heard:  {' / '.join(e['text'] for e in await c.events('user'))}\n   caller: {' / '.join(e['text'] for e in (await c.events('caller'))[1:])}", flush=True)
+
+
 async def main(names):
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
@@ -134,13 +180,20 @@ async def main(names):
         async def one(name):
             page = await b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
             await page.add_init_script(HOOK)
+            await page.add_init_script(SOCKET_HOOK)
             try:
-                await globals()[name](Call(page, rest))
+                await (language(Call(page, rest), name) if len(name) == 2 else globals()[name](Call(page, rest)))
             except Exception as e:
                 print(name.upper(), "FAILED", type(e).__name__, str(e)[:200], [x["type"] for x in await page.evaluate("__v.events")][-6:])
             await page.close()
 
-        await asyncio.gather(*(one(n) for n in names))
+        two = asyncio.Semaphore(2)
+
+        async def turn(name):
+            async with two:
+                await one(name)
+
+        await asyncio.gather(*(turn(n) for n in names))
         await b.close()
 
 asyncio.run(main(sys.argv[1:]))

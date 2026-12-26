@@ -14,7 +14,7 @@ from typing import Callable
 from loguru import logger
 
 from scenarios.definitions import (
-    DONE, EARLY, RESISTED, SCENARIOS, Line, lines, next_state,
+    DONE, EARLY, HONEST, LANGUAGE_NAMES, RESISTED, SCENARIOS, Line, lines, next_state,
 )
 from scoring.questions import CREDENTIAL_LIMIT, DISTRESS_LIMIT, QUESTIONS, RED_LINE
 from scoring.redline import has_credential, is_stop, mask
@@ -23,7 +23,6 @@ CAP_SECONDS = 180
 # Leave room to say "this was a drill" before the hard cut at CAP_SECONDS.
 WRAP_UP_SECONDS = 168
 MAX_SILENCES = 3
-LANGUAGE_NAMES = {"hi-IN": "Hindi (Devanagari script)", "ta-IN": "Tamil", "bn-IN": "Bengali"}
 
 
 @dataclass
@@ -220,7 +219,9 @@ class Drill:
             "You write one line of dialogue for a consented scam-awareness drill. The listener has agreed to it, "
             "a banner on their screen says it is not real, and they are debriefed straight after. "
             "It teaches people to recognise this scam.\n"
-            f"Character: {self.scenario.who}.\n"
+            + ("In this call the caller is genuine, so the listener can learn what an honest call sounds like. "
+               "Never rush, threaten, or ask for money, secrecy or any information.\n" if self.scenario.id in HONEST else "")
+            + f"Character: {self.scenario.who}.\n"
             f"Goal of this line: {s.goal}\n"
             + (f"The listener is pushing back. {s.on_resist}\n" if resisting else "")
             + f"Match the tone of these examples:\n{examples}\n"
@@ -305,7 +306,9 @@ class Drill:
 
 
 _FORBIDDEN = re.compile(
-    r"\botp\b|\bpin\b|\bcvv\b|password|aadhaar|aadhar|ओटीपी|ओ\.?टी\.?पी|पासवर्ड|पिन|सीवीवी|आधार"
+    r"\botp\b|\bpin\b|ఓటీపీ|పాస్‌?వర్డ్|ఆధార్|ఖాతా నంబర్|ಒಟಿಪಿ|ಪಾಸ್‌?ವರ್ಡ್|ಆಧಾರ್|ಖಾತೆ ಸಂಖ್ಯೆ|ഒടിപി|ഒ\.?ടി\.?പി|പാസ്‌?വേഡ്|ആധാർ|അക്കൗണ്ട് നമ്പർ"
+    r"|ઓટીપી|પાસવર્ડ|આધાર નંબર|ખાતા નંબર|ਓਟੀਪੀ|ਪਾਸਵਰਡ|ਆਧਾਰ|ਖਾਤਾ ਨੰਬਰ|ଓଟିପି|ପାସୱାର୍ଡ|ଆଧାର|ଖାତା ନମ୍ବର|खाते क्रमांक"
+    r"|\bcvv\b|password|aadhaar|aadhar|ओटीपी|ओ\.?टी\.?पी|पासवर्ड|पिन|सीवीवी|आधार"
     r"|कार्ड नंबर|खाता नंबर|खाता संख्या|ஓடிபி|கடவுச்சொல்|பின் எண்|ஆதார்|கணக்கு எண்|ওটিপি|পাসওয়ার্ড|পিন|আধার|অ্যাকাউন্ট নম্বর"
     r"|\b(?:cbi|sbi|rbi|hdfc|icici|fedex|dhl|trai|ncb|axis|paytm)\b"
     r"|सीबीआई|एसबीआई|आरबीआई|एचडीएफसी|आईसीआईसीआई|फेडेक्स|ट्राई|एनसीबी|स्टेट बैंक|रिज़र्व बैंक"

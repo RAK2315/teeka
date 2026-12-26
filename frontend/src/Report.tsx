@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { EnglishToggle } from './Consent'
+import { doseFor } from './card'
 import Curve from './Curve'
-import { api } from './drivers'
+import { api, getConfig } from './drivers'
 import type { Key, T } from './i18n'
+import Stamp from './Stamp'
 import type { Lever, Report, ScoredTurn, Turn, Words } from './types'
 
 const isScored = (turn: Turn): turn is ScoredTurn => turn.compliance !== null
@@ -17,6 +19,9 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
   const [selected, setSelected] = useState(report.moments[0]?.turn ?? scored[0]?.idx ?? 0)
   const [asking, setAsking] = useState(false)
   const [deleted, setDeleted] = useState(false)
+  const [hosted, setHosted] = useState(false)
+  useEffect(() => { if (!replay) getConfig().then((c) => setHosted(c.public), () => {}) }, [replay])
+  const dose = replay ? null : doseFor(report)
   const [error, setError] = useState(false)
   const turn = report.turns.find((x) => x.idx === selected)
   const { verdict } = report
@@ -39,7 +44,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
   if (deleted)
     return (
       <main className="mx-auto max-w-2xl px-6 py-24">
-        <h1 className="text-3xl">{t('deleted')}</h1>
+        <h1 className="text-3xl">{t(hosted ? 'deleted_public' : 'deleted')}</h1>
         <button onClick={onAgain} className="mt-8 bg-ink px-6 py-4 text-xl font-semibold text-paper">{t('again')}</button>
       </main>
     )
@@ -51,6 +56,10 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
         <EnglishToggle on={english} set={onEnglish} t={t} />
       </header>
 
+      {dose && <div className="mt-8 flex items-center gap-5" data-testid="dose">
+        <Stamp dose={dose} fresh className="size-24 shrink-0" />
+        <p className={`text-xl font-semibold ${dose === 'held' ? 'text-calm' : 'text-alarm'}`}>{t(dose === 'held' ? 'card_stamped' : 'card_booster')}</p>
+      </div>}
       <h1 className="mt-10 text-4xl sm:text-6xl sm:leading-[1.12]" data-testid="verdict">
         {t(verdict.kind === 'gave_in' ? (`verdict_gave_${verdict.what}` as Key) : `verdict_${verdict.kind}`, { s: Math.round((verdict.at_ms ?? 0) / 1000) })}
       </h1>

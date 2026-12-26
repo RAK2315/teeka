@@ -14,7 +14,7 @@ export default function Call({ t, language, driver, mock, answered, onReport, on
   const [phase, setPhase] = useState<Phase>(answered ? 'connecting' : 'ringing')
   const [captions, setCaptions] = useState<Caption[]>([])
   const [left, setLeft] = useState(CAP)
-  const [audio, setAudio] = useState<MediaStream | null>(null)
+  const [audio, setAudio] = useState<MediaStream | AnalyserNode | null>(null)
   const [error, setError] = useState<Key | null>(null)
   const [code, setCode] = useState<string | null>(null)
   const [typed, setTyped] = useState('')

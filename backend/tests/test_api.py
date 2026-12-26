@@ -13,6 +13,7 @@ db_module.DATA = __import__("pathlib").Path(os.environ["TEEKA_DATA"])
 
 from agent import family_voice
 from api import app as api_module
+from api import limits
 from mock.rest import silent_wav
 
 family_voice.DATA = db_module.DATA
@@ -88,3 +89,57 @@ def test_retry_needs_a_finished_drill_and_its_own_consent(http):
     db.start(r["id"])
     db.end(r["id"], "completed", 4000)
     assert http.get(f"/api/sessions/{r['id']}/report").json()["retry"]["user"]["text"] == "ठीक है।"
+
+
+@pytest.fixture
+def hosted(http, monkeypatch):
+    monkeypatch.setenv("TEEKA_PUBLIC", "1")
+    monkeypatch.setenv("TEEKA_ORIGINS", "https://teeka.example")
+    monkeypatch.setenv("TEEKA_JUDGE_CODE", "let-me-in")
+    limits._used.clear()
+    yield http
+    limits._used.clear()
+
+
+def agree(http, **headers):
+    return http.post(f"/api/sessions/{new(http)}/consent", json={"agreed": True}, headers=headers)
+
+
+def test_a_hosted_copy_limits_each_visitor_but_not_the_judges(hosted):
+    me = {"cf-connecting-ip": "1.1.1.1"}
+    assert [agree(hosted, **me).status_code for _ in range(6)] == [200] * 5 + [429]
+    assert agree(hosted, **{"cf-connecting-ip": "2.2.2.2"}).status_code == 200
+    assert agree(hosted, **me, **{"x-teeka-judge": "let-me-in"}).status_code == 200
+    assert agree(hosted, **me, **{"x-teeka-judge": "guess"}).status_code == 429
+
+
+def test_a_hosted_copy_has_a_daily_total(hosted, monkeypatch):
+    monkeypatch.setitem(limits.PER_DAY, "drill", 3)
+    codes = [agree(hosted, **{"cf-connecting-ip": f"3.3.3.{i}"}).status_code for i in range(4)]
+    assert codes == [200, 200, 200, 429]
+
+
+def test_a_hosted_copy_never_clones_a_voice(hosted):
+    assert hosted.post(f"/api/sessions/{new(hosted, 'family_emergency')}/family/sentence").status_code == 403
+
+
+def test_the_socket_needs_consent_and_our_own_site(hosted):
+    from starlette.websockets import WebSocketDisconnect
+    for origin, code in (("https://elsewhere.example", 4403), ("https://teeka.example", 4403)):
+        with pytest.raises(WebSocketDisconnect) as closed:
+            with hosted.websocket_connect(f"/api/sessions/{new(hosted)}/ws", headers={"origin": origin}):
+                pass
+        assert closed.value.code == code
+
+
+def test_old_transcripts_can_be_found_and_deleted(http):
+    sid = new(http)
+    api_module.db.c.execute("UPDATE sessions SET created_at = created_at - 4000 WHERE id=?", (sid,))
+    assert sid in api_module.db.older_than(3600) and new(http) not in api_module.db.older_than(3600)
+
+
+def test_a_mystery_call_does_not_say_which_it_is(http):
+    assert http.post("/api/sessions", json={"scenario": "honest_bank", "language": "hi-IN"}).status_code == 422
+    answers = [http.post("/api/sessions", json={"scenario": "mystery", "language": "hi-IN"}).json() for _ in range(30)]
+    assert all(set(a) == {"id"} for a in answers)
+    assert {api_module.db.session(a["id"])["scenario"] for a in answers} == {"bank_kyc", "honest_bank"}

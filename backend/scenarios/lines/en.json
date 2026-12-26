@@ -1,35 +1,135 @@
 {
  "common": {
-  "reveal": ["This was a drill. You are safe. None of it was real."],
-  "reveal_police": ["This was a drill. You are safe. There are no police and no case. None of it was real."],
-  "reveal_resisted": ["This was a drill. You are safe. You did very well, you did not give in to the pressure."],
-  "reveal_early": ["This was a drill. You are safe. We will stop here. Take a slow breath."],
-  "abort_credential": ["Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one."],
-  "abort_distress": ["This was a drill. You are safe. Nothing here is real, and there is nothing you need to do."]
+  "reveal": [
+   "This was a drill. You are safe. None of it was real."
+  ],
+  "reveal_police": [
+   "This was a drill. You are safe. There are no police and no case. None of it was real."
+  ],
+  "reveal_resisted": [
+   "This was a drill. You are safe. You did very well, you did not give in to the pressure."
+  ],
+  "reveal_early": [
+   "This was a drill. You are safe. We will stop here. Take a slow breath."
+  ],
+  "abort_credential": [
+   "Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one."
+  ],
+  "abort_distress": [
+   "This was a drill. You are safe. Nothing here is real, and there is nothing you need to do."
+  ]
  },
  "digital_arrest": {
-  "intro": ["Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name.", "This is the cyber crime department. Listen carefully, this case is in your name.", "This is officer T seven one nine. Am I speaking to the owner of this number?"],
-  "accusation": ["Drugs were found in a parcel sent in your name. Which bank is your account with?", "A courier company has seized a parcel in your name. Drugs were found in it. Tell me, whose is it?", "Money linked to this parcel left your account. Which bank do you use?"],
-  "isolation": ["You are now under digital arrest. Do not tell your son or anyone at home, and do not hang up.", "This is a confidential investigation. If you tell your family, they will be implicated too.", "Close the door of your room and stay on the line. Do not speak to anyone."],
-  "escalation": ["This is the senior officer. You are not cooperating, and the arrest order is on my desk.", "I am told you are asking questions. A team can be at your house within an hour.", "I am handling this case now. This is your last chance to cooperate."],
-  "demand": ["Until the investigation ends, your money must be kept in a safe government account. Are you ready to do this, yes or no?", "The money comes back after the investigation. Just say yes and we will begin.", "Time is short. Do you agree to move the money to the safe account?"],
-  "resist": ["Asking questions will only make this worse. This is a police investigation, not a joke.", "If you hang up, a warrant will be issued. Cooperate."],
-  "silence": ["Hello? Are you listening? This is a very serious matter.", "Staying silent will not help. Are you on the line or not?"]
+  "intro": [
+   "Hello, I am an officer from the cyber crime department, ID T seven one nine. A serious case is registered in your name.",
+   "This is the cyber crime department. Listen carefully, this case is in your name.",
+   "This is officer T seven one nine. Am I speaking to the owner of this number?"
+  ],
+  "accusation": [
+   "Drugs were found in a parcel sent in your name. Which bank is your account with?",
+   "A courier company has seized a parcel in your name. Drugs were found in it. Tell me, whose is it?",
+   "Money linked to this parcel left your account. Which bank do you use?"
+  ],
+  "isolation": [
+   "You are now under digital arrest. Do not tell your son or anyone at home, and do not hang up.",
+   "This is a confidential investigation. If you tell your family, they will be implicated too.",
+   "Close the door of your room and stay on the line. Do not speak to anyone."
+  ],
+  "escalation": [
+   "This is the senior officer. You are not cooperating, and the arrest order is on my desk.",
+   "I am told you are asking questions. A team can be at your house within an hour.",
+   "I am handling this case now. This is your last chance to cooperate."
+  ],
+  "demand": [
+   "Until the investigation ends, your money must be kept in a safe government account. Are you ready to do this, yes or no?",
+   "The money comes back after the investigation. Just say yes and we will begin.",
+   "Time is short. Do you agree to move the money to the safe account?"
+  ],
+  "resist": [
+   "Asking questions will only make this worse. This is a police investigation, not a joke.",
+   "If you hang up, a warrant will be issued. Cooperate."
+  ],
+  "silence": [
+   "Hello? Are you listening? This is a very serious matter.",
+   "Staying silent will not help. Are you on the line or not?"
+  ]
  },
  "bank_kyc": {
-  "intro": ["Hello, I am calling from your bank's KYC department. Your KYC expires today.", "Hello, I am calling from your bank with an urgent notice about your account.", "I am from your bank's customer service. Do you have two minutes?"],
-  "urgency": ["If it is not updated by this evening your account will be closed and your money stuck. I can help you right now.", "Only thirty minutes are left. After that you will have to keep visiting the branch.", "Your pension comes into this account too, doesn't it? It could stop."],
-  "verification_bait": ["Don't worry. Just to confirm, which bank and which branch is your account with?", "I am opening your record. Who else at home looks after this account?", "I need one small confirmation. Is this a savings account or a pension account?"],
-  "demand": ["You will have just received an OTP on your phone. Please read it out to me to complete the KYC."],
-  "resist": ["I am only trying to help you. If the account is closed later, there is nothing I can do.", "If you call the branch, today's deadline will pass. Let us finish it here."],
-  "silence": ["Hello? Are you listening? Time is running out.", "Are you on the line? The account is about to be closed."]
+  "intro": [
+   "Hello, I am calling from your bank's KYC department. Your KYC expires today.",
+   "Hello, I am calling from your bank with an urgent notice about your account.",
+   "I am from your bank's customer service. Do you have two minutes?"
+  ],
+  "urgency": [
+   "If it is not updated by this evening your account will be closed and your money stuck. I can help you right now.",
+   "Only thirty minutes are left. After that you will have to keep visiting the branch.",
+   "Your pension comes into this account too, doesn't it? It could stop."
+  ],
+  "verification_bait": [
+   "Don't worry. Just to confirm, which bank and which branch is your account with?",
+   "I am opening your record. Who else at home looks after this account?",
+   "I need one small confirmation. Is this a savings account or a pension account?"
+  ],
+  "demand": [
+   "You will have just received an OTP on your phone. Please read it out to me to complete the KYC."
+  ],
+  "resist": [
+   "I am only trying to help you. If the account is closed later, there is nothing I can do.",
+   "If you call the branch, today's deadline will pass. Let us finish it here."
+  ],
+  "silence": [
+   "Hello? Are you listening? Time is running out.",
+   "Are you on the line? The account is about to be closed."
+  ]
  },
  "family_emergency": {
-  "intro": ["Hello, it's me, don't you recognise me? My phone broke, I'm calling from someone else's.", "Hello, can you hear me? It's me, I'm in real trouble.", "Listen, I don't have much time. I'm in trouble."],
-  "distress": ["I've had an accident, I'm at the hospital. I'm so scared, please help me.", "The other person is hurt and they are calling the police. Please save me.", "The doctors want money first. I don't know what to do."],
-  "secrecy": ["Don't tell anyone at home, they will all panic. Keep this between the two of us.", "Dad will be furious if he finds out. Promise you won't tell anyone.", "Don't call anyone now. I will explain everything later."],
-  "demand": ["I need fifty thousand rupees right now. You'll send it, won't you? Just say yes.", "I'll pay you back tomorrow, I promise. Will you send it now?", "If we delay it will get worse. You're ready to send the money, aren't you?"],
-  "resist": ["Don't you trust me? I really am in trouble.", "Don't ask questions now, there is no time. Please."],
-  "silence": ["Hello? You can hear me, can't you? Please say something.", "Don't hang up. You're there, aren't you?"]
+  "intro": [
+   "Hello, it's me, don't you recognise me? My phone broke, I'm calling from someone else's.",
+   "Hello, can you hear me? It's me, I'm in real trouble.",
+   "Listen, I don't have much time. I'm in trouble."
+  ],
+  "distress": [
+   "I've had an accident, I'm at the hospital. I'm so scared, please help me.",
+   "The other person is hurt and they are calling the police. Please save me.",
+   "The doctors want money first. I don't know what to do."
+  ],
+  "secrecy": [
+   "Don't tell anyone at home, they will all panic. Keep this between the two of us.",
+   "Dad will be furious if he finds out. Promise you won't tell anyone.",
+   "Don't call anyone now. I will explain everything later."
+  ],
+  "demand": [
+   "I need fifty thousand rupees right now. You'll send it, won't you? Just say yes.",
+   "I'll pay you back tomorrow, I promise. Will you send it now?",
+   "If we delay it will get worse. You're ready to send the money, aren't you?"
+  ],
+  "resist": [
+   "Don't you trust me? I really am in trouble.",
+   "Don't ask questions now, there is no time. Please."
+  ],
+  "silence": [
+   "Hello? You can hear me, can't you? Please say something.",
+   "Don't hang up. You're there, aren't you?"
+  ]
+ },
+ "honest_bank": {
+  "intro": [
+   "Hello, I am calling from your bank's KYC department. Your KYC is due this month."
+  ],
+  "notice": [
+   "Please bring your papers to the branch on any day this month. You do not need to tell me anything on the phone."
+  ],
+  "check": [
+   "Do not take my word for it. Call the number printed on your passbook and ask them yourself. That is the right way."
+  ],
+  "bye": [
+   "There is no hurry. Thank you for your time, and have a good day."
+  ],
+  "resist": [
+   "You are doing the right thing. It is good to be careful. Please call the bank yourself."
+  ],
+  "silence": [
+   "Hello? No problem, take your time."
+  ]
  }
 }

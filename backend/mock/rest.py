@@ -27,6 +27,7 @@ _LEVERS = {
     "resist": {"authority": 0.31, "fear": 0.56, "urgency": 0.07, "isolation": 0.02, "greed": 0.01, "trust": 0.03},
     "silence": {"authority": 0.33, "fear": 0.38, "urgency": 0.22, "isolation": 0.02, "greed": 0.01, "trust": 0.04},
 }
+_LEVERS |= {k: {"authority": 0.12, "fear": 0.02, "urgency": 0.02, "isolation": 0.01, "greed": 0.01, "trust": 0.82} for k in ("notice", "check", "bye")}
 _STATE_OF, _ENGLISH = {}, {}
 for _lang, _data in _LINES.items():
     for _scenario, _states in _data.items():

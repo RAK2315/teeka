@@ -10,9 +10,9 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from loguru import logger
 from pydantic import BaseModel, Field
 
-from agent.engine import LANGUAGE_NAMES
+from api.limits import spend
 from sarvam_rest import get_client
-from scenarios.definitions import LANGUAGES
+from scenarios.definitions import LANGUAGE_NAMES, LANGUAGES
 from scoring.redline import mask
 from scoring.signs import QUESTIONS, SIGNS, verdict
 from voices import VOICES
@@ -82,13 +82,15 @@ async def _why(client, text: str, result: dict, language: str) -> str | None:
 
 
 @router.post("/text")
-async def text(body: Text):
+async def text(body: Text, request: Request):
+    spend(request, "check")
     return await _judge(body.text, _language(body.language))
 
 
 @router.post("/document")
 async def document(request: Request, language: str):
     _language(language)
+    spend(request, "check")
     data = await _body(request)
     mime = next((m for start, m in _KINDS if data.startswith(start)), None)
     if not mime:
@@ -104,6 +106,7 @@ async def document(request: Request, language: str):
 @router.post("/voice")
 async def voice(request: Request, language: str):
     _language(language)
+    spend(request, "check")
     wav = await _body(request)
     if not wav.startswith(b"RIFF"):
         raise HTTPException(415, "wrong_type")
@@ -121,7 +124,8 @@ class Speak(BaseModel):
 
 
 @router.post("/speak")
-async def speak(body: Speak):
+async def speak(body: Speak, request: Request):
     """Reads the result aloud, for someone who finds the screen hard to read."""
+    spend(request, "speak")
     voice = VOICES[_language(body.language)]["guide"]
     return Response(await get_client().tts(body.text, body.language, voice), media_type="audio/wav")

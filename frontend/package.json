@@ -10,11 +10,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/hind-guntur": "^6.0.0",
     "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/hind-vadodara": "^6.0.0",
+    "@fontsource/manjari": "^6.0.0",
+    "@fontsource/mukta-mahee": "^6.0.0",
     "@fontsource/mukta-malar": "^5.3.1",
+    "@fontsource/noto-sans-kannada": "^6.0.0",
+    "@fontsource/noto-sans-oriya": "^6.0.0",
     "@fontsource/poppins": "^5.3.1",
     "@pipecat-ai/client-js": "^1.20.0",
     "@pipecat-ai/small-webrtc-transport": "^1.12.1",
+    "@pipecat-ai/websocket-transport": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

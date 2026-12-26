@@ -6,6 +6,7 @@
 
 import argparse
 import asyncio
+import os
 import sys
 
 from loguru import logger
@@ -28,7 +29,7 @@ def main():
     p.add_argument("--scenario", choices=SCENARIOS, default="digital_arrest")
     p.add_argument("--language", choices=LANGUAGES, default="hi-IN")
     p.add_argument("--persona", choices=PERSONAS, default="compliant")
-    p.add_argument("--port", type=int, default=7860)
+    p.add_argument("--port", type=int, default=int(os.getenv("PORT", "7860")))
     a = p.parse_args()
 
     if a.command == "drill":
@@ -42,7 +43,7 @@ def main():
     import uvicorn
 
     from api.app import app
-    uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
+    uvicorn.run(app, host="0.0.0.0" if config.is_public() else "127.0.0.1", port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":

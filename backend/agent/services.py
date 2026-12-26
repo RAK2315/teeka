@@ -4,6 +4,10 @@ import config
 from voices import CALLER_ROLE, PACE, voice_for
 
 
+# How long a silence ends the person's turn. Sarvam's default is 1000; shorter answers sooner but cuts in on slow speakers.
+PAUSE_MS = 700
+
+
 def tts_settings(language: str, scenario: str, speaker: str):
     from pipecat.services.sarvam.tts import SarvamTTSService
     role = CALLER_ROLE[scenario] if speaker == "caller" else speaker
@@ -35,7 +39,11 @@ def build(drill, *, clips: dict[str, bytes] | None = None, persona: str = "waver
         api_key=config.api_key(),
         endpointing="vad",
         sample_rate=16000,
-        settings=SarvamRealtimeSTTService.Settings(model="saaras:v4", language=language, mode="transcribe", stream_type="fast"),
+        settings=SarvamRealtimeSTTService.Settings(
+            model="saaras:v4", mode="transcribe", stream_type="fast",
+            language="or-IN" if language == "od-IN" else language,  # the realtime endpoint alone spells Odia this way
+            silence_duration_ms=PAUSE_MS,
+        ),
     )
     llm = SarvamLLMService(
         api_key=config.api_key(),

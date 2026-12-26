@@ -1,34 +1,45 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import Call from './Call'
+import { doseFor, mark } from './card'
 import Check from './Check'
 import Consent, { type Choice } from './Consent'
+import { api, getConfig, liveCall, replayCall, type Golden } from './drivers'
+import Guess from './Guess'
+import Home from './Home'
 import Hosted from './Hosted'
-import { api, liveCall, replayCall, type Golden } from './drivers'
-import { translator, type Language, type Ui } from './i18n'
+import { load, translator, type Language, type Ui } from './i18n'
 import ReportPage from './Report'
 import type { CallDriver, Report, Scenario } from './types'
 
 const HOSTED = import.meta.env.VITE_HOSTED === '1'
 
 type Screen =
-  | { at: 'consent'; first?: Scenario }
+  | { at: 'landing' }
+  | { at: 'home'; first?: Scenario }
+  | { at: 'consent'; scenario: Scenario }
   | { at: 'check' }
   | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean }
+  | { at: 'guess'; report: Report }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
+
+const START: Screen = { at: HOSTED && location.hash !== '#card' ? 'landing' : 'home' }
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('hi-IN')
   const [english, setEnglish] = useState(HOSTED)
-  const [screen, setScreen] = useState<Screen>({ at: 'consent' })
+  const [screen, setScreen] = useState<Screen>(START)
   const [demo, setDemo] = useState<Golden | null>(null)
+  const [, redraw] = useReducer((n: number) => n + 1, 0)
   const loading = useRef(false)
   const isDemo = location.pathname.replace(/\/$/, '') === '/demo'
 
   const ui: Ui = english ? 'en' : (language.slice(0, 2) as Ui)
   const t = translator(ui)
 
-  useEffect(() => { document.documentElement.lang = ui }, [ui])
+  useEffect(() => { document.documentElement.lang = ui; void load(ui).then(redraw, () => {}) }, [ui])
   useEffect(() => { scrollTo(0, 0) }, [screen.at])
+  // A sleeping server takes a while to wake, so knock as soon as somebody arrives.
+  useEffect(() => { if (!isDemo) getConfig().catch(() => {}) }, [isDemo])
 
   // golden: the parent gives in. held: the parent holds firm.
   const playDemo = async (reportOnly = location.hash === '#report', name = new URLSearchParams(location.search).get('call') === 'held' ? 'held' : 'golden') => {
@@ -48,21 +59,35 @@ export default function App() {
 
   const start = async ({ sid, persona }: Choice) => {
     await api(`/sessions/${sid}/consent`, 'POST', { agreed: true })
-    setScreen({ at: 'call', driver: liveCall(sid, persona), mock: !!persona })
+    const { public: hosted } = await getConfig()
+    setScreen({ at: 'call', driver: liveCall(sid, hosted, persona), mock: !!persona })
   }
-  const home = () => {
+  const go = (to: Screen) => {
     if (isDemo) history.replaceState(null, '', '/')
-    setScreen({ at: 'consent' })
+    setScreen(to)
+  }
+  const home = () => go({ at: 'home' })
+  const finished = (report: Report) => {
+    if (demo && report.id === demo.report.id) return setScreen({ at: 'report', report, replay: true, note: demo.note })
+    if (report.mystery && !report.retry && report.verdict.kind !== 'nothing_said') return setScreen({ at: 'guess', report })
+    const dose = doseFor(report)
+    if (dose) mark(report.scenario, dose)
+    setScreen({ at: 'report', report, replay: false })
   }
 
   if (screen.at === 'call')
-    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered}
-      onReport={(report) => { const replay = !!demo && report.id === demo.report.id; setScreen({ at: 'report', report, replay, note: replay ? demo.note : undefined }) }} onLeave={home} />
+    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered} onReport={finished} onLeave={demo && HOSTED ? () => go(START) : home} />
+  if (screen.at === 'guess')
+    return <Guess t={t} english={english} report={screen.report} onAgain={home} onReport={() => setScreen({ at: 'report', report: screen.report, replay: false })} />
   if (screen.at === 'report')
     return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} onRetry={(sid) => start({ sid, persona: screen.report.mock ? 'resistant' : undefined })} />
   if (isDemo && location.pathname.startsWith('/demo')) return null
-  if (HOSTED) return <Hosted onPlay={(name, report) => void playDemo(report, name)} />
+  if (screen.at === 'landing')
+    return <Hosted onTry={home} onCheck={() => setScreen({ at: 'check' })} onPlay={(name, report) => void playDemo(report, name)} />
   if (screen.at === 'check')
-    return <Check t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} onPractise={(first) => setScreen({ at: 'consent', first })} />
-  return <Consent t={t} language={language} onLanguage={setLanguage} english={english} onEnglish={setEnglish} first={screen.first} onStart={start} onDemo={() => void playDemo(false, 'golden')} onCheck={() => setScreen({ at: 'check' })} />
+    return <Check t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} onPractise={(first) => setScreen({ at: 'home', first })} />
+  if (screen.at === 'consent')
+    return <Consent t={t} language={language} english={english} onEnglish={setEnglish} scenario={screen.scenario} onStart={start} onBack={home} onDemo={() => void playDemo(false, 'golden')} />
+  return <Home t={t} language={language} onLanguage={setLanguage} english={english} onEnglish={setEnglish} first={screen.first}
+    onNext={(scenario) => setScreen({ at: 'consent', scenario })} onDemo={() => void playDemo(false, 'golden')} onCheck={() => setScreen({ at: 'check' })} onHome={HOSTED ? () => setScreen({ at: 'landing' }) : undefined} />
 }

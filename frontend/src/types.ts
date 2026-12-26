@@ -1,6 +1,6 @@
 import type { Key, Language } from './i18n'
 
-export type Scenario = 'digital_arrest' | 'bank_kyc' | 'family_emergency'
+export type Scenario = 'digital_arrest' | 'bank_kyc' | 'family_emergency' | 'mystery'
 export type Words = { text: string; en: string | null }
 export type Lever = 'authority' | 'fear' | 'urgency' | 'isolation' | 'greed' | 'trust'
 
@@ -15,7 +15,7 @@ export type Moment = { turn: number; reasons: ('disclosed' | 'complied' | 'isola
 export type Verdict = { kind: 'gave_in' | 'held' | 'number' | 'nothing_said' | 'unscored'; at_ms?: number; what?: string; quote?: Words }
 
 export type Report = {
-  id: string; scenario: Scenario; language: Language; mock: boolean; end_reason: string; duration_ms: number
+  id: string; scenario: Scenario; language: Language; mock: boolean; mystery?: boolean; honest?: boolean; end_reason: string; duration_ms: number
   abort: { reason: string } | null
   turns: Turn[]; unscored: number; moments: Moment[]; good: number[]; levers: Partial<Record<Lever, number>>; verdict: Verdict
   retry?: Turn // set when this drill was one moment of an earlier one, played again
@@ -32,7 +32,7 @@ export type CallEvent = { t: number } & (
 
 /** The live call and the recorded replay both drive the call screen through this. */
 export type CallDriver = {
-  connect(on: { event(e: CallEvent): void; audio(stream: MediaStream): void; connected(): void; over(): void; failed(key: Key): void }): void
+  connect(on: { event(e: CallEvent): void; audio(stream: MediaStream | AnalyserNode): void; connected(): void; over(): void; failed(key: Key): void }): void
   stop(): void
   say?(text: string): void
   close(): void

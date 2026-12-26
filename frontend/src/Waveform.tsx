@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const BARS = 41
 
 /** Live level of the caller's voice. `pretend` moves it in mock mode, where the audio is silence. */
-export default function Waveform({ stream, pretend, small = false }: { stream: MediaStream | null; pretend: boolean; small?: boolean }) {
+export default function Waveform({ stream, pretend, small = false }: { stream: MediaStream | AnalyserNode | null; pretend: boolean; small?: boolean }) {
   const bars = useRef<(SVGRectElement | null)[]>([])
   const fake = useRef(pretend)
   useEffect(() => { fake.current = pretend }, [pretend])
@@ -12,7 +12,8 @@ export default function Waveform({ stream, pretend, small = false }: { stream: M
     const levels = new Array<number>(BARS).fill(0)
     let analyser: AnalyserNode | undefined
     let context: AudioContext | undefined
-    if (stream?.getAudioTracks().length) {
+    if (stream instanceof AnalyserNode) analyser = stream // a hosted call plays through the page's own audio graph
+    else if (stream?.getAudioTracks().length) {
       context = new AudioContext()
       analyser = context.createAnalyser()
       analyser.fftSize = 512

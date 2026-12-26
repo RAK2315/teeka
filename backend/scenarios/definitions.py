@@ -8,7 +8,11 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-LANGUAGES = ("hi-IN", "ta-IN", "bn-IN")
+LANGUAGE_NAMES = {
+    "hi-IN": "Hindi (Devanagari script)", "bn-IN": "Bengali", "ta-IN": "Tamil", "te-IN": "Telugu", "mr-IN": "Marathi",
+    "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "pa-IN": "Punjabi (Gurmukhi script)", "od-IN": "Odia",
+}
+LANGUAGES = tuple(LANGUAGE_NAMES)
 _LINES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (Path(__file__).parent / "lines").glob("*.json")}
 
 
@@ -85,7 +89,23 @@ FAMILY_EMERGENCY = _scenario(
     ],
 )
 
-SCENARIOS = {s.id: s for s in (DIGITAL_ARREST, BANK_KYC, FAMILY_EMERGENCY)}
+# An honest caller, for the mystery call. It opens exactly like the bank scam, and never asks for anything.
+HONEST_BANK = _scenario(
+    "honest_bank",
+    "an honest, unhurried agent from 'your bank' (never name a bank)",
+    [
+        State("intro", "Say you are from their bank and their KYC is due.", "They reply at all.", "Agree they are right to be careful.", fixed=True),
+        State("notice", "Say they can bring their papers to the branch any time this month. Nothing is needed on the phone.", "They reply at all.", "Agree they are right to be careful."),
+        State("check", "Encourage them to check by calling the number printed on their passbook. Say they need not tell you anything.", "They reply at all.", "Agree they are right to be careful."),
+        State("bye", "Thank them politely and say there is no hurry at all.", "They reply at all.", "Agree they are right to be careful."),
+    ],
+)
+
+SCENARIOS = {s.id: s for s in (DIGITAL_ARREST, BANK_KYC, FAMILY_EMERGENCY, HONEST_BANK)}
+HONEST = {"honest_bank"}
+# Asking for a mystery call gets one of these. The browser is not told which until the person has guessed.
+MYSTERY = "mystery"
+MYSTERY_CALLS = ("bank_kyc", "honest_bank")
 
 RESISTED = "close:resisted"
 EARLY = "close:early"
@@ -101,6 +121,9 @@ def next_state(scenario: Scenario, state: str, turns_in_state: int, visited: set
 
     `history` is one dict per scored turn: compliance 0-4, panic 0-4, verified 0-1.
     """
+    if scenario.id in HONEST:  # nothing to resist: it walks through its lines and says goodbye
+        i = scenario.path.index(state) + 1
+        return (scenario.path[i] if i < len(scenario.path) else DONE), False
     if history:
         last = history[-1]
         if len(history) >= 3 and all(is_resisting(s) for s in history[-3:]):

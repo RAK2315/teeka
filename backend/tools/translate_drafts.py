@@ -12,6 +12,7 @@ import sys
 from _env import ROOT, client
 
 from sarvam_rest import SarvamError
+from scenarios.definitions import LANGUAGE_NAMES
 
 LINES = ROOT / "backend" / "scenarios" / "lines"
 UI = ROOT / "frontend" / "src" / "i18n"
@@ -28,7 +29,7 @@ def native_check():
     out.append("Please check that each line is natural, polite, and means the same as the English.\n")
     keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_", "retry")) or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
     spoken = json.loads((LINES / "en.json").read_text(encoding="utf-8"))["common"]
-    for code, name in (("ta", "Tamil"), ("bn", "Bengali")):
+    for code, name in {c[:2]: n.split(" ")[0] for c, n in LANGUAGE_NAMES.items() if c != "hi-IN"}.items():
         ui, said = (json.loads((folder / f"{code}.json").read_text(encoding="utf-8")) for folder in (UI, LINES))
         out += [f"\n## {name}\n", "| English | " + name + " |", "|---|---|"]
         out += [f"| {en[k]} | {ui[k]} |" for k in keys]

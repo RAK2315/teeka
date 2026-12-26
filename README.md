@@ -2,7 +2,7 @@
 
 **Everyone built a filter. We built a vaccine.**
 
-A consented practice scam call, in Hindi, Tamil or Bengali, that shows you exactly where you gave in. Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
+A consented practice scam call, in ten Indian languages, that shows you exactly where you gave in. Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
 ![A drill in progress: the red banner, the caller's line in Hindi with an English subtitle, and the stop button](docs/images/arrest-call.png)
 
@@ -46,6 +46,12 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 - One button then starts the practice call closest to that scam.
 
 Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
+
+### The vaccine card, and a mystery call
+
+The app opens on a vaccine card. Each practice call is a dose: hold firm and it is stamped, give in and a booster is due. The card is saved in your browser only and holds no words from any call.
+
+The fourth dose is a **mystery call**. The caller from "your bank" may be a scammer or may be honest, and both open the same way. You decide at the end: real or fake? People should learn to judge a call by what it asks for, not to distrust every call.
 
 ## Built with Sarvam
 
@@ -155,6 +161,7 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python backend/tools/check_distress.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
 | `python backend/tools/trace_report.py` | Latency of calls made with `TEEKA_TRACE=1` |
 | `python backend/tools/audition.py` | Renders the shortlisted voices back to back (uses credits) |
+| `python backend/tools/add_languages.py` | Writes missing text in every language with Sarvam 105B (uses credits) |
 | `python backend/tools/translate_drafts.py` | Tamil and Bengali text through Sarvam translate (uses credits) |
 | `python backend/tools/export_golden.py` | Turns a drill recorded with `TEEKA_RECORD=1` into the `/demo` replay |
 
@@ -189,9 +196,10 @@ These are enforced in code, not only in the prompt.
 - Saying "stop" or "band karo", or pressing the button, ends the drill at once.
 - The server ends every call within three minutes.
 - **Numbers.** In the bank drill the caller asks for an OTP once, because that is the moment people need to practise. A made-up code is shown on the screen, marked as practice, so nobody needs to use a real one. It is new each time and is never stored. No code is ever collected. The drill ends on the next turn whatever is said, and if a number is spoken the call is cut immediately. Runs of six or more digits, spoken or written, are hidden before a transcript is stored, logged, or sent to the language model, Prism or translation.
+- An honest caller in a mystery call follows a fixed path that never asks for anything.
 - The caller's lines are checked before they are spoken. A line that names a real organisation or asks for a credential is replaced with a scripted one.
 - Family voice cloning needs the relative to read a sentence on screen, during that session. The sentence contains two random words, so an old recording does not pass. There is no file upload. The voice is deleted when the call ends, and deletion is retried at the next start if it fails.
-- Transcripts stay in a local SQLite file and can be deleted from the report.
+- On your own computer, transcripts stay in a local SQLite file and can be deleted from the report. The hosted copy deletes them within the hour, limits calls per visitor and per day, and never clones a voice.
 
 **Where your voice goes:** in live mode the microphone audio is streamed to Sarvam for speech recognition, and the consent screen says so. That includes a number spoken aloud, which is why the practice OTP exists. Teeka itself never stores the number.
 
@@ -201,7 +209,12 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 ## Languages
 
-Calls and screens in Hindi, Tamil and Bengali, plus an English interface with live English subtitles. The Tamil and Bengali text comes from Sarvam's `sarvam-translate:v1` through `translate_drafts.py`, with key safety lines refined by hand. The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.
+Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Odia, plus an English interface with live English subtitles.
+
+- Hindi is written by hand. Tamil and Bengali come from `sarvam-translate:v1`, and the seven newer languages from Sarvam 105B, through `add_languages.py`. Key safety lines are refined by hand.
+- In every language, tests check that the stop word the consent screen teaches really ends the call, and that a spoken code is caught and hidden.
+- Bulbul's catalogue has no Odia persona, so its Hindi personas speak the Odia text.
+ The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.
 
 ## What comes next
 

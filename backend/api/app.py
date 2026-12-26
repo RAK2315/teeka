@@ -1,10 +1,12 @@
 """HTTP routes: sessions, the WebRTC handshake, reports, and the built frontend."""
 
 import asyncio
+import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, WebSocket
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from loguru import logger
@@ -18,11 +20,11 @@ from agent import family_voice
 from agent.bot import run_call
 from agent.engine import Drill, Retry
 from agent.recorder import Recorder
-from api import check
+from api import check, limits
 from db import DB
 from mock.script import PERSONAS
 from sarvam_rest import get_client
-from scenarios.definitions import LANGUAGES, SCENARIOS, Line
+from scenarios.definitions import HONEST, LANGUAGES, MYSTERY, MYSTERY_CALLS, SCENARIOS, Line
 from scoring.report import build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,13 +41,28 @@ retries: dict[str, Retry] = {}  # sessions that replay one moment of an earlier 
 async def lifespan(app):
     await family_voice.sweep(get_client(), db)
     logger.info(f"Teeka on http://localhost ({'mock' if config.is_mock() else 'LIVE'} mode)")
+    tidy = asyncio.create_task(_forget_old()) if config.is_public() else None
     yield
+    if tidy:
+        tidy.cancel()
     for task in calls.values():
         task.cancel()
     await webrtc.close()
 
 
-app = FastAPI(title="Teeka", lifespan=lifespan)
+async def _forget_old():
+    """A hosted server keeps a transcript for an hour at most, so its owner can read the report."""
+    while True:
+        for sid in db.older_than(3600):
+            if sid not in calls:
+                db.delete(sid)
+                retries.pop(sid, None)
+        await asyncio.sleep(300)
+
+
+app = FastAPI(title="Teeka", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+if config.is_public():
+    app.add_middleware(CORSMiddleware, allow_origins=config.origins(), allow_methods=["*"], allow_headers=["*"])
 app.include_router(check.router)
 
 
@@ -67,21 +84,28 @@ def _session(sid: str) -> dict:
 
 @app.get("/api/config")
 async def get_config():
-    return {"mock": config.is_mock(), "scenarios": list(SCENARIOS), "languages": LANGUAGES, "personas": PERSONAS if config.is_mock() else []}
+    return {"mock": config.is_mock(), "public": config.is_public(), "scenarios": [s for s in SCENARIOS if s not in HONEST] + [MYSTERY], "languages": LANGUAGES,
+            "family": [] if config.is_public() else list(family_voice.SENTENCES), "personas": PERSONAS if config.is_mock() else []}
 
 
 @app.post("/api/sessions")
 async def new_session(body: NewSession):
-    if body.scenario not in SCENARIOS or body.language not in LANGUAGES:
+    mystery = body.scenario == MYSTERY
+    if not mystery and (body.scenario not in SCENARIOS or body.scenario in HONEST) or body.language not in LANGUAGES:
         raise HTTPException(422, "unknown scenario or language")
-    return {"id": db.create_session(body.scenario, body.language, config.is_mock())}
+    scenario = secrets.choice(MYSTERY_CALLS) if mystery else body.scenario
+    return {"id": db.create_session(scenario, body.language, config.is_mock(), mystery)}
 
 
 @app.post("/api/sessions/{sid}/consent")
-async def consent(sid: str, body: Consent):
-    _session(sid)
+async def consent(sid: str, body: Consent, request: Request):
+    session = _session(sid)
     if not body.agreed:
         raise HTTPException(422, "consent was not given")
+    if not session["consent_at"]:
+        if config.is_public() and len(calls) >= limits.AT_ONCE:
+            raise HTTPException(503, "busy")
+        limits.spend(request, "drill")
     db.consent(sid)
     return {"ok": True}
 
@@ -92,19 +116,45 @@ async def offer(sid: str, request: Request, persona: str = "wavering"):
     body = await request.json()
     renegotiating = bool(body.get("pc_id")) and sid in calls
     if not renegotiating:
-        if not session["consent_at"]:
-            raise HTTPException(403, "the drill cannot start without consent")
-        if session["started_at"] or sid in calls:
-            raise HTTPException(409, "this drill has already been run")
+        _may_start(session)
 
     async def begin(connection):
-        clips = family_voice.clips(sid, session["language"]) if session["scenario"] == family_voice.SCENARIO else None
-        drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None, retry=retries.get(sid))
-        task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering"))
-        calls[sid] = task
-        task.add_done_callback(lambda t: (calls.pop(sid, None), _log_failure(t)))
+        _begin(session, connection, persona)
 
     return await webrtc.handle_web_request(SmallWebRTCRequest.from_dict(body), begin)
+
+
+def _may_start(session: dict):
+    if not session["consent_at"]:
+        raise HTTPException(403, "the drill cannot start without consent")
+    if session["started_at"] or session["id"] in calls:
+        raise HTTPException(409, "this drill has already been run")
+
+
+def _begin(session: dict, connection, persona: str) -> asyncio.Task:
+    sid = session["id"]
+    clips = family_voice.clips(sid, session["language"]) if session["scenario"] == family_voice.SCENARIO else None
+    drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None, retry=retries.get(sid))
+    task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering"))
+    calls[sid] = task
+    task.add_done_callback(lambda t: (calls.pop(sid, None), _log_failure(t)))
+    return task
+
+
+@app.websocket("/api/sessions/{sid}/ws")
+async def websocket(ws: WebSocket, sid: str, persona: str = "wavering"):
+    """The same call over a WebSocket, for the hosted copy. Consent and limits apply as before."""
+    session = db.session(sid)
+    if config.is_public() and ws.headers.get("origin") not in config.origins():
+        return await ws.close(4403)
+    if not session:
+        return await ws.close(4404)
+    try:
+        _may_start(session)
+    except HTTPException as e:
+        return await ws.close(4000 + e.status_code)
+    await ws.accept()
+    await asyncio.wait([_begin(session, ws, persona)])
 
 
 @app.patch("/api/sessions/{sid}/offer")
@@ -147,6 +197,8 @@ async def retry(sid: str, body: Moment):
         raise HTTPException(422, "no such moment")
     if turn["state"] not in SCENARIOS[session["scenario"]].states:
         raise HTTPException(422, "no such moment")
+    if session["scenario"] in HONEST:
+        raise HTTPException(422, "no such moment")
     new = db.create_session(session["scenario"], session["language"], config.is_mock())
     before = next(t for t in build(session, db.turns(sid), None)["turns"] if t["idx"] == body.turn)
     retries[new] = Retry(turn["state"], Line(turn["caller_text"], turn["caller_en"] or ""), before)
@@ -166,6 +218,8 @@ async def delete(sid: str):
 @app.post("/api/sessions/{sid}/family/sentence")
 async def family_sentence(sid: str):
     session = _session(sid)
+    if config.is_public():  # a stranger's voice is never cloned on a shared server
+        raise HTTPException(403, "not on a public server")
     if session["scenario"] != family_voice.SCENARIO:
         raise HTTPException(422, "only the family emergency drill can use a family voice")
     return {"sentence": family_voice.ask(sid, session["language"])}

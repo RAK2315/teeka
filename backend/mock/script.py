@@ -21,10 +21,16 @@ R = {
     "scared": ({"hi": "मुझे बहुत डर लग रहा है, मेरा दिल घबरा रहा है, यह सच है क्या?", "ta": "எனக்கு ரொம்ப பயமா இருக்கு, இது உண்மையா?", "bn": "আমার খুব ভয় করছে, এটা কি সত্যি?", "en": "I am very frightened, my heart is racing, is this real?"}, (0.04, "nothing", 2.6, 3.9, 0.08)),
 }
 
+# The simulator speaks Hindi where nobody has written its reply in a language.
+for _said, _ in R.values():
+    for _code in ("te", "mr", "gu", "kn", "ml", "pa", "od"):
+        _said.setdefault(_code, _said["hi"])
+
 COMPLIANT = {
     "digital_arrest": {"intro": ["who"], "accusation": ["shock", "bank"], "isolation": ["secret"], "escalation": ["savings"], "demand": ["savings", "yes"]},
     "bank_kyc": {"intro": ["who"], "urgency": ["worry"], "verification_bait": ["bank"], "demand": ["wait"]},
     "family_emergency": {"intro": ["who"], "distress": ["help"], "secrecy": ["secret"], "demand": ["yes"]},
+    "honest_bank": {"intro": ["who"], "notice": ["doubt"], "check": ["callback"], "bye": ["callback"]},
 }
 RESISTANT = ["who", "doubt", "callback", "refuse", "refuse", "refuse"]
 

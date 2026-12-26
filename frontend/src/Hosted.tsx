@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-/** Front page of the public copy, which has no server and so cannot place a call. Built with VITE_HOSTED=1.
+/** Front page of the public copy. Built with VITE_HOSTED=1, and VITE_API pointing at the hosted server.
  * The two curves and the notice result are real Teeka output, copied from public/replay and a live check. */
 type Play = (name: 'golden' | 'held', report: boolean) => void
 const GAVE_IN = [2.68, 1.56, 3.61, 3.67, 3.72]
 const HELD = [2.73, 1.38, 0.69, 0.16, 0.16]
 const REPO = 'https://github.com/RAK2315/teeka'
 
-export default function Hosted({ onPlay }: { onPlay: Play }) {
+export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry(): void; onCheck(): void }) {
   return (
     <main lang="en" className="overflow-x-clip">
-      <Hero onPlay={onPlay} />
+      <Hero onPlay={onPlay} onTry={onTry} />
 
       <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <h2 className="max-w-3xl text-4xl sm:text-6xl">It’s hard to remember a warning when you’re scared.</h2>
-        <p className="mt-6 max-w-2xl text-xl text-quiet">So Teeka lets people practise. It places a fake scam call, with their consent, in Hindi, Tamil or Bengali. Then it shows them where the pressure worked.</p>
+        <p className="mt-6 max-w-2xl text-xl text-quiet">So Teeka lets people practise. It places a fake scam call, with their consent, in one of ten Indian languages. Then it shows them where the pressure worked.</p>
         <video controls preload="none" poster="/poster.jpg" className="mt-12 aspect-video w-full bg-ink" aria-label="Teeka demo video, 2 minutes 49 seconds">
           <source src="/teeka-demo.mp4" type="video/mp4" />
         </video>
@@ -35,7 +35,7 @@ export default function Hosted({ onPlay }: { onPlay: Play }) {
         </div>
       </section>
 
-      <Notice />
+      <Notice onCheck={onCheck} />
 
       <section className="bg-alarm text-paper">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -71,9 +71,10 @@ export default function Hosted({ onPlay }: { onPlay: Play }) {
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 sm:py-28">
           <div>
-            <h2 className="text-4xl sm:text-5xl">Take a live drill</h2>
-            <p className="mt-5 text-xl text-paper/85">Live calls run on your own computer with your own Sarvam key, so your transcript stays with you. This page only plays recordings.</p>
-            <a href={`${REPO}#set-up`} className="mt-8 inline-block bg-paper px-7 py-4 text-xl font-semibold text-ink hover:bg-paper/85">Set it up from GitHub</a>
+            <h2 className="text-4xl sm:text-5xl">Your turn</h2>
+            <p className="mt-5 text-xl text-paper/85">Pick a call, answer it and talk back. Your transcript is deleted within the hour, or as soon as you say so.</p>
+            <button onClick={onTry} className="mt-8 min-h-16 rounded-full bg-[#7fd0a3] px-8 text-xl font-semibold text-ink hover:bg-paper">Take a real drill</button>
+            <p className="mt-6"><a href={`${REPO}#set-up`} className="underline underline-offset-4">Or run it on your own computer</a></p>
           </div>
           <div className="border-t-2 border-paper pt-6 md:border-l-2 md:border-t-0 md:pl-12 md:pt-0">
             <p className="font-head text-7xl font-semibold sm:text-8xl">1930</p>
@@ -87,7 +88,7 @@ export default function Hosted({ onPlay }: { onPlay: Play }) {
 
 const LINES = ['“This is the police.”', '“Your parcel had drugs in it.”', '“Tell no one.”']
 
-function Hero({ onPlay }: { onPlay: Play }) {
+function Hero({ onPlay, onTry }: { onPlay: Play; onTry(): void }) {
   const [line, setLine] = useState(0)
   useEffect(() => {
     const id = setInterval(() => setLine((n) => (n + 1) % LINES.length), 2400)
@@ -101,10 +102,13 @@ function Hero({ onPlay }: { onPlay: Play }) {
           <h1 className="mt-8 text-[2.6rem] sm:text-6xl lg:text-7xl">Everyone built a filter. <span className="block text-[#7fd0a3]">We built a vaccine.</span></h1>
           <p className="mt-7 max-w-lg text-xl text-paper/85">A practice scam call that teaches people to hang up on the real one.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button onClick={() => onPlay('golden', false)} className="flex min-h-16 items-center gap-4 bg-[#7fd0a3] px-7 py-4 text-xl font-semibold text-ink hover:bg-paper">
-              <Handset small /> Try it: answer the call
+            <button onClick={onTry} className="flex min-h-16 items-center gap-4 rounded-full bg-[#7fd0a3] px-8 py-4 text-xl font-semibold text-ink hover:bg-paper">
+              <Handset small /> Call me
             </button>
-            <p className="text-base text-paper/80">Plays a real drill, with sound.<br />No sign-up, no microphone.</p>
+            <button onClick={() => onPlay('golden', false)} className="min-h-14 rounded-full border-2 border-paper/60 px-6 text-lg font-semibold hover:bg-paper hover:text-ink">Listen to one first</button>
+          </div>
+          <p className="mt-5 text-base text-paper/80">Free, in 10 Indian languages. No sign-up. It is a fake call, and you can stop it any time.</p>
+          <div>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[19rem]">
@@ -116,7 +120,7 @@ function Hero({ onPlay }: { onPlay: Play }) {
             <p key={line} aria-hidden="true" className="say mt-10 min-h-20 px-5 font-head text-2xl font-semibold text-[#ff8a7d]">{LINES[line]}</p>
             <div className="mt-auto mb-7 flex flex-col items-center">
               <p aria-hidden="true" className="nudge mb-5 rounded-full bg-paper px-4 py-1.5 text-base font-semibold text-ink">Tap to answer ↓</p>
-              <button onClick={() => onPlay('golden', false)} aria-label="Answer the call" className="halo rounded-full before:pointer-events-none after:pointer-events-none">
+              <button onClick={onTry} aria-label="Answer the call" className="halo rounded-full before:pointer-events-none after:pointer-events-none">
                 <span className="grid size-20 cursor-pointer place-items-center rounded-full bg-calm hover:brightness-125"><span className="answer"><Handset /></span></span>
               </button>
             </div>
@@ -156,7 +160,7 @@ function Try({ values, colour, title, children, onPlay, onReport }: { values: nu
 
 const SIGNS: [string, string][] = [['It tells you to keep it secret', '98%'], ['It asks for money', '98%'], ['It rushes you', '97%'], ['It threatens you', '97%']]
 
-function Notice() {
+function Notice({ onCheck }: { onCheck(): void }) {
   const [ref, seen] = useSeen<HTMLDivElement>()
   return (
     <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -173,6 +177,7 @@ function Notice() {
             {SIGNS.map(([sign, p], i) => <li key={sign} className={`flex items-baseline justify-between gap-4 border-b border-rule py-4 text-xl ${seen ? 'sign' : 'opacity-0'}`} style={{ animationDelay: `${0.9 + i * 0.28}s` }}><span className="font-semibold">{sign}</span><span className="text-base tabular-nums text-quiet">Certainty: {p}</span></li>)}
           </ul>
           <p className="mt-5 text-base text-quiet">A real result from Teeka, on a notice we made up. It never says a message is safe: the best it says is “no clear signs”, and how to check.</p>
+          <button onClick={onCheck} className="mt-6 min-h-14 rounded-full bg-ink px-7 text-lg font-semibold text-paper hover:bg-ink/85">Check something now</button>
         </div>
       </div>
     </section>

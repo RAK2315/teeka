@@ -2,6 +2,7 @@
 
 import asyncio
 
+from fastapi import WebSocket
 from loguru import logger
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.worker import PipelineParams, PipelineWorker, ProcessorUnusablePolicy
@@ -10,6 +11,8 @@ from pipecat.processors.aggregators.llm_response_universal import LLMContextAggr
 from pipecat.processors.frameworks.rtvi import RTVIObserverParams, RTVIServerMessageFrame
 from pipecat.runner.types import SmallWebRTCRunnerArguments
 from pipecat.runner.utils import create_transport
+from pipecat.serializers.protobuf import ProtobufFrameSerializer
+from pipecat.transports.websocket.fastapi import FastAPIWebsocketParams, FastAPIWebsocketTransport
 from pipecat.turns.user_start import ExternalUserTurnStartStrategy
 from pipecat.turns.user_stop import ExternalUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
@@ -24,8 +27,16 @@ from agent.services import build
 from agent.trace import Trace
 
 
+async def _transport(connection):
+    """WebRTC on your own computer. A plain WebSocket when hosted, which needs no relay server."""
+    if not isinstance(connection, WebSocket):
+        return await create_transport(SmallWebRTCRunnerArguments(webrtc_connection=connection))
+    return FastAPIWebsocketTransport(connection, FastAPIWebsocketParams(
+        audio_in_enabled=True, audio_out_enabled=True, serializer=ProtobufFrameSerializer(), session_timeout=CAP_SECONDS + 15))
+
+
 async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
-    transport = await create_transport(SmallWebRTCRunnerArguments(webrtc_connection=connection))
+    transport = await _transport(connection)
     stt, llm, tts, settings_for_voice = build(drill, clips=clips, persona=persona)
     gate = DrillGate(drill, settings_for_voice)
     recorder = Recorder.if_enabled(drill)

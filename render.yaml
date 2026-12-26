@@ -1,0 +1,21 @@
+# The hosted call server. In Render: New > Blueprint > pick this repository, then paste the Sarvam key when asked.
+services:
+  - type: web
+    name: teeka-calls
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/main.py
+    healthCheckPath: /api/config
+    buildFilter:
+      paths: [backend/**, requirements.txt, render.yaml]
+    envVars:
+      - { key: PYTHON_VERSION, value: 3.12.8 }
+      - { key: TEEKA_PUBLIC, value: "1" }
+      - { key: TEEKA_MOCK, value: "0" }
+      - { key: TEEKA_DATA, value: /tmp/teeka }
+      - { key: TEEKA_ORIGINS, value: https://teeka-scam-drill.vercel.app }
+      - { key: SARVAM_API_KEY, sync: false }
+      - { key: TEEKA_JUDGE_CODE, generateValue: true }

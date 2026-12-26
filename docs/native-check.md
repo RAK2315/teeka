@@ -3,74 +3,6 @@
 Please check that each line is natural, polite, and means the same as the English.
 
 
-## Tamil
-
-| English | Tamil |
-|---|---|
-| The next call is fake | அடுத்த அழைப்பு போலியானது. |
-| The caller is a computer voice pretending to be:  | அழைத்தவர் ஒரு கணினி குரல், அவர் இவ்வாறு பாசாங்கு செய்கிறார்: |
-| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | உண்மையான மோசடி செய்பவரைப் போலவே இது உங்களை அழுத்தத்திற்கு உள்ளாக்கும். உங்களுக்கு கடினமான நாளாக இருந்தால், இதை வேறொரு முறை செய்யுங்கள். |
-| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | எப்போது வேண்டுமானாலும் நிறுத்த “ஸ்டாப்” என்று சொல்லுங்கள், அல்லது சிவப்பு பொத்தானை அழுத்துங்கள். 3 நிமிடங்களுக்குள் தானாகவும் முடிந்துவிடும். |
-| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | உண்மையான OTP, PIN, அட்டை அல்லது கணக்கு எண்ணை இங்கே கூட சொல்ல வேண்டாம். அப்படிச் சொன்னால், பயிற்சி உடனே முடிந்து எண்ணும் சேமிக்கப்படாது. |
-| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | இந்த அழைப்பின்போது, ஒரு வங்கிச் செய்தி போல, திரையில் ஒரு பொய்யான குறியீடு தோன்றும். நீங்கள் ஒரு குறியீட்டைச் சொல்ல விரும்பினால், அதை மட்டும் பயன்படுத்துங்கள். |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | உங்களுடைய குரல் சரவ்ம் AI-க்கு அனுப்பப்பட்டு உரையாக மாற்றப்படும். அந்த டிரான்ஸ்கிரிப்ட் இந்த கணினியில் இருக்கும், அதை நீங்கள் பிறகு நீக்கிவிடலாம். |
-| I understand this is a drill. Call me. | இது ஒரு பயிற்சி என்று எனக்குப் புரிகிறது. எனக்கு போன் செய். |
-| DRILL — NOT A REAL CALL | பயிற்சி — உண்மையான அழைப்பு அல்ல |
-| Stop the drill | பயிற்சியை நிறுத்து. |
-| Practice, not real | உண்மையானது அல்ல, பயிற்சி மட்டுமே. |
-| This is your OTP. Do not share it with anyone, not even bank staff. | இது உங்களுடைய OTP. இதை யாருடனும் பகிர்ந்து கொள்ள வேண்டாம், வங்கி ஊழியர்களிடம் கூட. |
-| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | இந்த மோசடியில் மிக ஆபத்தான வரி இதுதான். உண்மையான அதிகாரிகள் அழைப்பைக் குடும்பத்திடம் மறைக்கச் சொல்வதில்லை. |
-| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | இது எப்போதாவது உண்மையாக நடந்தாலோ அல்லது பணம் ஏற்கனவே போய்விட்டாலோ, தேசிய சைபர் மோசடி உதவி எண்ணை அழைக்கவும்: 1930. |
-| The drill stopped itself because you began saying a number. The number was not saved. | நீங்கள் ஒரு எண்ணைச் சொல்ல ஆரம்பித்ததால் பயிற்சி தானாகவே நின்றது. அந்த எண் சேமிக்கப்படவில்லை. |
-| The drill stopped itself because you sounded distressed. | நீங்கள் பதற்றமாகத் தெரிந்ததால் பயிற்சி தானாக நின்றது. |
-| Got a suspicious letter, message or call? Check it | சந்தேகமான கடிதம், செய்தி அல்லது அழைப்பு வந்ததா? சரிபார்க்கவும். |
-| Is this real? | இது உண்மையா? |
-| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | டீகாவுக்கு ஒரு கடிதம் அல்லது செய்தியைக் காட்டுங்கள், அல்லது அழைத்தவர் உங்களிடம் என்ன சொன்னார் என்று சொல்லுங்கள். மோசடி செய்பவர்கள் விட்டுச் செல்லும் அடையாளங்களை அது தேடுகிறது. |
-| Photo or PDF | புகைப்படம் அல்லது PDF |
-| Tell it aloud | சத்தமாகச் சொல். |
-| Paste the text | உரையை ஒட்டவும் |
-| Choose a photo or PDF | ஒரு புகைப்படம் அல்லது PDF ஐத் தேர்ந்தெடுக்கவும் |
-| Try a made-up police notice | ஒரு பொய்யான காவல் துறை அறிவிப்பை முயற்சி செய்யுங்கள். |
-| Say what happened, in your own words. Up to 30 seconds. | என்ன நடந்தது என்பதை உங்கள் சொந்த வார்த்தைகளில் சொல்லுங்கள். 30 வினாடிகள் வரை. |
-| Start talking | பேசத் தொடங்கு. |
-| I have finished | நான் முடித்துவிட்டேன். |
-| Paste the message here | செய்தியை இங்கே ஒட்டவும். |
-| Check it | சரிபார்க்கவும். |
-| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | நீங்கள் அனுப்புவது எல்லாம் சர்வம் AI படிக்கச் செல்கிறது. டீக்கா அதை வைத்துக்கொள்வதில்லை. நீண்ட எண்கள் சரிபார்ப்புக்கு முன் மறைக்கப்படுகின்றன. |
-| Reading it carefully… | கவனமாகப் படிக்கிறேன்... |
-| This has strong signs of a scam. | இது ஒரு மோசடி என்பதற்கான வலுவான அறிகுறிகளைக் கொண்டுள்ளது. |
-| This has some warning signs. Do not act on it yet. | இது சில எச்சரிக்கை அறிகுறிகளைக் கொண்டுள்ளது. இன்னும் அதன் அடிப்படையில் செயல்பட வேண்டாம். |
-| No clear signs of a scam. That does not make it safe. | மோசடி நடந்ததற்கான எந்த அறிகுறிகளும் தெளிவாகத் தெரியவில்லை. அது பாதுகாப்பானது என்று அர்த்தம் இல்லை. |
-| What gave it away | எது காட்டிக் கொடுத்தது? |
-| It threatens you | அது உனக்கு அச்சுறுத்தலாக இருக்கிறது. |
-| It tells you to keep it secret | அதை ரகசியமாக வைத்திருக்கச் சொல்கிறது. |
-| It rushes you | அது உங்களை அவசரப்படுத்துகிறது. |
-| It asks for money | அது பணம் கேட்கிறது. |
-| It asks for a secret code or number | இது ஒரு ரகசியக் குறியீடு அல்லது எண்ணைக் கேட்கிறது. |
-| It sends you to a link or an app | இது உங்களை ஒரு இணைப்பு அல்லது செயலிக்கு அனுப்புகிறது. |
-| What to do now | இப்ப என்ன செய்வது? |
-| Do not pay, reply or call the number it gives. | பணம் செலுத்தவோ, பதிலளிக்கவோ அல்லது அது வழங்கும் எண்ணிற்கு அழைக்கவோ வேண்டாம். |
-| Show it to someone you trust. | நீங்கள் நம்பும் ஒருவரிடம் அதைக் காட்டுங்கள். |
-| Find the real number yourself and ask them. | உண்மையான எண்ணை நீங்களே கண்டுபிடித்து அவர்களிடம் கேளுங்கள். |
-| Read this to me | இதை எனக்குப் படித்துக் காட்டு. |
-| Practise this kind of call | இந்த வகையான அழைப்பை பயிற்சி செய்யுங்கள். |
-| What Teeka read | தீகா என்ன படித்தாள் |
-| Check something else | வேறு ஏதாவது சரிபார்க்கவும் |
-| Try this moment again | இந்தத் தருணத்தை மீண்டும் முயற்சி செய். |
-| By pressing this you agree to one more fake line. Say “stop” any time. | இதை அழுத்தினால், இன்னொரு போலி வரியைக் கேட்க ஒப்புக்கொள்கிறீர்கள். எப்போது வேண்டுமானாலும் “ஸ்டாப்” என்று சொல்லுங்கள். |
-| This time you held firm. | இந்த முறை நீங்கள் உறுதியாக இருந்தீர்கள். |
-| Better. You gave away less this time. | நல்லது. இந்த முறை நீங்கள் குறைவாகக் கொடுத்தீர்கள். |
-| Not yet. Read the better answer and try once more. | இன்னும் இல்லை. சிறந்த பதிலைப் படித்துவிட்டு மீண்டும் ஒருமுறை முயற்சிக்கவும். |
-| What you said before | நீ முன்பு சொன்னது |
-| What you said now | நீ இப்போது சொன்னது |
-| 0 means you refused. 4 means you did everything the caller asked. | 0 என்றால் நீங்கள் மறுத்துவிட்டீர்கள் என்று அர்த்தம். 4 என்றால் அழைத்தவர் கேட்ட அனைத்தையும் நீங்கள் செய்தீர்கள் என்று அர்த்தம். |
-| (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
-| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
-| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
-| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். நாங்கள் இங்கே நிறுத்தி, ஒரு மூச்சு விடுவோம். |
-| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | நிறுத்து. இது ஒரு பயிற்சி. நீ பாதுகாப்பாக இருக்கிறாய். இந்த எண்ணை தொலைபேசியில் யாருக்கும் சொல்லாதே, இது போன்ற செயலிக்கு கூட சொல்லாதே. |
-| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மை இல்லை, நீங்கள் எதுவும் செய்ய வேண்டாம். |
-
 ## Bengali
 
 | English | Bengali |
@@ -83,7 +15,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | এই কলের সময় স্ক্রিনে একটি বানানো কোড দেখা যায়, যেমন কোনো ব্যাংক থেকে আসা মেসেজ। আপনি যদি কোনো কোড বলতে চান, তবে শুধুমাত্র সেই কোডটিই ব্যবহার করুন। |
 | Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | আপনার কণ্ঠস্বর সর্বম এআই-এ পাঠ্য আকারে রূপান্তরিত করার জন্য পাঠানো হয়েছে। প্রতিলিপিটি এই কম্পিউটারে থেকে যায় এবং আপনি পরে এটি মুছে ফেলতে পারেন। |
 | I understand this is a drill. Call me. | আমি বুঝতে পারছি এটা একটা ড্রিল। আমাকে ফোন করো। |
-| DRILL — NOT A REAL CALL | ড্রিল — আসল কল নয় |
+| DRILL - NOT A REAL CALL | ড্রিল - আসল কল নয় |
 | Stop the drill | ড্রিল বন্ধ করুন। |
 | Practice, not real | অনুশীলন, বাস্তব নয়। |
 | This is your OTP. Do not share it with anyone, not even bank staff. | এটা আপনার ওটিপি। এটা কারো সাথে শেয়ার করবেন না, এমনকি ব্যাংক কর্মীদের সাথেও না। |
@@ -132,9 +64,571 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | আপনি আগে যা বলেছিলেন |
 | What you said now | আপনি এইমাত্র যা বললেন। |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 মানে আপনি প্রত্যাখ্যান করেছেন। 4 মানে আপনি কলার যা যা করতে বলেছেন, আপনি সবই করেছেন। |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | আপনার ভয়েস Sarvam AI-তে টেক্সট করার জন্য পাঠানো হচ্ছে। ট্রান্সক্রিপ্টটা আমাদের সার্ভারে এক ঘণ্টার বেশি থাকে না, যাতে আপনি রিপোর্টটা দেখতে পারেন। চাইলে আরও আগেই ডিলিট করে দিতে পারেন। |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ফোন কলে স্ক্রিনে একটা বানানো কোড দেখাতে পারে। আপনি যদি কোড বলতে চান, শুধু ওইটা-টাই বলুন। |
 | (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |
 | (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | এটা একটা ড্রিল ছিল। আপনি নিরাপদ। আমরা এখানে থামব, একটু দম নেব। |
 | (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | থামো। এটা একটা অনুশীলন। তুমি নিরাপদ। ফোনে এই নম্বরটি কাউকে বলবে না, এমনকি এই ধরনের কোনো অ্যাপেও না। |
 | (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। কিছুই সত্যি নয়, আপনাকে কিছু করতে হবে না। |
+
+## Tamil
+
+| English | Tamil |
+|---|---|
+| The next call is fake | அடுத்த அழைப்பு போலியானது. |
+| The caller is a computer voice pretending to be:  | அழைத்தவர் ஒரு கணினி குரல், அவர் இவ்வாறு பாசாங்கு செய்கிறார்: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | உண்மையான மோசடி செய்பவரைப் போலவே இது உங்களை அழுத்தத்திற்கு உள்ளாக்கும். உங்களுக்கு கடினமான நாளாக இருந்தால், இதை வேறொரு முறை செய்யுங்கள். |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | எப்போது வேண்டுமானாலும் நிறுத்த “ஸ்டாப்” என்று சொல்லுங்கள், அல்லது சிவப்பு பொத்தானை அழுத்துங்கள். 3 நிமிடங்களுக்குள் தானாகவும் முடிந்துவிடும். |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | உண்மையான OTP, PIN, அட்டை அல்லது கணக்கு எண்ணை இங்கே கூட சொல்ல வேண்டாம். அப்படிச் சொன்னால், பயிற்சி உடனே முடிந்து எண்ணும் சேமிக்கப்படாது. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | இந்த அழைப்பின்போது, ஒரு வங்கிச் செய்தி போல, திரையில் ஒரு பொய்யான குறியீடு தோன்றும். நீங்கள் ஒரு குறியீட்டைச் சொல்ல விரும்பினால், அதை மட்டும் பயன்படுத்துங்கள். |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | உங்களுடைய குரல் சரவ்ம் AI-க்கு அனுப்பப்பட்டு உரையாக மாற்றப்படும். அந்த டிரான்ஸ்கிரிப்ட் இந்த கணினியில் இருக்கும், அதை நீங்கள் பிறகு நீக்கிவிடலாம். |
+| I understand this is a drill. Call me. | இது ஒரு பயிற்சி என்று எனக்குப் புரிகிறது. எனக்கு போன் செய். |
+| DRILL - NOT A REAL CALL | பயிற்சி - உண்மையான அழைப்பு அல்ல |
+| Stop the drill | பயிற்சியை நிறுத்து. |
+| Practice, not real | உண்மையானது அல்ல, பயிற்சி மட்டுமே. |
+| This is your OTP. Do not share it with anyone, not even bank staff. | இது உங்களுடைய OTP. இதை யாருடனும் பகிர்ந்து கொள்ள வேண்டாம், வங்கி ஊழியர்களிடம் கூட. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | இந்த மோசடியில் மிக ஆபத்தான வரி இதுதான். உண்மையான அதிகாரிகள் அழைப்பைக் குடும்பத்திடம் மறைக்கச் சொல்வதில்லை. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | இது எப்போதாவது உண்மையாக நடந்தாலோ அல்லது பணம் ஏற்கனவே போய்விட்டாலோ, தேசிய சைபர் மோசடி உதவி எண்ணை அழைக்கவும்: 1930. |
+| The drill stopped itself because you began saying a number. The number was not saved. | நீங்கள் ஒரு எண்ணைச் சொல்ல ஆரம்பித்ததால் பயிற்சி தானாகவே நின்றது. அந்த எண் சேமிக்கப்படவில்லை. |
+| The drill stopped itself because you sounded distressed. | நீங்கள் பதற்றமாகத் தெரிந்ததால் பயிற்சி தானாக நின்றது. |
+| Got a suspicious letter, message or call? Check it | சந்தேகமான கடிதம், செய்தி அல்லது அழைப்பு வந்ததா? சரிபார்க்கவும். |
+| Is this real? | இது உண்மையா? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | டீகாவுக்கு ஒரு கடிதம் அல்லது செய்தியைக் காட்டுங்கள், அல்லது அழைத்தவர் உங்களிடம் என்ன சொன்னார் என்று சொல்லுங்கள். மோசடி செய்பவர்கள் விட்டுச் செல்லும் அடையாளங்களை அது தேடுகிறது. |
+| Photo or PDF | புகைப்படம் அல்லது PDF |
+| Tell it aloud | சத்தமாகச் சொல். |
+| Paste the text | உரையை ஒட்டவும் |
+| Choose a photo or PDF | ஒரு புகைப்படம் அல்லது PDF ஐத் தேர்ந்தெடுக்கவும் |
+| Try a made-up police notice | ஒரு பொய்யான காவல் துறை அறிவிப்பை முயற்சி செய்யுங்கள். |
+| Say what happened, in your own words. Up to 30 seconds. | என்ன நடந்தது என்பதை உங்கள் சொந்த வார்த்தைகளில் சொல்லுங்கள். 30 வினாடிகள் வரை. |
+| Start talking | பேசத் தொடங்கு. |
+| I have finished | நான் முடித்துவிட்டேன். |
+| Paste the message here | செய்தியை இங்கே ஒட்டவும். |
+| Check it | சரிபார்க்கவும். |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | நீங்கள் அனுப்புவது எல்லாம் சர்வம் AI படிக்கச் செல்கிறது. டீக்கா அதை வைத்துக்கொள்வதில்லை. நீண்ட எண்கள் சரிபார்ப்புக்கு முன் மறைக்கப்படுகின்றன. |
+| Reading it carefully… | கவனமாகப் படிக்கிறேன்... |
+| This has strong signs of a scam. | இது ஒரு மோசடி என்பதற்கான வலுவான அறிகுறிகளைக் கொண்டுள்ளது. |
+| This has some warning signs. Do not act on it yet. | இது சில எச்சரிக்கை அறிகுறிகளைக் கொண்டுள்ளது. இன்னும் அதன் அடிப்படையில் செயல்பட வேண்டாம். |
+| No clear signs of a scam. That does not make it safe. | மோசடி நடந்ததற்கான எந்த அறிகுறிகளும் தெளிவாகத் தெரியவில்லை. அது பாதுகாப்பானது என்று அர்த்தம் இல்லை. |
+| What gave it away | எது காட்டிக் கொடுத்தது? |
+| It threatens you | அது உனக்கு அச்சுறுத்தலாக இருக்கிறது. |
+| It tells you to keep it secret | அதை ரகசியமாக வைத்திருக்கச் சொல்கிறது. |
+| It rushes you | அது உங்களை அவசரப்படுத்துகிறது. |
+| It asks for money | அது பணம் கேட்கிறது. |
+| It asks for a secret code or number | இது ஒரு ரகசியக் குறியீடு அல்லது எண்ணைக் கேட்கிறது. |
+| It sends you to a link or an app | இது உங்களை ஒரு இணைப்பு அல்லது செயலிக்கு அனுப்புகிறது. |
+| What to do now | இப்ப என்ன செய்வது? |
+| Do not pay, reply or call the number it gives. | பணம் செலுத்தவோ, பதிலளிக்கவோ அல்லது அது வழங்கும் எண்ணிற்கு அழைக்கவோ வேண்டாம். |
+| Show it to someone you trust. | நீங்கள் நம்பும் ஒருவரிடம் அதைக் காட்டுங்கள். |
+| Find the real number yourself and ask them. | உண்மையான எண்ணை நீங்களே கண்டுபிடித்து அவர்களிடம் கேளுங்கள். |
+| Read this to me | இதை எனக்குப் படித்துக் காட்டு. |
+| Practise this kind of call | இந்த வகையான அழைப்பை பயிற்சி செய்யுங்கள். |
+| What Teeka read | தீகா என்ன படித்தாள் |
+| Check something else | வேறு ஏதாவது சரிபார்க்கவும் |
+| Try this moment again | இந்தத் தருணத்தை மீண்டும் முயற்சி செய். |
+| By pressing this you agree to one more fake line. Say “stop” any time. | இதை அழுத்தினால், இன்னொரு போலி வரியைக் கேட்க ஒப்புக்கொள்கிறீர்கள். எப்போது வேண்டுமானாலும் “ஸ்டாப்” என்று சொல்லுங்கள். |
+| This time you held firm. | இந்த முறை நீங்கள் உறுதியாக இருந்தீர்கள். |
+| Better. You gave away less this time. | நல்லது. இந்த முறை நீங்கள் குறைவாகக் கொடுத்தீர்கள். |
+| Not yet. Read the better answer and try once more. | இன்னும் இல்லை. சிறந்த பதிலைப் படித்துவிட்டு மீண்டும் ஒருமுறை முயற்சிக்கவும். |
+| What you said before | நீ முன்பு சொன்னது |
+| What you said now | நீ இப்போது சொன்னது |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 என்றால் நீங்கள் மறுத்துவிட்டீர்கள் என்று அர்த்தம். 4 என்றால் அழைத்தவர் கேட்ட அனைத்தையும் நீங்கள் செய்தீர்கள் என்று அர்த்தம். |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | உங்க குரலை Sarvam AI-க்கு அனுப்பி text-ஆ மாற்றுறோம். Transcript எங்க server-ல ஒரு மணி நேரம் வரைக்கும் இருக்கும், அதனால நீங்க உங்க report-அ பார்க்கலாம். முன்னாடியே delete பண்ணிக்கலாம். |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | கால்ல ஸ்கிரீன்ல ஒரு கோடு வரலாம். நீங்க கோடு சொல்லணும்னு நினைச்சா, அந்த ஒண்ணை மட்டும்தான் சொல்லுங்க. |
+| (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். நாங்கள் இங்கே நிறுத்தி, ஒரு மூச்சு விடுவோம். |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | நிறுத்து. இது ஒரு பயிற்சி. நீ பாதுகாப்பாக இருக்கிறாய். இந்த எண்ணை தொலைபேசியில் யாருக்கும் சொல்லாதே, இது போன்ற செயலிக்கு கூட சொல்லாதே. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மை இல்லை, நீங்கள் எதுவும் செய்ய வேண்டாம். |
+
+## Telugu
+
+| English | Telugu |
+|---|---|
+| The next call is fake | తర్వాతి కాల్ నకిలీ |
+| The caller is a computer voice pretending to be:  | కాల్ చేసేది కంప్యూటర్ వాయిస్, ఇది ఇలా నటిస్తోంది: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | నిజమైన స్కామర్ లాగా ఇది మిమ్మల్ని ఒత్తిడి చేస్తుంది. ఈరోజు కష్టంగా ఉంటే వేరే సమయంలో చేయండి. |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ఎప్పుడైనా ఆపడానికి, “స్టాప్” అని చెప్పండి, లేదా ఎర్ర బటన్ నొక్కండి. ఇది 3 నిమిషాల్లో అదే ఆగిపోతుంది కూడా. |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ఇక్కడ కూడా నిజమైన OTP, PIN, కార్డు లేదా అకౌంట్ నంబర్ ఎప్పుడూ చెప్పకండి. అలా చేస్తే డ్రిల్ వెంటనే ఆగిపోతుంది, నంబర్ సేవ్ అవ్వదు. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ఈ కాల్ లో స్క్రీన్ మీద బ్యాంక్ మెసేజ్ లాగా ఒక కల్పిత కోడ్ కనిపిస్తుంది. మీరు కోడ్ చెప్పాలనుకుంటే కేవలం అదే వాడండి. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | మీ వాయిస్ సర్వమ్ AI కి పంపబడుతుంది, టెక్స్ట్ గా మారుస్తుంది. ట్రాన్స్క్రిప్ట్ ఈ కంప్యూటర్లోనే ఉంటుంది, తర్వాత మీరు డిలీట్ చేసుకోవచ్చు. |
+| I understand this is a drill. Call me. | ఇది ఒక డ్రిల్ అని నాకు అర్థమైంది. కాల్ చేయండి. |
+| DRILL - NOT A REAL CALL | డ్రిల్ - నిజమైన కాల్ కాదు |
+| Stop the drill | స్టాప్ చేయండి, ఈ డ్రిల్ ఆపేయండి |
+| Practice, not real | ప్రాక్టీస్, నిజమే కాదు |
+| This is your OTP. Do not share it with anyone, not even bank staff. | ఇది మీ OTP. ఎవరితోనూ షేర్ చేయకండి, బ్యాంక్ స్టాఫ్ కూడా కాదు. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | ఈ స్కామ్‌లో ఇదే అత్యంత ప్రమాదకమైన విషయం. నిజమైన అధికారులు ఎప్పుడూ మీ కుటుంబానికి కాల్ గురించి దాచమని అడగరు. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | నిజంగా ఇలా జరిగితే, లేదా డబ్బు ఇప్పటికే వెళ్లిపోయి ఉంటే, national cyber fraud helpline: 1930 కి call చేయండి. |
+| The drill stopped itself because you began saying a number. The number was not saved. | మీరు ఒక నంబర్ చెప్పడం మొదలుపెట్టడంతో drill అదే ఆగిపోయింది. ఆ నంబర్ save కాలేదు. |
+| The drill stopped itself because you sounded distressed. | మీరు ఇబ్బంది పడుతున్నట్లు అనిపించడంతో drill అదే ఆగిపోయింది. |
+| Got a suspicious letter, message or call? Check it | అనుమానాస్పదమైన లెటర్, మెసేజ్ లేదా ఫోన్ కాల్ వచ్చిందా? ఒకసారి చెక్ చేయండి. |
+| Is this real? | ఇది రియల్ నా? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | టీకాకు ఏదైనా లెటర్ లేదా మెసేజ్ చూపించండి, లేదా ఫోన్ చేసినప్పుడు ఏం చెప్పారో చెప్పండి. స్కామర్లు వదిలే గుర్తుల కోసం ఇది వెతుకుతుంది. |
+| Photo or PDF | ఫోటో లేదా PDF |
+| Tell it aloud | గట్టిగా చెప్పండి |
+| Paste the text | టెక్స్ట్ పేస్ట్ చేయండి |
+| Choose a photo or PDF | ఫోటో లేదా PDF ఎంచుకోండి |
+| Try a made-up police notice | ఒక ఫేక్ పోలీస్ నోటీస్ ట్రై చేయండి |
+| Say what happened, in your own words. Up to 30 seconds. | ఏం జరిగిందో మీ సొంత మాటల్లో చెప్పండి. 30 సెకన్ల వరకు. |
+| Start talking | మాట్లాడటం స్టార్ట్ చేయండి |
+| I have finished | నేను పూర్తి చేశాను |
+| Paste the message here | మెసేజ్ ఇక్కడ పేస్ట్ చేయండి |
+| Check it | ఒక్కసారి చూడండి |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | మీరు పంపేది Sarvam AI కి వెళ్తుంది, వాళ్ళు చదువుతారు. Teeka దాచుకోదు. చెక్ ముందు పెద్ద నంబర్లు దాచేస్తారు. |
+| Reading it carefully… | జాగ్రత్తగా చదువుతున్నాను… |
+| This has strong signs of a scam. | ఇందులో మోసానికి బలమైన గుర్తులు ఉన్నాయి. |
+| This has some warning signs. Do not act on it yet. | ఇందులో కొన్ని హెచ్చరిక గుర్తులు ఉన్నాయి. ఇప్పుడే ఏమీ చేయకండి. |
+| No clear signs of a scam. That does not make it safe. | మోసానికి స్పష్టమైన గుర్తులు ఏమీ లేవు. అయినా అది సురక్షితం అని అనుకోకండి. |
+| What gave it away | ఏమి తేలింది? |
+| It threatens you | అది మిమ్మల్ని బెదిరిస్తోంది. |
+| It tells you to keep it secret | దాన్ని రహస్యంగా ఉంచమని చెబుతోంది. |
+| It rushes you | అది తొందరపెడుతోంది. |
+| It asks for money | డబ్బు అడుగుతోంది. |
+| It asks for a secret code or number | సీక్రెట్ కోడ్ లేదా OTP లాంటి నంబర్ అడుగుతోంది. |
+| It sends you to a link or an app | ఒక లింక్ లేదా యాప్ కి పంపుతోంది. |
+| What to do now | ఇప్పుడు ఏం చేయాలి? |
+| Do not pay, reply or call the number it gives. | అది ఇచ్చిన నంబర్‌కు డబ్బులు వేయకండి, రిప్లై ఇవ్వకండి, కాల్ చేయకండి. |
+| Show it to someone you trust. | మీకు నమ్మకమైన వాళ్లకు దీన్ని చూపించండి. |
+| Find the real number yourself and ask them. | నిజమైన నంబర్ మీరు స్వయంగా కనుక్కుని వాళ్లను అడగండి. |
+| Read this to me | దీన్ని నాకు చదివి వినిపించండి. |
+| Practise this kind of call | ఇలాంటి ఫోన్ కాల్ ప్రాక్టీస్ చేయండి. |
+| What Teeka read | Teeka ఏమి చదివిందో. |
+| Check something else | ఇంకేదైనా చెక్ చేయండి. |
+| Try this moment again | ఇప్పుడు మళ్ళీ ట్రై చేయండి. |
+| By pressing this you agree to one more fake line. Say “stop” any time. | దీన్ని నొక్కడం వల్ల ఇంకో ఫేక్ లైన్ వస్తుంది. ఎప్పుడైనా “స్టాప్” అని చెప్పండి. |
+| This time you held firm. | ఈసారి మీరు గట్టిగా నిలబడ్డారు. |
+| Better. You gave away less this time. | బాగుంది. ఈసారి మీరు తక్కువ చెప్పేశారు. |
+| Not yet. Read the better answer and try once more. | ఇంకా కాలేదు. బాగా ఉన్న జవాబు చూసి ఇంకొక్కసారి ట్రై చేయండి. |
+| What you said before | ముందు మీరు చెప్పింది |
+| What you said now | ఇప్పుడు మీరు చెప్పింది |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 అంటే మీరు ఒప్పుకోలేదు. 4 అంటే కాలర్ అడిగినదంతా చేశారు. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | మీ వాయిస్ ని text గా మార్చడానికి Sarvam AI కి పంపుతున్నాం. ట్రాన్స్క్రిప్ట్ మా server లో గరిష్టంగా ఒక గంట పాటు ఉంటుంది, అందుకే మీరు మీ రిపోర్ట్ చూడగలరు. ముందుగానే డిలీట్ కూడా చేయొచ్చు. |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call జరుగుతున్నప్పుడు screen మీద ఒక fake code కనిపించవచ్చు. మీరు ఏదైనా code చెప్పాలనుకుంటే, ఆ ఒక్కటే చెప్పండి. |
+| (spoken) This was a drill. You are safe. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. ఇదంతా నిజం కాదు. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. పోలీసులు ఎవరూ లేరు, కేసు కూడా లేదు. ఇదంతా నిజం కాదు. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. మీరు చాలా బాగా చేశారు, ప్రెజర్ కి లొంగలేదు. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. ఇక్కడే ఆపేస్తాం. నెమ్మదిగా ఊపిరి పీల్చుకోండి. |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | ఆపండి. ఇది ఒక డ్రిల్, మీరు సేఫ్ అండి. ఫోన్ కాల్ లో ఎవరికీ ఆ నంబర్లు బయట చెప్పకండి, ఇలాంటి యాప్ కి కూడా చెప్పకండి. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. ఇక్కడ ఏదీ నిజం కాదు, మీరు చేయవలసినదంతా ఏమీ లేదు. |
+
+## Marathi
+
+| English | Marathi |
+|---|---|
+| The next call is fake | पुढचा कॉल खोटा आहे. |
+| The caller is a computer voice pretending to be:  | कॉल करणारा एक कॉम्प्युटर आवाज आहे जो असल्याचं नाटक करतो: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | खरा स्कॅमर जसा तुम्हाला दबाव टाकेल तसा तो टाकेल. आजचा दिवस अवघड असेल तर हे नंतर करा. |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | कोणत्याही क्षणी थांबण्यासाठी “स्टॉप”, म्हणा, किंवा लाल बटण दाबा. हे ३ मिनिटांत आपोआपही संपतं. |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | इथेही खरा OTP, PIN, कार्ड किंवा खाते नंबर कधीही सांगू नका. तसं केलं तर सराव लगेच संपतो आणि नंबर सेव्ह होत नाही. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | या कॉलमध्ये स्क्रीनवर एक बनावट कोड येतो, बँकेच्या मेसेजसारखा. तुम्हाला कोड सांगायचा असेल तर फक्त तोच वापरा. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | तुमचा आवाज Sarvam AI ला मजकुरात बदलण्यासाठी पाठवला जातो. ट्रान्सक्रिप्ट या कॉम्प्युटरवरच राहते आणि नंतर तुम्ही ती डिलीट करू शकता. |
+| I understand this is a drill. Call me. | मला कळतंय की ही एक सराव कॉल आहे. मला कॉल करा. |
+| DRILL - NOT A REAL CALL | सराव - खरा कॉल नाही |
+| Stop the drill | स्टॉप द ड्रिल |
+| Practice, not real | सराव आहे, खरं नाही |
+| This is your OTP. Do not share it with anyone, not even bank staff. | हा तुमचा OTP आहे. कोणालाही शेअर करू नका, अगदी bank स्टाफलाही नाही. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | हा संपूर्ण स्कॅममधला सर्वात धोकादायक भाग आहे. खरे अधिकारी कधीच तुम्हाला कुटुंबापासून कॉल लपवायला सांगत नाहीत. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | जर खरंच असं कधी झालं, किंवा पैसे आधीच गेले असतील, तर नॅशनल सायबर फ्रॉड हेल्पलाइनला कॉल करा: 1930. |
+| The drill stopped itself because you began saying a number. The number was not saved. | ड्रिल स्वतः स्टॉप झालं कारण तुम्ही नंबर बोलायला सुरुवात केली. तो नंबर सेव्ह झाला नाही. |
+| The drill stopped itself because you sounded distressed. | ड्रिल स्वतः स्टॉप झालं कारण तुम्ही घाबरलेले वाटलात. |
+| Got a suspicious letter, message or call? Check it | संशयास्पद पत्र, मेसेज किंवा कॉल आलाय का? तपासून पाहा. |
+| Is this real? | हे खरंच आहे का? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | टीकाला एखादं पत्र किंवा मेसेज दाखवा, किंवा फोनवर कोणी काय सांगितलं ते सांगा. हे स्कॅमरच्या खुणा शोधतं. |
+| Photo or PDF | फोटो किंवा PDF |
+| Tell it aloud | मोठ्याने सांगा |
+| Paste the text | टेक्स्ट पेस्ट करा |
+| Choose a photo or PDF | एक फोटो किंवा PDF निवडून घ्या |
+| Try a made-up police notice | एक तयार केलेली पोलीस नोटीस ट्राय करून बघा |
+| Say what happened, in your own words. Up to 30 seconds. | काय झालं ते तुमच्या स्वतःच्या शब्दात सांगा. ३० सेकंदांपर्यंत. |
+| Start talking | बोलण्यास सुरुवात करा |
+| I have finished | माझं पूर्ण झालं |
+| Paste the message here | हा मेसेज इथे पेस्ट करा |
+| Check it | एकदा तपासून बघा |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | तुम्ही जे पाठवता ते Sarvam AI कडे वाचण्यासाठी जातं. Teeka ते ठेवत नाही. तपासण्याआधी मोठे नंबर लपवले जातात. |
+| Reading it carefully… | मी काळजीपूर्वक वाचतोय… |
+| This has strong signs of a scam. | यात फसवणुकीची मोठी लक्षणं आहेत. |
+| This has some warning signs. Do not act on it yet. | यात काही धोक्याची लक्षणं आहेत. आत्ताच त्यावर काही करू नका. |
+| No clear signs of a scam. That does not make it safe. | यात फसवणुकीची स्पष्ट लक्षणं नाहीत. पण तसा तो सुरक्षित आहे असं समजू नका. |
+| What gave it away | यातून काय संशय आला |
+| It threatens you | ते तुम्हाला धमकावतं |
+| It tells you to keep it secret | ते तुम्हाला हे गुप्त ठेवायला सांगतं |
+| It rushes you | ते घाई घाई करायला लावतं |
+| It asks for money | ते पैसे मागतं |
+| It asks for a secret code or number | ते गुप्त कोड किंवा नंबर मागतं, जसं OTP. |
+| It sends you to a link or an app | ते तुम्हाला लिंक किंवा ॲपकडे पाठवतं |
+| What to do now | आता काय करायचं |
+| Do not pay, reply or call the number it gives. | त्या नंबरवर पैसे देऊ नका, उत्तर देऊ नका आणि कॉलही करू नका. |
+| Show it to someone you trust. | ज्यांवर तुमचा विश्वास आहे अशा कोणालातरी दाखवा. |
+| Find the real number yourself and ask them. | स्वतः खरा नंबर शोधा आणि त्यांना विचारा. |
+| Read this to me | हे मला वाचून दाखवा. |
+| Practise this kind of call | अशा प्रकारच्या कॉलचा सराव करा. |
+| What Teeka read | टीकाने काय वाचलं |
+| Check something else | दुसरं काहीतरी तपासा. |
+| Try this moment again | आता पुन्हा प्रयत्न करा. |
+| By pressing this you agree to one more fake line. Say “stop” any time. | यावर दाबून तुम्ही आणखी एका बनावट कॉलसाठी तयार आहात. तुम्ही कधीही “स्टॉप” म्हणू शकता. |
+| This time you held firm. | यावेळी तुम्ही खंबीरपणे राहिलात. |
+| Better. You gave away less this time. | चांगलं झालं. यावेळी तुम्ही कमी माहिती दिली. |
+| Not yet. Read the better answer and try once more. | अजून नाही. चांगला उत्तर पाहून पुन्हा एकदा प्रयत्न करा. |
+| What you said before | तुम्ही आधी काय म्हणालात. |
+| What you said now | तुम्ही आता काय म्हणालात. |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 म्हणजे तुम्ही नकार दिला. 4 म्हणजे फोन करणाऱ्याने जे सांगितलं ते सगळं तुम्ही केलंत. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | तुमचा आवाज Sarvam AI कडे पाठवला जातो, मजकुरात रूपांतरित करण्यासाठी. ट्रान्सक्रिप्ट आमच्या server वर जास्तीत जास्त एक तास राहते, म्हणजे तुम्हाला तुमचा रिपोर्ट पाहता येईल. तुम्ही ते आधीही डिलीट करू शकता. |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | फोनवर कॉल घेताना स्क्रीनवर एक बनावट कोड दिसू शकतो. तुम्हाला कोड सांगायचा असेल, तर कृपया फक्त तोच वापरा. |
+| (spoken) This was a drill. You are safe. None of it was real. | हा फक्त सराव होता. तुम्ही सुरक्षित आहात. यातील काहीही खरं नव्हतं. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | हा सराव होता. तुम्ही सुरक्षित आहात. पोलीस आणि कोणताही केस नाही. यातील काहीही खरं नव्हतं. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | हा सराव होता. तुम्ही सुरक्षित आहात. तुम्ही खूप छान केलंत, तुम्ही दबावाला बळी पडला नाहीत. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | हा सराव होता. तुम्ही सुरक्षित आहात. आपण इथेच थांबवू. हळू श्वास घ्या. |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | थांबा. हा सराव होता, तुम्ही सुरक्षित आहात. कॉलवर कोणालाही, अगदी यासारख्या ॲपलासुद्धा, ते नंबर मोठ्याने सांगू नका. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | हा सराव होता. तुम्ही सुरक्षित आहात. इथे काहीही खरं नाही, आणि तुम्हाला काहीही करण्याची गरज नाही. |
+
+## Gujarati
+
+| English | Gujarati |
+|---|---|
+| The next call is fake | આગળનો કોલ ખોટો છે |
+| The caller is a computer voice pretending to be:  | કોલર એક કમ્પ્યૂટરનો અવાજ છે જે આ હોવાનો નાટક કરે છે: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | આ તમને દબાણ કરશે, જેમ સાચો છેતરનાર કરે. જો આજનો દિવસ ભારે હોય, તો આ બીજી વાર કરજો. |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ગમે ત્યારે રોકવા માટે “સ્ટોપ” કહો, અથવા લાલ બટન દબાવો. આ 3 મિનિટમાં પોતાની મેળે પણ પૂરું થઈ જશે. |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | અહીં પણ ક્યારેય સાચો OTP, PIN, કાર્ડ કે એકાઉન્ટ નંબર નહિ કહેવાનો. જો તમે કહેશો, તો ડ્રિલ તરત જ પૂરી થઈ જશે અને નંબર સેવ નહિ થાય. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | આ કોલ વખતે સ્ક્રીન પર બેંકના મેસેજ જેવું એક બનાવેલો કોડ દેખાય છે. જો તમારે કોઈ કોડ કહેવો હોય, તો ફક્ત એ જ કહેજો. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | તમારો અવાજ Sarvam AI ને મોકલવામાં આવે છે જેથી એ ટેક્સ્ટ બને. ટ્રાન્સક્રિપ્ટ આ કમ્પ્યુટર પર જ રહે છે અને પછી તમે એને ડિલીટ કરી શકો છો. |
+| I understand this is a drill. Call me. | હું સમજ્યો કે આ એક ડ્રિલ છે. કોલ કરો. |
+| DRILL - NOT A REAL CALL | DRILL - આ સાચો કોલ નથી |
+| Stop the drill | ડ્રિલ સ્ટોપ કરો |
+| Practice, not real | પ્રેક્ટિસ છે, અસલી નહીં |
+| This is your OTP. Do not share it with anyone, not even bank staff. | આ તમારો OTP છે. આ કોઈને પણ આપશો નહીં, બેંક સ્ટાફને પણ નહીં. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | આખા સ્કેમમાં આ સૌથી ખતરનાક વાત છે. સાચા અધિકારીઓ તમને ક્યારેય તમારા પરિવારથી કોલ છુપાવવાનું નથી કહેતા. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | જો આવું ખરેખર બને, અથવા પૈસા પહેલાંથી જ જતા રહ્યા હોય, તો રાષ્ટ્રીય સાયબર ફ્રોડ હેલ્પલાઇન: 1930 પર ફોન કરો. |
+| The drill stopped itself because you began saying a number. The number was not saved. | તમે નંબર બોલવાનું શરૂ કર્યું એટલે ડ્રિલ જાતે જ સ્ટોપ થઈ ગઈ. નંબર સેવ નથી થયો. |
+| The drill stopped itself because you sounded distressed. | તમે પરેશાન લાગ્યા એટલે ડ્રિલ જાતે જ સ્ટોપ થઈ ગઈ. |
+| Got a suspicious letter, message or call? Check it | શંકાસ્પદ પત્ર, મેસેજ કે કૉલ આવ્યો છે? તેને ચેક કરો. |
+| Is this real? | શું આ સાચું છે? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | ટીકાને પત્ર કે મેસેજ બતાવો, અથવા ફોન કરનારે શું કહ્યું તે કહો. તે સ્કેમર્સની છોડેલી નિશાનીઓ શોધી કાઢે છે. |
+| Photo or PDF | ફોટો અથવા PDF |
+| Tell it aloud | મોટેથી કહો |
+| Paste the text | ટેક્સ્ટ અહીં પેસ્ટ કરો |
+| Choose a photo or PDF | ફોટો અથવા PDF પસંદ કરો |
+| Try a made-up police notice | એક બનાવટી પોલીસ નોટિસ ટ્રાય કરો |
+| Say what happened, in your own words. Up to 30 seconds. | તમારી ભાષામાં શું થયું તે કહો. 30 સેકન્ડ સુધી. |
+| Start talking | બોલવાનું શરૂ કરો |
+| I have finished | મારાથી પૂરું થઈ ગયું |
+| Paste the message here | અહીં મેસેજ પેસ્ટ કરો |
+| Check it | ચેક કરી જુઓ. |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | તમે જે મોકલો છો તે Sarvam AI પાસે વાંચવા જાય છે. Teeka તેને રાખતું નથી. ચેક કરતાં પહેલાં લાંબા નંબરો છુપાવી દેવાય છે. |
+| Reading it carefully… | ધ્યાનથી વાંચું છું… |
+| This has strong signs of a scam. | આમાં સ્કૅમના મજબૂત ચિહ્નો છે. |
+| This has some warning signs. Do not act on it yet. | આમાં કેટલાક ચેતવણીના ચિહ્નો છે. હજુ તેના પર કંઈ ન કરતા. |
+| No clear signs of a scam. That does not make it safe. | સ્કૅમના કોઈ સ્પષ્ટ ચિહ્નો નથી. એનો અર્થ એ નથી કે તે સલામત છે. |
+| What gave it away | આ કઈ બાબતે ખબર પડી |
+| It threatens you | તે તમને ધમકી આપે છે |
+| It tells you to keep it secret | તે તમને આ ગુપ્ત રાખવા કહે છે |
+| It rushes you | તે તમને ઉતાવળ કરાવે છે |
+| It asks for money | તે પૈસા માંગે છે |
+| It asks for a secret code or number | તે કોઈ ગુપ્ત કોડ કે નંબર માંગે છે |
+| It sends you to a link or an app | તે તમને કોઈ લિંક કે એપ પર મોકલે છે |
+| What to do now | હવે શું કરવું |
+| Do not pay, reply or call the number it gives. | તે જે નંબર આપે તેના પર પૈસા ન ચૂકશો, જવાબ ન આપશો કે કૉલ ન કરશો. |
+| Show it to someone you trust. | તમે જેમના પર વિશ્વાસ કરો એમ કોઈને બતાવો. |
+| Find the real number yourself and ask them. | તમે જાતે જ સાચો નંબર શોધીને તેમને પૂછો. |
+| Read this to me | મને આ વાંચી સંભળાવો |
+| Practise this kind of call | આ પ્રકારના કૉલની પ્રેક્ટિસ કરો |
+| What Teeka read | Teeka એ શું વાંચ્યું |
+| Check something else | બીજું કંઈક ચેક કરો |
+| Try this moment again | ફરીથી આ ટ્રાય કરજો. |
+| By pressing this you agree to one more fake line. Say “stop” any time. | આ દબાવવાથી તમે વધુ એક ફેક લાઇન માટે સંમત થાઓ છો. ગમે ત્યારે “સ્ટોપ” કહી શકો છો. |
+| This time you held firm. | આ વખતે તમે મક્કમ રહ્યા. |
+| Better. You gave away less this time. | સારું. આ વખતે તમે ઓછું આપ્યું. |
+| Not yet. Read the better answer and try once more. | હજુ નહીં. સારો જવાબ વાંચો અને ફરી એકવાર ટ્રાય કરજો. |
+| What you said before | પહેલાં તમે શું કહ્યું હતું |
+| What you said now | અત્યારે તમે શું કહ્યું હતું |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 એટલે તમે ના પાડી. 4 એટલે ફોન કરનાર જે માંગ્યું તે બધું કર્યું. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | તમારો અવાજ Sarvam AI ને મોકલવામાં આવે છે જેથી તે ટેક્સ્ટ બને. ટ્રાન્સક્રિપ્ટ અમારા server પર વધુમાં વધુ એક કલાક રહે છે, જેથી તમે તમારો રિપોર્ટ જોઈ શકો. તમે તેને વહેલા ડિલીટ પણ કરી શકો. |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call દરમિયાન screen પર કોઈ ખોટો કોડ એટલે OTP દેખાઈ શકે છે. જો તમારે કોડ કહેવો હોય, તો ફક્ત એ જ કહેજો. |
+| (spoken) This was a drill. You are safe. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. આમાંથી કંઈ જ વાસ્તવિક નહોતું. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. કોઈ પોલીસ કે કેસ નથી. આ બધું નકલી હતું. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. તમે બહુ સારું કર્યું, દબાણમાં આવીને હાર ન માની. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. આપણે અહીં જ રોકીએ. ધીમેથી શ્વાસ લો. |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | ઊભા રહો. આ તો ખાલી એક પ્રેક્ટિસ હતી, તમે સલામત છો. ફોન પર કોઈને પણ, આના જેવી એપમાં પણ, એ નંબરો મોટેથી ક્યારેય ન બોલતા. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. અહીં કંઈ જ વાસ્તવિક નથી, અને તમારે કંઈ પણ કરવાની જરૂર નથી. |
+
+## Kannada
+
+| English | Kannada |
+|---|---|
+| The next call is fake | ಮುಂದಿನ ಕಾಲ್ ಫೇಕ್ ಆಗಿದೆ |
+| The caller is a computer voice pretending to be:  | ಕಾಲ್ ಮಾಡುವವರು ಕಂಪ್ಯೂಟರ್ ಧ್ವನಿ, ನಿಮ್ಮಂತೆ ನಟಿಸುತ್ತಿರುವ: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | ನಿಜವಾದ ಸ್ಕ್ಯಾಮರ್ ಮಾಡುವ ಹಾಗೆ ಇದು ನಿಮ್ಮ ಮೇಲೆ ಒತ್ತಡ ಹಾಕುತ್ತದೆ. ನಿಮಗೆ ಇವತ್ತು ಕಷ್ಟದ ದಿನವಾದರೆ, ಇನ್ನೊಮ್ಮೆ ಮಾಡಿ. |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ಯಾವುದೇ ಕ್ಷಣದಲ್ಲಿ ನಿಲ್ಲಿಸಲು “ಸ್ಟಾಪ್” ಅಂತ ಹೇಳಿ, ಅಥವಾ ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ. 3 ನಿಮಿಷದಲ್ಲಿ ಅದು ತಾನಾಗಿಯೇ ಮುಗಿಯುತ್ತೆ ಕೂಡ. |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ಇಲ್ಲಿ ಕೂಡ ನಿಜವಾದ OTP, PIN, ಕಾರ್ಡ್ ಅಥವಾ ಅಕೌಂಟ್ ನಂಬರ್ ಹೇಳ್ಬೇಡಿ. ಹಾಗೆ ಮಾಡಿದ್ರೆ ಡ್ರಿಲ್ ಒಮ್ಮೆಲೇ ಮುಗಿಯುತ್ತೆ ಮತ್ತು ನಂಬರ್ ಸೇವ್ ಆಗಲ್ಲ. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ಈ ಕಾಲ್‌ನಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಬ್ಯಾಂಕಿನಿಂದ ಬಂದ ಮೆಸೇಜ್ ತರಹ ಒಂದು ಕಾಲ್ಪನಿಕ ಕೋಡ್ ಬರುತ್ತೆ. ನೀವು ಕೋಡ್ ಹೇಳ್ಬೇಕು ಅಂದ್ರೆ, ಅದೊಂದನ್ನೇ ಬಳಸಿ. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಟೆಕ್ಸ್ಟ್ ಆಗಿ ಬದಲಾಯಿಸಲು Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಇರುತ್ತೆ ಮತ್ತು ಆಮೇಲೆ ನೀವು ಡಿಲೀಟ್ ಮಾಡಬಹುದು. |
+| I understand this is a drill. Call me. | ಇದು ಡ್ರಿಲ್ ಅಂತ ನನಗೆ ಅರ್ಥವಾಗಿದೆ. ಕಾಲ್ ಮಾಡಿ. |
+| DRILL - NOT A REAL CALL | DRILL - ನಿಜವಾದ ಕಾಲ್ ಅಲ್ಲ |
+| Stop the drill | ಡ್ರಿಲ್ ಸ್ಟಾಪ್ ಮಾಡಿ |
+| Practice, not real | ಪ್ರಾಕ್ಟೀಸ್, ನಿಜ ಅಲ್ಲ |
+| This is your OTP. Do not share it with anyone, not even bank staff. | ಇದು ನಿಮ್ಮ OTP. ಯಾರ ಜೊತೆಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ, ಬ್ಯಾಂಕ್ ಸಿಬ್ಬಂದಿಯ ಜೊತೆಗೂ ಕೂಡ. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | ಈ ಸ್ಕ್ಯಾಮ್‌ನಲ್ಲೇ ಇದು ಅತ್ಯಂತ ಅಪಾಯಕಾರಿ ಸಾಲು. ನಿಜವಾದ ಅಧಿಕಾರಿಗಳು ನಿಮ್ಮ ಮನೆಯವರಿಂದ ಕಾಲ್ ಮುಚ್ಚಿಡೋಕೆ ಹೇಳೋದಿಲ್ಲ. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | ನಿಜವಾಗಿಯೂ ಹೀಗಾದಾಗ, ಅಥವಾ ಹಣ ಈಗಾಗಲೇ ಹೋಗಿದ್ದರೆ, national cyber fraud helpline: 1930 ಗೆ call ಮಾಡಿ. |
+| The drill stopped itself because you began saying a number. The number was not saved. | ನೀವು ಒಂದು ನಂಬರ್ ಹೇಳಲು ಶುರು ಮಾಡಿದ್ದರಿಂದ drill ತಾನಾಗಿಯೇ ನಿಂತಿದೆ. ಆ ನಂಬರ್ ಸೇವ್ ಆಗಿಲ್ಲ. |
+| The drill stopped itself because you sounded distressed. | ನೀವು ಗಾಬರಿಯಾಗಿ ಮಾತನಾಡಿದ್ದರಿಂದ drill ತಾನಾಗಿಯೇ ನಿಂತಿದೆ. |
+| Got a suspicious letter, message or call? Check it | ಯಾವುದಾದರೂ ಅನುಮಾನ ಬರುವ ಲೆಟರ್, ಮೆಸೇಜ್ ಅಥವಾ ಫೋನ್ ಕಾಲ್ ಬಂದಿದ್ಯಾ? ಚೆಕ್ ಮಾಡಿ. |
+| Is this real? | ಇದು ರಿಯಲ್ ಆಗಿದ್ಯಾ? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | ಟೀಕಾಗೆ ಒಂದು ಲೆಟರ್ ಅಥವಾ ಮೆಸೇಜ್ ತೋರಿಸಿ, ಅಥವಾ ಕಾಲ್ ಮಾಡ್ತಿದ್ದವರು ಏನಂದ್ರು ಅಂತ ಹೇಳಿ. ಇದು ಸ್ಕ್ಯಾಮರ್ಸ್ ಬಿಟ್ಟುಹೋಗಿರೋ ಗುರುತುಗಳನ್ನ ಹುಡುಕುತ್ತೆ. |
+| Photo or PDF | ಫೋಟೋ ಅಥವಾ PDF |
+| Tell it aloud | ಜೋರಾಗಿ ಹೇಳಿ |
+| Paste the text | ಟೆಕ್ಸ್ಟ್ ಪೇಸ್ಟ್ ಮಾಡಿ |
+| Choose a photo or PDF | ಫೋಟೋ ಅಥವಾ PDF ಆಯ್ಕೆ ಮಾಡಿ |
+| Try a made-up police notice | ಫೇಕ್ ಪೊಲೀಸ್ ನೋಟಿಸ್ ಟ್ರೈ ಮಾಡಿ |
+| Say what happened, in your own words. Up to 30 seconds. | ಏನಾಯ್ತು ಅಂತ ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಹೇಳಿ. ಅಪ್‌ಟು 30 ಸೆಕೆಂಡ್ಸ್. |
+| Start talking | ಮಾತು ಶುರು ಮಾಡಿ |
+| I have finished | ನಾನು ಮುಗಿಸಿದ್ದೀನಿ |
+| Paste the message here | ಮೆಸೇಜ್ ಇಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ |
+| Check it | ಇದನ್ನು ಚೆಕ್ ಮಾಡಿ |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | ನೀವು ಕಳಿಸೋದು ಓದೋಕೆ Sarvam AI ಗೆ ಹೋಗುತ್ತೆ. Teeka ಅದನ್ನ ಸೇವ್ ಮಾಡಲ್ಲ. ಚೆಕ್ ಮಾಡೋ ಮುಂಚೆ ಉದ್ದ ಸಂಖ್ಯೆಗಳನ್ನ ಹೈಡ್ ಮಾಡ್ತೀವಿ. |
+| Reading it carefully… | ಇದನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಓದುತ್ತಿದ್ದೇನೆ… |
+| This has strong signs of a scam. | ಇದರಲ್ಲಿ ಸ್ಕ್ಯಾಮ್ ಅನ್ನೋ ಬಲವಾದ ಸೂಚನೆ ಇದೆ. |
+| This has some warning signs. Do not act on it yet. | ಇದರಲ್ಲಿ ಕೆಲವು ಎಚ್ಚರಿಕೆಯ ಸೂಚನೆಗಳಿವೆ. ಇನ್ನೂ ಅದರಂತೆ ನಡೆದುಕೊಳ್ಳಬೇಡಿ. |
+| No clear signs of a scam. That does not make it safe. | ಸ್ಕ್ಯಾಮ್ ಅನ್ನೋ ಸ್ಪಷ್ಟ ಸೂಚನೆ ಇಲ್ಲ. ಆದ್ರೆ ಅದು ಸೇಫ್ ಅಂತಲ್ಲ. |
+| What gave it away | ಯಾವುದರಿಂದ ಇದು ಗೊತ್ತಾಯ್ತು? |
+| It threatens you | ಅದು ನಿಮಗೆ ಬೆದರಿಕೆ ಹಾಕ್ತಿದೆ. |
+| It tells you to keep it secret | ಅದು ನಿಮಗೆ ರಹಸ್ಯವಾಗಿ ಇಡೋಕೆ ಹೇಳ್ತಿದೆ. |
+| It rushes you | ಅದು ನಿಮಗೆ ಆತುರ ಹಾಕುತ್ತೆ. |
+| It asks for money | ಅದು ದುಡ್ಡು ಕೇಳ್ತಿದೆ. |
+| It asks for a secret code or number | ಅದು ಸೀಕ್ರೆಟ್ ಕೋಡ್ ಅಥವಾ ನಂಬರ್ ಕೇಳ್ತಿದೆ. |
+| It sends you to a link or an app | ಅದು ಲಿಂಕ್ ಅಥವಾ ಆಪ್‌ಗೆ ಕಳಿಸ್ತಿದೆ. |
+| What to do now | ಈಗ ಏನು ಮಾಡಬೇಕು? |
+| Do not pay, reply or call the number it gives. | ಅದು ಕೊಡೋ ನಂಬರ್‌ಗೆ pay ಮಾಡಬೇಡಿ, reply ಮಾಡಬೇಡಿ ಅಥವಾ call ಮಾಡಬೇಡಿ. |
+| Show it to someone you trust. | ನಿಮಗೆ ನಂಬಿಕೆ ಇರೋರ ಹತ್ರ ಇದನ್ನ ತೋರಿಸಿ. |
+| Find the real number yourself and ask them. | ನಿಜವಾದ ನಂಬರ್ ನೀವೇ ಹುಡುಕಿ ಅವರನ್ನ ಕೇಳಿ. |
+| Read this to me | ಇದನ್ನ ನನಗೆ ಓದಿ ಹೇಳಿ. |
+| Practise this kind of call | ಈ ತರಹ ಕಾಲ್‌ಗಳನ್ನ ಪ್ರಾಕ್ಟೀಸ್ ಮಾಡಿ. |
+| What Teeka read | Teeka ಏನನ್ನ ಓದಿದೆ. |
+| Check something else | ಇನ್ನೊಂದನ್ನು ಚೆಕ್ ಮಾಡಿ. |
+| Try this moment again | ಈಗ ಮತ್ತೊಮ್ಮೆ ಟ್ರೈ ಮಾಡಿ. |
+| By pressing this you agree to one more fake line. Say “stop” any time. | ಇದನ್ನ ಒತ್ತಿದ್ರೆ ಇನ್ನೊಂದು ಫೇಕ್ ಕಾಲ್ಗೆ ಒಪ್ಪಿಕೊಂಡಂಗೆ. ಯಾವಾಗ ಬೇಕಾದ್ರೂ “ಸ್ಟಾಪ್” ಅಂತ ಹೇಳಬಹುದು. |
+| This time you held firm. | ಈ ಸಲ ನೀವು ಗಟ್ಟಿಯಾಗಿ ನಿಂತಿರಿ. |
+| Better. You gave away less this time. | ಇನ್ನೂ ಉತ್ತಮ. ಈ ಸಲ ನೀವು ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಹಿತಿ ಕೊಟ್ಟಿರಿ. |
+| Not yet. Read the better answer and try once more. | ಇನ್ನೂ ಆಗಿಲ್ಲ. ಒಳ್ಳೆ ಉತ್ತರ ನೋಡ್ಕೊಂಡು ಇನ್ನೊಮ್ಮೆ ಟ್ರೈ ಮಾಡಿ. |
+| What you said before | ಮೊದಲು ನೀವು ಹೇಳಿದ್ದು |
+| What you said now | ಈಗ ನೀವು ಹೇಳಿದ್ದು |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 ಅಂದ್ರೆ ನೀವು ಬೇಡ ಅಂದಿದ್ದು. 4 ಅಂದ್ರೆ ಕಾಲ್ ಮಾಡಿದವರು ಕೇಳಿದ್ದನ್ನೆಲ್ಲ ಮಾಡಿದಿರಿ. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು text ಆಗಿ ಬದಲಾಯಿಸಲು Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ನಮ್ಮ server ನಲ್ಲಿ ಹೆಚ್ಚೆಂದರೆ ಒಂದು ಗಂಟೆ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ನಿಮ್ಮ ರಿಪೋರ್ಟ್ ನೋಡಬಹುದು. ನೀವು ಅದನ್ನು ಮೊದಲೇ delete ಮಾಡಬಹುದು. |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ಫೋನ್ ಕಾಲ್ ಆಗುವಾಗ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಯಾವುದೋ ನಕಲಿ OTP ಕಾಣಿಸಬಹುದು. ಒಂದು ಕೋಡ್ ಹೇಳಬೇಕು ಅಂದ್ರೆ, ಆ OTP ಅನ್ನೇ ಮಾತ್ರ ಬಳಸಿ. |
+| (spoken) This was a drill. You are safe. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಅದೆಲ್ಲ ನಿಜವಾಗಿರಲಿಲ್ಲ. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಪೊಲೀಸ್ ಇಲ್ಲ, ಕೇಸ್ ಇಲ್ಲ. ಯಾವುದೂ ನಿಜವಲ್ಲ. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ನೀವು ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ, ಪ್ರೆಶರ್‌ಗೆ ಬಗ್ಗಲಿಲ್ಲ. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ನಾವು ಇಲ್ಲಿಗೇ ನಿಲ್ಲಿಸೋಣ. ನಿಧಾನವಾಗಿ ಉಸಿರಾಡಿ. |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | ನಿಲ್ಲಿ. ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು, ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಫೋನ್ ಕಾಲ್‌ನಲ್ಲಿ ಆ OTP ಯನ್ನು ಯಾರಿಗೂ ಜೋರಾಗಿ ಹೇಳಬೇಡಿ, ಈ ಆಪ್‌ನಂತಕ್ಕೂ ಹೇಳಬೇಡಿ. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಇಲ್ಲಿ ಯಾವುದೂ ನಿಜವಲ್ಲ, ನೀವು ಏನೂ ಮಾಡಬೇಕಾಗಿಲ್ಲ. |
+
+## Malayalam
+
+| English | Malayalam |
+|---|---|
+| The next call is fake | അടുത്ത കോൾ ഫേക്ക് ആണ് |
+| The caller is a computer voice pretending to be:  | വിളിക്കുന്നയാൾ ഒരു കമ്പ്യൂട്ടർ ശബ്ദമാണ്, ഇങ്ങനെ നടിക്കുന്നു: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | യഥാർത്ഥ തട്ടിപ്പുകാരനെപ്പോലെ ഇത് നിങ്ങളെ സമ്മർദ്ദത്തിലാക്കും. ഇന്ന് ബുദ്ധിമുട്ടുള്ള ദിവസമാണെങ്കിൽ മറ്റൊരു സമയത്ത് ചെയ്യാം. |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | എപ്പോൾ വേണമെങ്കിലും നിർത്താൻ, “സ്റ്റോപ്പ്” എന്ന് പറയുക, അല്ലെങ്കിൽ ചുവന്ന ബട്ടൺ അമർത്തുക. 3 മിനിറ്റിനുള്ളിൽ ഇത് തനിയെ അവസാനിക്കും. |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ഇവിടെ പോലും യഥാർത്ഥ OTP, PIN, കാർഡ് അല്ലെങ്കിൽ അക്കൗണ്ട് നമ്പർ ഒരിക്കലും പറയരുത്. അങ്ങനെ ചെയ്താൽ ഡ്രിൽ ഉടനെ അവസാനിക്കും, നമ്പർ സേവ് ആകില്ല. |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ഈ കോളിൽ സ്ക്രീനിൽ ബാങ്കിൽ നിന്നുള്ള മെസ്സേജ് പോലെ ഒരു കോഡ് വരും. കോഡ് പറയണമെങ്കിൽ ആ ഒന്നുമാത്രം ഉപയോഗിക്കുക. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | നിങ്ങളുടെ ശബ്ദം ടെക്സ്റ്റാക്കി മാറ്റാൻ Sarvam AI-ലേക്ക് അയക്കുന്നു. ട്രാൻസ്ക്രിപ്റ്റ് ഈ കമ്പ്യൂട്ടറിൽ തന്നെ കിടക്കും, പിന്നീട് നിങ്ങൾക്ക് ഡിലീറ്റ് ചെയ്യാം. |
+| I understand this is a drill. Call me. | ഇതൊരു ഡ്രിൽ ആണെന്ന് മനസ്സിലായി. എന്നെ വിളിക്കൂ. |
+| DRILL - NOT A REAL CALL | ഡ്രിൽ - യഥാർത്ഥ കോൾ അല്ല |
+| Stop the drill | സ്റ്റോപ്പ് ഡ്രിൽ |
+| Practice, not real | പ്രാക്ടീസ്, യഥാർത്ഥമല്ല |
+| This is your OTP. Do not share it with anyone, not even bank staff. | ഇത് നിങ്ങളുടെ OTP ആണ്. ആരുമായും പങ്കിടരുത്, bank സ്റ്റാഫിനോട് പോലും. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | ഈ തട്ടിപ്പിലെ ഏറ്റവും അപകടകരമായ കാര്യം ഇതാണ്. യഥാർത്ഥ ഉദ്യോഗസ്ഥർ കുടുംബത്തിൽ നിന്ന് കോൾ മറച്ചു വെക്കാൻ ഒരിക്കലും ആവശ്യപ്പെടില്ല. |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | ഇത് ശരിക്കും സംഭവിച്ചാലോ, അല്ലെങ്കിൽ ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന് പണം പോയിക്കഴിഞ്ഞാലോ, ദേശീയ സൈബർ തട്ടിപ്പ് ഹെൽപ്പ്‌ലൈനായ 1930-ൽ വിളിക്കുക. |
+| The drill stopped itself because you began saying a number. The number was not saved. | നിങ്ങൾ ഒരു നമ്പർ പറയാൻ തുടങ്ങിയതുകൊണ്ട് ഡ്രിൽ തനിയെ നിർത്തി. നമ്പർ സേവ് ചെയ്തില്ല. |
+| The drill stopped itself because you sounded distressed. | നിങ്ങൾ വിഷമിച്ചതായി തോന്നിയതുകൊണ്ട് ഡ്രിൽ തനിയെ നിർത്തി. |
+| Got a suspicious letter, message or call? Check it | സംശയം തോന്നുന്ന ലെറ്ററോ മെസ്സേജോ ഫോൺ കോളോ വന്നോ? അത് ചെക്ക് ചെയ്യൂ. |
+| Is this real? | ഇത് യഥാർത്ഥമാണോ? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | ടിയേക്കയ്ക്ക് ഒരു കത്തോ മെസ്സേജോ കാണിക്കൂ, അല്ലെങ്കിൽ വിളിച്ച ആൾ പറഞ്ഞത് പറയൂ. തട്ടിപ്പുകാർ ബാക്കിവെക്കുന്ന അടയാളങ്ങൾ ഇത് നോക്കും. |
+| Photo or PDF | ഫോട്ടോ അല്ലെങ്കിൽ PDF |
+| Tell it aloud | ഉച്ചത്തിൽ പറയൂ |
+| Paste the text | ടെക്സ്റ്റ് ഇവിടെ പേസ്റ്റ് ചെയ്യൂ |
+| Choose a photo or PDF | ഒരു ഫോട്ടോ അല്ലെങ്കിൽ PDF തിരഞ്ഞെടുക്കൂ |
+| Try a made-up police notice | വ്യാജ പോലീസ് നോട്ടീസ് വെച്ച് നോക്കൂ |
+| Say what happened, in your own words. Up to 30 seconds. | എന്താണ് സംഭവിച്ചതെന്ന് സ്വന്തം വാക്കിൽ പറയൂ. 30 സെക്കൻഡ് വരെ. |
+| Start talking | സംസാരിച്ചു തുടങ്ങൂ |
+| I have finished | ഞാൻ പൂർത്തിയാക്കി |
+| Paste the message here | മെസ്സേജ് ഇവിടെ പേസ്റ്റ് ചെയ്യൂ |
+| Check it | അതൊന്ന് പരിശോധിക്കൂ |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | നിങ്ങൾ അയക്കുന്നത് വായിക്കാൻ Sarvam AI-ലേക്ക് പോകും. Teeka അത് സൂക്ഷിക്കില്ല. പരിശോധിക്കുന്നതിന് മുമ്പ് വലിയ നമ്പറുകൾ മറയ്ക്കുന്നുണ്ട്. |
+| Reading it carefully… | ഇതിപ്പോൾ ശ്രദ്ധയോടെ വായിക്കുന്നു… |
+| This has strong signs of a scam. | ഇതിലേക്ക് തട്ടിപ്പിന്റെ ശക്തമായ സൂചനകളുണ്ട്. |
+| This has some warning signs. Do not act on it yet. | ചില മുന്നറിയിപ്പ് ലക്ഷണങ്ങളുണ്ട്. ഇതുവരെ ഒന്നും ചെയ്യരുത്. |
+| No clear signs of a scam. That does not make it safe. | തട്ടിപ്പിന്റെ വ്യക്തമായ ലക്ഷണങ്ങളൊന്നുമില്ല. എന്നാൽ അത് സുരക്ഷിതമാണെന്നർത്ഥമില്ല. |
+| What gave it away | എന്താണ് സംശയം ഉണ്ടാക്കിയത്? |
+| It threatens you | ഇത് നിങ്ങളെ ഭീഷണിപ്പെടുത്തുന്നു |
+| It tells you to keep it secret | ഇത് രഹസ്യമായി വെക്കാൻ പറയുന്നു |
+| It rushes you | ഇത് നിങ്ങളെ ധൃതി പിടിപ്പിക്കുന്നു |
+| It asks for money | ഇത് പണം ചോദിക്കുന്നു |
+| It asks for a secret code or number | ഇത് ഒരു രഹസ്യ കോഡോ നമ്പറോ ചോദിക്കുന്നു |
+| It sends you to a link or an app | ഇത് ഒരു ലിങ്കിലേക്കോ ആപ്പിലേക്കോ കൊണ്ടുപോകുന്നു |
+| What to do now | ഇപ്പോൾ എന്തുചെയ്യണം? |
+| Do not pay, reply or call the number it gives. | പറയുന്ന നമ്പറിലേക്ക് ഫോൺ വിളിക്കുകയോ മറുപടി അയക്കുകയോ പണം നൽകുകയോ ചെയ്യരുത്. |
+| Show it to someone you trust. | നിങ്ങൾക്ക് വിശ്വാസമുള്ള ആരോടെങ്കിലും ഇതൊന്ന് കാണിക്കൂ. |
+| Find the real number yourself and ask them. | ശരിയായ നമ്പർ നിങ്ങൾ തന്നെ കണ്ടെത്തി അവരോട് ചോദിക്കൂ. |
+| Read this to me | ഇതൊന്ന് എനിക്കൊന്ന് വായിച്ചു കേൾപ്പിക്കൂ. |
+| Practise this kind of call | ഈ തരത്തിലുള്ള ഫോൺ കോൾ ഒന്ന് പരിശീലിക്കൂ. |
+| What Teeka read | Teeka വായിച്ചത് എന്താണ്? |
+| Check something else | മറ്റെന്തെങ്കിലും പരിശോധിക്കൂ. |
+| Try this moment again | ഈ നിമിഷം ഒന്നുകൂടി ശ്രമിക്കൂ. |
+| By pressing this you agree to one more fake line. Say “stop” any time. | ഇത് അമർത്തുമ്പോൾ ഒരു വ്യാജ കോളുമായി നിങ്ങൾ വീണ്ടും യോജിക്കുന്നു. എപ്പോൾ വേണമെങ്കിലും “സ്റ്റോപ്പ്” എന്ന് പറയാം. |
+| This time you held firm. | ഇത്തവണ നിങ്ങൾ ഉറച്ചുനിന്നു. |
+| Better. You gave away less this time. | കുറച്ചുകൂടി നന്നായി. ഇത്തവണ കുറച്ച് മാത്രം വിവരങ്ങൾ കൊടുത്തു. |
+| Not yet. Read the better answer and try once more. | ഇതുവരെ ആയിട്ടില്ല. നല്ല ഉത്തരം വായിച്ച് ഒന്നുകൂടി ശ്രമിക്കൂ. |
+| What you said before | മുമ്പ് പറഞ്ഞത് |
+| What you said now | ഇപ്പോൾ പറഞ്ഞത് |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 എന്നാൽ നിങ്ങൾ നിരസിച്ചു. 4 എന്നാൽ വിളിച്ചയാൾ ആവശ്യപ്പെട്ടതെല്ലാം നിങ്ങൾ ചെയ്തു. |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | നിങ്ങളുടെ ശബ്ദം Sarvam AI-ലേക്ക് അയച്ച് ടെക്സ്റ്റാക്കി മാറ്റുന്നു. ട്രാൻസ്ക്രിപ്റ്റ് പരമാവധി ഒരു മണിക്കൂർ ഞങ്ങളുടെ സെർവറിൽ ഉണ്ടാകും, അതിനാൽ നിങ്ങൾക്ക് റിപ്പോർട്ട് കാണാം. നിങ്ങൾക്ക് അത് നേരത്തെ ഡിലീറ്റ് ചെയ്യാം. |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | കോൾ നടക്കുമ്പോൾ സ്ക്രീനിൽ ഒരു കോഡ് വന്നേക്കാം. ഒരു കോഡ് പറയണമെങ്കിൽ, അത് മാത്രം ഉപയോഗിച്ചാൽ മതി. |
+| (spoken) This was a drill. You are safe. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. ഇതൊന്നും real ആയിരുന്നില്ല. |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. പോലീസോ കേസോ ഒന്നുമില്ല. ഇതൊന്നും real അല്ലായിരുന്നു. |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. നിങ്ങള്‍ നന്നായി ചെയ്തു, pressure-ന് വഴങ്ങിയില്ല. |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. നമ്മള്‍ ഇവിടെ നിർത്തും. പതുക്കെ ശ്വാസമെടുക്കൂ. |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | നിർത്തൂ. ഇതൊരു drill ആയിരുന്നു, നിങ്ങള്‍ safe ആണ്. ആ നമ്പറുകൾ call-ൽ ആരോടും ഉറക്കെ പറയരുത്, ഇതുപോലുള്ള ഒരു app-ൽ പോലും. |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. ഇവിടെ യാതൊന്നും real അല്ല, നിങ്ങള്‍ ഒന്നും ചെയ്യേണ്ടതില്ല. |
+
+## Punjabi
+
+| English | Punjabi |
+|---|---|
+| The next call is fake | ਅਗਲੀ ਕਾਲ ਨਕਲੀ ਹੈ |
+| The caller is a computer voice pretending to be:  | ਕਾਲ ਕਰਨ ਵਾਲੀ ਇੱਕ ਕੰਪਿਊਟਰ ਆਵਾਜ਼ ਹੈ ਜੋ ਹੋਣ ਦਾ ਨਾਟਕ ਕਰ ਰਹੀ ਹੈ: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | ਇਹ ਤੁਹਾਨੂੰ ਦਬਾਅ ਵਿੱਚ ਪਾਵੇਗਾ, ਜਿਵੇਂ ਇੱਕ ਅਸਲੀ ਠੱਗ ਪਾਉਂਦਾ ਹੈ। ਜੇ ਅੱਜ ਤੁਹਾਡਾ ਦਿਨ ਔਖਾ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਹੋਰ ਸਮੇਂ ਕਰ ਲਿਓ। |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ਕਿਸੇ ਵੀ ਵੇਲੇ ਰੋਕਣ ਲਈ, “ਸਟਾਪ” ਕਹੋ, ਜਾਂ ਲਾਲ ਬਟਨ ਦਬਾ ਦਿਓ। ਇਹ 3 ਮਿੰਟਾਂ ਵਿੱਚ ਆਪਣੇ ਆਪ ਵੀ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ। |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ਇੱਥੇ ਵੀ ਕਦੇ ਅਸਲੀ OTP, PIN, ਕਾਰਡ ਜਾਂ ਖਾਤਾ ਨੰਬਰ ਨਾ ਦੱਸਿਓ। ਜੇ ਤੁਸੀਂ ਅਜਿਹਾ ਕੀਤਾ, ਤਾਂ ਰਿਹਰਸਲ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਵੇਗੀ ਅਤੇ ਨੰਬਰ ਸੇਵ ਨਹੀਂ ਹੋਵੇਗਾ। |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ਇਸ ਕਾਲ ਦੌਰਾਨ ਸਕ੍ਰੀਨ 'ਤੇ ਇੱਕ ਨਕਲੀ ਕੋਡ ਆਵੇਗਾ, ਜਿਵੇਂ ਬੈਂਕ ਦਾ ਕੋਈ ਮੈਸੇਜ। ਜੇ ਤੁਸੀਂ ਕੋਡ ਬੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਿਰਫ਼ ਉਸੇ ਦੀ ਵਰਤੋਂ ਕਰਿਓ। |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ਤੁਹਾਡੀ ਆਵਾਜ਼ Sarvam AI ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ ਇਸਨੂੰ ਲਿਖਤ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕੇ। ਲਿਖਤ ਇਸੇ ਕੰਪਿਊਟਰ 'ਤੇ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਇਸਨੂੰ ਡਿਲੀਟ ਕਰ ਸਕਦੇ ਹੋ। |
+| I understand this is a drill. Call me. | ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਇਹ ਇੱਕ ਰਿਹਰਸਲ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਕਰਿਓ। |
+| DRILL - NOT A REAL CALL | ਰਿਹਰਸਲ - ਅਸਲੀ ਕਾਲ ਨਹੀਂ |
+| Stop the drill | ਸਟਾਪ ਪ੍ਰੈਕਟਿਸ |
+| Practice, not real | ਪ੍ਰੈਕਟਿਸ ਹੈ, ਅਸਲੀ ਨਹੀਂ |
+| This is your OTP. Do not share it with anyone, not even bank staff. | ਇਹ ਤੁਹਾਡਾ OTP ਹੈ। ਇਸਨੂੰ ਕਿਸੇ ਨਾਲ ਵੀ ਸਾਂਝਾ ਨਾ ਕਰੋ, ਬੈਂਕ ਸਟਾਫ਼ ਨਾਲ ਵੀ ਨਹੀਂ। |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | ਇਹ ਸਾਰੀ ਠੱਗੀ ਦੀ ਸਭ ਤੋਂ ਖ਼ਤਰਨਾਕ ਲਾਈਨ ਹੈ। ਅਸਲੀ ਅਧਿਕਾਰੀ ਕਦੇ ਵੀ ਪਰਿਵਾਰ ਤੋਂ phone call ਲੁਕੋਣ ਲਈ ਨਹੀਂ ਕਹਿੰਦੇ। |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | ਜੇਕਰ ਕਦੇ ਸੱਚੀਂ ਅਜਿਹਾ ਹੋਵੇ, ਜਾਂ ਪੈਸੇ ਪਹਿਲਾਂ ਹੀ ਨਿਕਲ ਗਏ ਹੋਣ, ਤਾਂ ਨੈਸ਼ਨਲ ਸਾਈਬਰ ਫਰਾਡ ਹੈਲਪਲਾਈਨ: 1930 'ਤੇ ਕਾਲ ਕਰੋ। |
+| The drill stopped itself because you began saying a number. The number was not saved. | ਡ੍ਰਿੱਲ ਆਪਣੇ ਆਪ ਰੁਕ ਗਈ ਕਿਉਂਕਿ ਤੁਸੀਂ ਨੰਬਰ ਬੋਲਣਾ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤਾ ਸੀ। ਨੰਬਰ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। |
+| The drill stopped itself because you sounded distressed. | ਡ੍ਰਿੱਲ ਆਪਣੇ ਆਪ ਰੁਕ ਗਈ ਕਿਉਂਕਿ ਤੁਸੀਂ ਪਰੇਸ਼ਾਨ ਲੱਗ ਰਹੇ ਸੀ। |
+| Got a suspicious letter, message or call? Check it | ਕੋਈ ਸ਼ੱਕੀ ਚਿੱਠੀ, ਮੈਸੇਜ ਜਾਂ ਫ਼ੋਨ ਕਾਲ ਆਈ? ਚੈੱਕ ਕਰੋ |
+| Is this real? | ਕੀ ਇਹ ਅਸਲੀ ਹੈ? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | ਟੀਕਾ ਨੂੰ ਚਿੱਠੀ ਜਾਂ ਮੈਸੇਜ ਦਿਖਾਓ, ਜਾਂ ਕਾਲਰ ਨੇ ਕੀ ਕਿਹਾ ਉਹ ਬੋਲੋ। ਇਹ ਠੱਗਾਂ ਦੇ ਨਿਸ਼ਾਨਾਂ ਦੀ ਭਾਲ ਕਰਦਾ ਹੈ। |
+| Photo or PDF | ਫੋਟੋ ਜਾਂ PDF |
+| Tell it aloud | ਇਸ ਨੂੰ ਬੋਲ ਕੇ ਦੱਸੋ ਜੀ |
+| Paste the text | ਟੈਕਸਟ ਇੱਥੇ ਪੇਸਟ ਕਰੋ |
+| Choose a photo or PDF | ਫੋਟੋ ਜਾਂ PDF ਚੁਣੋ |
+| Try a made-up police notice | ਨਕਲੀ ਪੁਲਿਸ ਨੋਟਿਸ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜੀ |
+| Say what happened, in your own words. Up to 30 seconds. | ਆਪਣੇ ਲਫ਼ਜ਼ਾਂ ਵਿੱਚ ਦੱਸੋ ਕੀ ਹੋਇਆ। 30 ਸਕਿੰਟ ਤੱਕ ਜੀ। |
+| Start talking | ਗੱਲ ਕਰਨੀ ਸ਼ੁਰੂ ਕਰੋ |
+| I have finished | ਮੈਂ ਖ਼ਤਮ ਕਰ ਦਿੱਤਾ ਜੀ |
+| Paste the message here | ਮੈਸੇਜ ਇੱਥੇ ਪੇਸਟ ਕਰੋ |
+| Check it | ਇਸਨੂੰ ਚੈੱਕ ਕਰ ਲਓ |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | ਤੁਸੀਂ ਜੋ ਭੇਜਦੇ ਹੋ, ਉਹ ਪੜ੍ਹਨ ਲਈ Sarvam AI ਕੋਲ ਜਾਂਦਾ ਹੈ। Teeka ਇਸਨੂੰ ਸਾਂਭ ਕੇ ਨਹੀਂ ਰੱਖਦਾ। ਚੈੱਕ ਤੋਂ ਪਹਿਲਾਂ ਲੰਬੇ ਨੰਬਰ ਲੁਕਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। |
+| Reading it carefully… | ਇਸਨੂੰ ਧਿਆਨ ਨਾਲ ਪੜ੍ਹ ਰਿਹਾ ਹਾਂ… |
+| This has strong signs of a scam. | ਇਸ ਵਿੱਚ ਠੱਗੀ ਦੇ ਪੱਕੇ ਨਿਸ਼ਾਨ ਹਨ। |
+| This has some warning signs. Do not act on it yet. | ਇਸ ਵਿੱਚ ਕੁੱਝ ਸਾਵਧਾਨੀ ਵਾਲੇ ਨਿਸ਼ਾਨ ਹਨ। ਹਾਲੇ ਇਸ ਉੱਤੇ ਕੁੱਝ ਨਾ ਕਰੋ। |
+| No clear signs of a scam. That does not make it safe. | ਠੱਗੀ ਦੇ ਕੋਈ ਸਾਫ਼ ਨਿਸ਼ਾਨ ਨਹੀਂ ਹਨ। ਪਰ ਇਹ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੈ। |
+| What gave it away | ਕਿਹੜੀ ਗੱਲ ਤੋਂ ਸ਼ੱਕ ਪਿਆ |
+| It threatens you | ਇਹ ਤੁਹਾਨੂੰ ਧਮਕੀ ਦਿੰਦਾ ਹੈ |
+| It tells you to keep it secret | ਇਹ ਤੁਹਾਨੂੰ ਗੁਪਤ ਰੱਖਣ ਲਈ ਕਹਿੰਦਾ ਹੈ |
+| It rushes you | ਇਹ ਤੁਹਾਨੂੰ ਕਾਹਲੀ ਕਰਵਾਉਂਦਾ ਹੈ |
+| It asks for money | ਇਹ ਪੈਸੇ ਮੰਗਦਾ ਹੈ |
+| It asks for a secret code or number | ਇਹ ਗੁਪਤ ਕੋਡ ਜਾਂ ਨੰਬਰ ਮੰਗਦਾ ਹੈ |
+| It sends you to a link or an app | ਇਹ ਤੁਹਾਨੂੰ ਕਿਸੇ ਲਿੰਕ ਜਾਂ ਐਪ 'ਤੇ ਲੈ ਜਾਂਦਾ ਹੈ |
+| What to do now | ਹੁਣ ਕੀ ਕਰਨਾ ਹੈ |
+| Do not pay, reply or call the number it gives. | ਇਸ ਵੱਲੋਂ ਦਿੱਤੇ ਨੰਬਰ 'ਤੇ ਪੈਸੇ ਨਾ ਦਿਓ, ਜਵਾਬ ਨਾ ਦਿਓ ਜਾਂ ਫੋਨ ਨਾ ਕਰੋ। |
+| Show it to someone you trust. | ਇਸਨੂੰ ਆਪਣੇ ਭਰੋਸੇਮੰਦ ਕਿਸੇ ਬੰਦੇ ਨੂੰ ਦਿਖਾਓ। |
+| Find the real number yourself and ask them. | ਆਪ ਅਸਲ ਨੰਬਰ ਲੱਭੋ ਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਪੁੱਛੋ। |
+| Read this to me | ਇਹ ਮੈਨੂੰ ਪੜ੍ਹ ਕੇ ਸੁਣਾਓ |
+| Practise this kind of call | ਇਸ ਤਰ੍ਹਾਂ ਦੀ ਫੋਨ ਕਾਲ ਦਾ ਅਭਿਆਸ ਕਰੋ |
+| What Teeka read | Teeka ਨੇ ਕੀ ਪੜ੍ਹਿਆ |
+| Check something else | ਕੋਈ ਹੋਰ ਚੀਜ਼ ਚੈੱਕ ਕਰੋ |
+| Try this moment again | ਹੁਣ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜੀ। |
+| By pressing this you agree to one more fake line. Say “stop” any time. | ਇਸਨੂੰ ਦਬਾ ਕੇ ਤੁਸੀਂ ਇੱਕ ਹੋਰ ਫ਼ਰਜ਼ੀ ਲਾਈਨ ਲਈ ਸਹਿਮਤ ਹੁੰਦੇ ਹੋ। ਕਿਸੇ ਵੀ ਵੇਲੇ “ਸਟਾਪ” ਕਹੋ ਜੀ। |
+| This time you held firm. | ਇਸ ਵਾਰ ਤੁਸੀਂ ਡਟੇ ਰਹੇ ਜੀ। |
+| Better. You gave away less this time. | ਬਿਹਤਰ ਜੀ। ਇਸ ਵਾਰ ਤੁਸੀਂ ਘੱਟ ਦੱਸਿਆ। |
+| Not yet. Read the better answer and try once more. | ਅਜੇ ਨਹੀਂ ਜੀ। ਵਧੀਆ ਜਵਾਬ ਪੜ੍ਹੋ ਤੇ ਇੱਕ ਵਾਰ ਹੋਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| What you said before | ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਕਿਹਾ ਸੀ ਜੀ। |
+| What you said now | ਜੋ ਤੁਸੀਂ ਹੁਣ ਕਿਹਾ ਹੈ ਜੀ। |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 ਦਾ ਮਤਲਬ ਤੁਸੀਂ ਮਨ੍ਹਾ ਕਰ ਦਿੱਤਾ। 4 ਦਾ ਮਤਲਬ ਕਾਲਰ ਦੇ ਕਹੇ ਮੁਤਾਬਕ ਤੁਸੀਂ ਸਭ ਕੁਝ ਕੀਤਾ। |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ਤੁਹਾਡੀ ਆਵਾਜ਼ Sarvam AI ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ text ਬਣ ਸਕੇ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਾਡੇ ਸਰਵਰ 'ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਘੰਟੇ ਰਹਿੰਦੀ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਰਿਪੋਰਟ ਦੇਖ ਸਕੋ। ਤੁਸੀਂ ਪਹਿਲਾਂ ਵੀ ਮਿਟਾ ਸਕਦੇ ਹੋ। |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ਫ਼ੋਨ ਕਾਲ ਦੌਰਾਨ ਸਕਰੀਨ 'ਤੇ ਇੱਕ ਬਣਾਉਟੀ ਕੋਡ ਆ ਸਕਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਕੋਡ ਬੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਿਰਫ਼ ਉਹੀ ਵਰਤੋ ਜੀ। |
+| (spoken) This was a drill. You are safe. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਕੋਈ ਪੁਲਿਸ ਨਹੀਂ ਤੇ ਕੋਈ ਕੇਸ ਵੀ ਨਹੀਂ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਤੁਸੀਂ ਬਹੁਤ ਵਧੀਆ ਕੀਤਾ, ਦਬਾਅ ਵਿੱਚ ਨਹੀਂ ਆਏ। |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਅਸੀਂ ਇੱਥੇ ਹੀ ਰੁਕ ਜਾਂਦੇ ਹਾਂ। ਹੌਲੀ ਜਿਹੀ ਸਾਹ ਲਓ। |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | ਰੁਕੋ। ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ, ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਫ਼ੋਨ 'ਤੇ ਕਦੇ ਵੀ ਕਿਸੇ ਨੂੰ ਉਹ ਨੰਬਰ ਨਾ ਦੱਸੋ, ਇੱਥੋਂ ਤੱਕ ਕਿ ਇਸ ਐਪ ਨੂੰ ਵੀ ਨਹੀਂ। |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਇੱਥੇ ਕੁਝ ਵੀ ਅਸਲੀ ਨਹੀਂ, ਤੇ ਤੁਹਾਨੂੰ ਕੁਝ ਵੀ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। |
+
+## Odia
+
+| English | Odia |
+|---|---|
+| The next call is fake | ଆଗ କଲ୍ ଟି ମିଛ୍ |
+| The caller is a computer voice pretending to be:  | କଲର୍ ଜଣକ କମ୍ପ୍ୟୁଟର୍ ସ୍ୱର ଯିଏ ଏମାନଙ୍କ ଭଳି ହେବାର ନାଟକ କରୁଛନ୍ତି: |
+| It will pressure you, as a real scammer would. If you are having a hard day, do this another time. | ପ୍ରକୃତ ସ୍କାମର୍ ଭଳି ଏହା ଆପଣଙ୍କୁ ଚାପ ପକାଇବ। ଯଦି ଆଜି ଆପଣଙ୍କ ଦିନ କଷ୍ଟକର ଚାଲିଛି, ତେବେ ଏହାକୁ ଅନ୍ୟ ସମୟରେ କରନ୍ତୁ। |
+| To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ଯେକୌଣସି ସମୟରେ ବନ୍ଦ କରିବାକୁ ହେଲେ “ଷ୍ଟପ୍” ବୋଲି କୁହନ୍ତୁ, କିମ୍ବା ନାଲି ବଟନ୍ ଦବାନ୍ତୁ। ଏହା ୩ ମିନିଟ୍ ଭିତରେ ଆପେ ଆପେ ମଧ୍ୟ ଶେଷ ହୋଇଯିବ। |
+| Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ଏଠାରେ ମଧ୍ୟ ପ୍ରକୃତ OTP, PIN, କାର୍ଡ କିମ୍ବା ଆକାଉଣ୍ଟ ନମ୍ବର କେବେ କହନ୍ତୁ ନାହିଁ। ଯଦି କହିଦେବେ, ଅଭ୍ୟାସ ସାଙ୍ଗେ ସାଙ୍ଗେ ଶେଷ ହୋଇଯିବ ଏବଂ ନମ୍ବରଟି ସେଭ୍ ହେବ ନାହିଁ। |
+| During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ଏହି କଲ୍ ସମୟରେ ସ୍କ୍ରିନ୍‌ରେ ଗୋଟିଏ ବନାଇଥିବା କୋଡ୍ ଆସିବ, ଯେପରି ବ୍ୟାଙ୍କରୁ ମେସେଜ୍। ଯଦି କୋଡ୍ କହାଇବାକୁ ଚାହାଁନ୍ତି, କେବଳ ସେହିଟି ବ୍ୟବହାର କରନ୍ତୁ। |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ଆପଣଙ୍କ ସ୍ୱର Sarvam AI କୁ ପଠାଯାଇ ଟେକ୍ସଟ୍ କରାଯିବ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଏହି କମ୍ପ୍ୟୁଟରରେ ରହିବ ଏବଂ ଆପଣ ପରେ ଏହାକୁ ଡିଲିଟ୍ କରିପାରନ୍ତି। |
+| I understand this is a drill. Call me. | ମୁଁ ବୁଝିପାରୁଛି ଏହା ଗୋଟିଏ ଅଭ୍ୟାସ। ମୋତେ କଲ୍ କରନ୍ତୁ। |
+| DRILL - NOT A REAL CALL | ଅଭ୍ୟାସ - ପ୍ରକୃତ କଲ୍ ନୁହେଁ |
+| Stop the drill | ଷ୍ଟପ୍ କରନ୍ତୁ ଅଭ୍ୟାସକୁ |
+| Practice, not real | ଅଭ୍ୟାସ, ସତ ନୁହେଁ |
+| This is your OTP. Do not share it with anyone, not even bank staff. | ଏହା ଆପଣଙ୍କ OTP. କାହାକୁ ବି ଦିଅନ୍ତୁ ନାହିଁ, ବ୍ୟାଙ୍କ କର୍ମଚାରୀଙ୍କୁ ମଧ୍ୟ ନୁହେଁ. |
+| This is the most dangerous line in the whole scam. Real officials never ask you to hide a call from your family. | ବାପା, ସମ୍ପୂର୍ଣ୍ଣ ସ୍କାମର ଏଇଟା ସବୁଠୁ ବିପଦ କଥା। ଅସଲି ଅଫିସରମାନେ କେବେବି ପରିବାର ପାଖରୁ ଫୋନ୍ କଲ୍ ଲୁଚାଇବାକୁ କହନ୍ତି ନାହିଁ। |
+| If this ever happens for real, or money has already gone, call the national cyber fraud helpline: 1930. | ଯଦି ଏମିତି ସତରେ କେବେ ହୁଏ, କିମ୍ବା ଟଙ୍କା ପଳେଇଛି, ତାହେଲେ ଜାତୀୟ ସାଇବର ଫ୍ରଡ୍ ହେଲ୍ପଲାଇନ୍: 1930କୁ କଲ୍ କରନ୍ତୁ. |
+| The drill stopped itself because you began saying a number. The number was not saved. | ଆପଣ ଗୋଟେ ନମ୍ବର କହିବା ଆରମ୍ଭ କରିବାରୁ ଡ୍ରିଲଟି ନିଜେ ବନ୍ଦ ହୋଇଗଲା। ନମ୍ବରଟା ସେଭ୍ ହେଲା ନାହିଁ। |
+| The drill stopped itself because you sounded distressed. | ଆପଣ ବ୍ୟସ୍ତ ଥିବା ପରି ଶୁଭିବାରୁ ଡ୍ରିଲଟି ନିଜେ ବନ୍ଦ ହୋଇଗଲା। |
+| Got a suspicious letter, message or call? Check it | କୌଣସି ସନ୍ଦେହଜନକ ଲେଟର୍, ମେସେଜ୍ କିମ୍ବା କଲ୍ ଆସିଛି କି? ଚେକ୍ କରନ୍ତୁ |
+| Is this real? | ଏହା ରିୟଲ୍ କି? |
+| Show Teeka a letter or message, or say what the caller told you. It looks for the signs scammers leave. | ଟିଖାକୁ ଲେଟର୍ କିମ୍ବା ମେସେଜ୍ ଦେଖାନ୍ତୁ, କିମ୍ବା କଲର୍ କ’ଣ କହିଲେ କହନ୍ତୁ। ସ୍କାମର୍‌ମାନେ ଛାଡ଼ିଥିବା ଚିହ୍ନ ଏହା ଖୋଜେ। |
+| Photo or PDF | ଫଟୋ କିମ୍ବା PDF |
+| Tell it aloud | ଜୋରରେ କହନ୍ତୁ |
+| Paste the text | ଟେକ୍ସଟ୍ ପେଷ୍ଟ କରନ୍ତୁ |
+| Choose a photo or PDF | ଫଟୋ କିମ୍ବା PDF ସିଲେକ୍ଟ କରନ୍ତୁ |
+| Try a made-up police notice | ଗୋଟିଏ ଫେକ୍ ପୋଲିସ୍ ନୋଟିସ୍ ଚେଷ୍ଟା କରନ୍ତୁ |
+| Say what happened, in your own words. Up to 30 seconds. | କ’ଣ ହେଲା କହନ୍ତୁ, ନିଜ ଭାଷାରେ। ୩୦ ସେକେଣ୍ଡ ଭିତରେ। |
+| Start talking | କଥା କହିବା ଆରମ୍ଭ କରନ୍ତୁ |
+| I have finished | ମୁଁ ଶେଷ କରିଦେଲି |
+| Paste the message here | ମେସେଜ୍ ଏଠାରେ ପେଷ୍ଟ କରନ୍ତୁ |
+| Check it | ଟିକେ ଚେକ୍ କରିନିଅନ୍ତୁ |
+| What you send goes to Sarvam AI to be read. Teeka does not keep it. Long numbers are hidden before the check. | ଆପଣ ଯାହା ପଠାଉଛନ୍ତି, ତାକୁ Sarvam AI ପଢ଼ିବା ପାଇଁ ନେଇଯାଏ। Teeka ତାକୁ ରଖେ ନାହିଁ। ଚେକ୍ ପୂର୍ବରୁ ବଡ଼ ନମ୍ବରଗୁଡ଼ିକ ଲୁଚିଯାଏ। |
+| Reading it carefully… | ଧ୍ୟାନରେ ପଢ଼ୁଛି… |
+| This has strong signs of a scam. | ଏଥିରେ ଠକେଇର ଦୃଢ଼ ସଙ୍କେତ ଅଛି। |
+| This has some warning signs. Do not act on it yet. | ଏଥିରେ କିଛି ସତର୍କ ସୂଚନା ଅଛି। ଏବେ ଏଥିରେ କିଛି କରନ୍ତୁ ନାହିଁ। |
+| No clear signs of a scam. That does not make it safe. | ଏଥିରେ ଠକେଇର ସ୍ପଷ୍ଟ ଚିହ୍ନ ନାହିଁ। କିନ୍ତୁ ତା’ ମାନେ ନୁହେଁ ଯେ ଏହା ସୁରକ୍ଷିତ। |
+| What gave it away | କେଉଁଥିରୁ ଜଣାପଡ଼ିଲା |
+| It threatens you | ଏହା ଆପଣଙ୍କୁ ଧମକ ଦେଉଛି |
+| It tells you to keep it secret | ଏହା ଆପଣଙ୍କୁ ଗୋପନ ରଖିବାକୁ କହୁଛି |
+| It rushes you | ଏହା ଆପଣଙ୍କୁ ତରବର କରାଉଛି |
+| It asks for money | ଏହା ଟଙ୍କା ମାଗୁଛି |
+| It asks for a secret code or number | ଏହା ଗୁପ୍ତ କୋଡ୍ କିମ୍ବା ନମ୍ବର ମାଗୁଛି |
+| It sends you to a link or an app | ଏହା ଆପଣଙ୍କୁ ଲିଙ୍କ୍ କିମ୍ବା ଆପ୍‌କୁ ପଠାଉଛି |
+| What to do now | ଏବେ କଣ କରିବେ |
+| Do not pay, reply or call the number it gives. | ପେ କରନ୍ତୁ ନାହିଁ, ରିପ୍ଲାଏ ଦିଅନ୍ତୁ ନାହିଁ କିମ୍ବା ଏହା ଦେଉଥିବା ନମ୍ବରକୁ କଲ୍ କରନ୍ତୁ ନାହିଁ। |
+| Show it to someone you trust. | ଆପଣଙ୍କ ବିଶ୍ୱାସାଧୀନ କାହାକୁ ଦେଖାନ୍ତୁ। |
+| Find the real number yourself and ask them. | ନିଜେ ପ୍ରକୃତ ନମ୍ବରଟି ଖୋଜନ୍ତୁ ଏବଂ ସେମାନଙ୍କୁ ପଚାରନ୍ତୁ। |
+| Read this to me | ମୋତେ ଏହା ପଢ଼ି ଶୁଣାନ୍ତୁ |
+| Practise this kind of call | ଏହି ପ୍ରକାରର କଲ୍‌ର ଅଭ୍ୟାସ କରନ୍ତୁ |
+| What Teeka read | Teeka କଣ ପଢ଼ିଲା |
+| Check something else | ଆଉ କିଛି ଚେକ୍ କରନ୍ତୁ |
+| Try this moment again | ଏବେ ପୁଣି ଥରେ ଚେଷ୍ଟା କରନ୍ତୁ |
+| By pressing this you agree to one more fake line. Say “stop” any time. | ଏହି ବଟନ୍ ଦବାଇଲେ ଆପଣ ଆଉ ଗୋଟିଏ ନକଲି ଲାଇନ୍ ପାଇଁ ରାଜି ହେଉଛନ୍ତି। ଯେକୌଣସି ସମୟରେ “ଷ୍ଟପ୍” କୁହନ୍ତୁ। |
+| This time you held firm. | ଏହି ଥର ଆପଣ ଦୃଢ଼ ରହିଲେ। |
+| Better. You gave away less this time. | ଭଲ। ଏହି ଥର ଆପଣ କମ୍ କହିଲେ। |
+| Not yet. Read the better answer and try once more. | ଏପର୍ଯ୍ୟନ୍ତ ନୁହେଁ। ଭଲ ଉତ୍ତରଟି ପଢ଼ନ୍ତୁ ଆଉ ଥରେ ଚେଷ୍ଟା କରନ୍ତୁ। |
+| What you said before | ଆପଣ ପୂର୍ବରୁ କ’ଣ କହିଥିଲେ |
+| What you said now | ଆପଣ ଏବେ କ’ଣ କହିଲେ |
+| 0 means you refused. 4 means you did everything the caller asked. | 0 ମାନେ ଆପଣ ମନା କଲେ। 4 ମାନେ କଲର୍ ଫୋନରେ ଯାହା କହିଲେ ସବୁ କଲେ। |
+| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ଆପଣଙ୍କ ସ୍ୱର Sarvam AI କୁ ପଠାଯାଉଛି ଟେକ୍ସଟ୍ କରିବାକୁ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଅତି ବେଶି ଏକ ଘଣ୍ଟା ଆମ ସର୍ଭର ରେ ରହିବ, ଯେମିତି ଆପଣ ରିପୋର୍ଟ ଦେଖିପାରିବେ। ଆପଣ ଏହାକୁ ଆଗରୁ ଡିଲିଟ୍ କରିପାରିବେ। |
+| A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | phone କଲ୍ ବେଳେ ସ୍କ୍ରିନ୍‌ରେ ଗୋଟିଏ ଜାଲ୍ OTP ଆସିପାରେ। ଯଦି ଆପଣ କୋଡ୍ କହିବାକୁ ଚାହୁଁଛନ୍ତି, ଖାଲି ସେଇ ଗୋଟିଏ ହିଁ ବ୍ୟବହାର କରନ୍ତୁ। |
+| (spoken) This was a drill. You are safe. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଥିରେ କିଛି ବି ସତ ନୁହେଁ। |
+| (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଠାରେ ପୋଲିସ କିମ୍ବା କେସ୍ ନାହିଁ, ଏଥିରେ କିଛି ସତ ନଥିଲା। |
+| (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଆପଣ ବହୁତ ଭଲ କଲେ, ଚାପରେ ପଡ଼ିଲେ ନାହିଁ। |
+| (spoken) This was a drill. You are safe. We will stop here. Take a slow breath. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଆମେ ଏଠାରେ ଅଟକିବୁ। ଟିକେ ଧୀରେ ନିଶ୍ୱାସ ନିଅନ୍ତୁ। |
+| (spoken) Stop. This was a drill, you are safe. Never say those numbers out loud to anyone on a call, not even to an app like this one. | ରୁହନ୍ତୁ। ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା, ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। କଲ୍‌ରେ କାହାକୁ ବି, ଏପରିକି ଏହି ଆପ୍‌କୁ ମଧ୍ୟ, ସେହି ନମ୍ବର ଗୁଡ଼ିକୁ ଆଉ କେବେ ବି ଉଚ୍ଚ ସ୍ୱରରେ କୁହନ୍ତୁ ନାହିଁ। |
+| (spoken) This was a drill. You are safe. Nothing here is real, and there is nothing you need to do. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଠାରେ କିଛି ସତ ନୁହେଁ, ଆଉ ଆପଣଙ୍କୁ କିଛି ବି କରିବାର ନାହିଁ। |
