@@ -3,6 +3,7 @@ import { readCard } from './card'
 import { EnglishToggle } from './Consent'
 import { LANGUAGES, type Language, type T } from './i18n'
 import Stamp from './Stamp'
+import Now from './Now'
 import type { Scenario } from './types'
 
 export const SCENARIOS: Scenario[] = ['digital_arrest', 'bank_kyc', 'family_emergency', 'mystery']
@@ -64,6 +65,8 @@ export default function Home({ t, language, onLanguage, english, onEnglish, firs
           <p className="text-quiet">{t('card_where')}</p>
         </div>
       </div>
+
+      <Now t={t} language={language} english={english} onPractise={onNext} />
     </main>
   )
 }

@@ -16,6 +16,7 @@ from pipecat.transports.smallwebrtc.request_handler import (
 from pydantic import BaseModel
 
 import config
+import scout
 from agent import family_voice
 from agent.bot import run_call
 from agent.engine import Drill, Retry
@@ -87,6 +88,14 @@ def _session(sid: str) -> dict:
 async def get_config():
     return {"mock": config.is_mock(), "public": config.is_public(), "scenarios": [s for s in SCENARIOS if s not in HONEST] + [MYSTERY], "languages": LANGUAGES,
             "family": [] if config.is_public() else list(family_voice.SENTENCES), "personas": PERSONAS if config.is_mock() else []}
+
+
+@app.get("/api/scams")
+async def scams(language: str = "en-IN"):
+    """What officials are warning about now, found by an agent at most once a day."""
+    if language not in (*LANGUAGES, "en-IN"):
+        raise HTTPException(422, "unknown language")
+    return await scout.latest(language, get_client())
 
 
 @app.post("/api/sessions")

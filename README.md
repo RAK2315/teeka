@@ -45,6 +45,8 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 - An open model on **Token Factory** (Gemma 4) says why in a sentence or two, and **Bulbul** reads the result aloud.
 - One button then starts the practice call closest to that scam.
 
+**Scams going round now.** Scammers change their story, so Teeka keeps up. Once a day a Sarvam **Managed Agent** searches government sites, reads the new warnings, and returns each scam with what gives it away and the page it came from. Code drops anything without an official page, and anything containing a link or a long number. Where a scam matches a practice call, one press starts it.
+
 Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
 
 ### The vaccine card, and a mystery call
@@ -66,6 +68,7 @@ The fourth dose is a **mystery call**. The caller from "your bank" may be a scam
 | **Dictate** | Turns a spoken account of a suspicious call into clear text | [`api/check.py`](backend/api/check.py) |
 | **Token Factory** (Gemma 4) | Explains the warning signs in plain words | [`api/check.py`](backend/api/check.py) |
 | **Voice cloning** | Lets a consenting relative lend their voice to the family drill | [`agent/family_voice.py`](backend/agent/family_voice.py) |
+| **Managed Agents** (the agent system behind Cowork) | Searches official Indian websites once a day for new scam warnings | [`scout.py`](backend/scout.py) |
 
 ## Example runs
 

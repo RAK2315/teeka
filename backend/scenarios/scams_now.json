@@ -1,0 +1,41 @@
+{
+ "checked": 1798276035.705868,
+ "scams": [
+  {
+   "name": "Digital arrest scam",
+   "how": "Callers pose as CBI, ED or police officers and keep you on a long video call, saying you are accused in a case. They threaten arrest and demand money to clear your name.",
+   "giveaway": "No police, CBI or ED officer ever arrests or questions anyone over a video call, and they never ask you to move money into a \"safe\" or \"government\" account.",
+   "url": "https://delhipolice.mha.gov.in/Images/newpressrelease/97029_09%2012%2026%20IFSO%20FRAUDSTER.pdf",
+   "title": "Delhi Police's Proactive Victim Identification & Protection Team Saves Multiple Victims From Further Digital Arrest Fraud Across India; ₹5.35 Crore Safeguarded in 10 Live Cases",
+   "date": "2026-12-09",
+   "drill": "digital_arrest"
+  },
+  {
+   "name": "Fake loan app scam",
+   "how": "Online ads offer instant loans with almost no paperwork, and the app then takes your contacts, gallery and photos. The lenders use that data to threaten, abuse and harass you and your family until you pay.",
+   "giveaway": "A genuine lender does not demand access to your contacts and photos, and no real lender threatens to spread your pictures.",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354044&lang=1&reg=3",
+   "title": "Cybercrime complaints related to fraudulent digital money lending applications",
+   "date": "2026-12-23",
+   "drill": null
+  },
+  {
+   "name": "Fake app file scam",
+   "how": "You get a message or link with a file that looks like a government service app, a bill payment tool or a software update. If you install it, it reads your messages and the codes sent to your phone, then takes money from your bank account.",
+   "giveaway": "A real government app is never sent to you as a file in a message or link; install apps only from the official app store.",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347847&lang=1&reg=3",
+   "title": "In a major crackdown on cybercrime, MHA's I4C, in coordination with state police forces, carried out action at 38 locations in 8 states, says Union Home Minister and Minister of Cooperation",
+   "date": "2026-12-10",
+   "drill": null
+  },
+  {
+   "name": "Fake railway KYC call scam",
+   "how": "Callers pretend to be railway officials and ask for your bank details or the code sent to your phone, saying your pension papers or KYC need updating. Railways say they never send links or messages for such updates.",
+   "giveaway": "No railway official is authorised to ask for your bank details, OTP or password by phone call, SMS, WhatsApp or social media.",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2232729&lang=1&reg=3&v=5",
+   "title": "No Railway Official Seeks Confidential Information Through Social Media or Calls Report Suspicious Calls or Messages Immediately to Police Cyber Cell & the Concerned Administrative Office",
+   "date": "2026-02-25",
+   "drill": "bank_kyc"
+  }
+ ]
+}

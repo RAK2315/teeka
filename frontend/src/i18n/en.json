@@ -194,5 +194,10 @@
  "err_busy": "All the lines are busy. Please try again in a few minutes.",
  "err_limit": "You have used today’s free calls. You can still watch a recorded drill.",
  "waking": "Waking up the phone line. The first call of the day can take a minute.",
- "consent_otp_mystery": "A made-up code may appear on the screen during the call. If you want to say a code, use only that one."
+ "consent_otp_mystery": "A made-up code may appear on the screen during the call. If you want to say a code, use only that one.",
+ "now_title": "Scams going round now",
+ "now_intro": "An AI agent reads new warnings on official Indian websites once a day. Open the source to read the notice itself.",
+ "now_giveaway": "What gives it away",
+ "now_source": "Official notice",
+ "now_checked": "Last checked: {date}"
 }

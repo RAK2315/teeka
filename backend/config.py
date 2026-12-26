@@ -26,3 +26,10 @@ def is_public() -> bool:
 def origins() -> list[str]:
     """The sites allowed to use a hosted server from the browser."""
     return [o.strip() for o in os.getenv("TEEKA_ORIGINS", "https://teeka-scam-drill.vercel.app").split(",") if o.strip()]
+
+
+SCOUT_AGENT = "01MARSDVK99Z0WZ5DQHQT5YZBP"  # made by tools/make_scout.py. Not a secret: it only answers to the key of the account that made it.
+
+
+def scout_agent() -> str:
+    return os.getenv("TEEKA_SCOUT_AGENT", SCOUT_AGENT)
