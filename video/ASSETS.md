@@ -10,3 +10,5 @@
 | `public/fonts/*` | Poppins | SIL Open Font License |
 
 Description line for the upload: "Waits are trimmed; nothing is staged."
+
+- `public/bg-dark.png`, `public/bg-light.png`: AI-generated wall backgrounds supplied by the project owner, for the next cut.
