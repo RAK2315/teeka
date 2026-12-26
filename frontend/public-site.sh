@@ -3,6 +3,6 @@
 set -e
 cd "$(dirname "$0")"
 [ -d "$1/.vercel" ] && cp -r "$1/.vercel" ../data/web/
-VITE_HOSTED=1 npx vite build --outDir "$1" --emptyOutDir --logLevel warn
+VITE_HOSTED=1 VITE_API="${TEEKA_SERVER:-https://teeka-calls.onrender.com}" npx vite build --outDir "$1" --emptyOutDir --logLevel warn
 cp ../data/web/teeka-demo.mp4 ../data/web/poster.jpg "$1/"
 [ -d ../data/web/.vercel ] && cp -r ../data/web/.vercel "$1/"

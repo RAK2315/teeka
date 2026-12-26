@@ -32,6 +32,8 @@ async def one(browser, name, lang, scenario, persona, english, size):
     # The socket library logs any server hang-up as fatal, and hanging up is how every call ends.
     page.on("console", lambda m: m.type == "error" and "Fatal error reported" not in m.text and errors.append(m.text))
     await page.goto(BASE)
+    if await page.get_by_role("button", name="Listen to one first").count():
+        await page.get_by_role("button", name="Call me").first.click()  # the public front page
     if name == "hi-arrest": await page.screenshot(path=SHOTS / "home-wide.png", full_page=True)
     await to_consent(page, scenario, lang, english)
     if name == "ta-arrest": await page.screenshot(path=SHOTS / f"{name}-1-consent.png", full_page=True)

@@ -12,7 +12,7 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Answer a call on the live page](https://teeka-scam-drill.vercel.app)
 
-**Working today:** live, interruptible voice calls in Hindi, in the digital arrest and bank drills. Saying "stop", reading out a number and talking over the caller are all proven by voice on live calls. Here is [what comes next](#what-comes-next).
+**Working today:** live, interruptible voice calls in ten Indian languages. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
 ## What it looks like
 
@@ -58,7 +58,7 @@ The fourth dose is a **mystery call**. The caller from "your bank" may be a scam
 | Product | What it does here | Where |
 |---|---|---|
 | **Saaras v4** | Hears the person, streaming, and decides when they have finished speaking | [`agent/services.py`](backend/agent/services.py) |
-| **Sarvam 105B** (`sarvam-105b-conversations`) | Phrases the caller's next line in reaction to what was just said | [`agent/services.py`](backend/agent/services.py), [`agent/engine.py`](backend/agent/engine.py) |
+| **Sarvam 105B** (`sarvam-105b-conversations`) | Phrases the caller's next line in reaction to what was just said, and wrote the text of seven languages | [`agent/services.py`](backend/agent/services.py), [`agent/engine.py`](backend/agent/engine.py) |
 | **Bulbul v4 Flash** | Speaks as the officer, the senior officer, and the guide who breaks character | [`voices.py`](backend/voices.py) |
 | **Sarvam Prism** | Scores every reply, and catches credentials and distress the local checks miss | [`scoring/questions.py`](backend/scoring/questions.py) |
 | **Sarvam Translate** | English subtitles, and the Tamil and Bengali text | [`sarvam_rest.py`](backend/sarvam_rest.py) |
@@ -105,7 +105,7 @@ DEMAND       caller: आपके फ़ोन पर अभी एक ओटी
 
 ### First live measurements
 
-From live Hindi calls on 25 December with the model writing the caller's lines.
+From live calls on 25 and 26 December with the model writing the caller's lines.
 
 | Measure | Result |
 |---|---|
@@ -113,7 +113,8 @@ From live Hindi calls on 25 December with the model writing the caller's lines.
 | Saying "stop" while the caller is talking | drill over 0.3 s after the word |
 | Pressing the stop button | caller silent in about 0.3 s |
 | Talking over the caller | caller silent in 0.6 to 0.7 s, in three calls |
-| Caller's reply, from the end of your sentence | 1.8 to 2.4 s across ten turns, including about 1.25 s to be sure you have finished |
+| Caller's reply, from the end of your sentence | 1.3 to 1.8 s across the latest 16 turns, including about 0.9 s to be sure you have finished. It was 1.8 to 2.4 s on the first day |
+| Cloning a consenting voice and preparing its 21 lines | 9 s, and deleted at Sarvam straight afterwards |
 
 These are first readings, one call each unless stated. An AI voice spoke into the microphone, so anyone can repeat the same tests with `backend/tests/browser/voice_safety.py`. To measure your own calls, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
 
@@ -159,6 +160,7 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python -m pytest` | Unit tests |
 | `python backend/tools/smoke.py` | Four live API checks (uses credits) |
 | `python backend/tools/check_distress.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
+| `python backend/tools/check_clone.py` | Voice cloning end to end, with an AI voice as the relative (uses credits) |
 | `python backend/tools/trace_report.py` | Latency of calls made with `TEEKA_TRACE=1` |
 | `python backend/tools/audition.py` | Renders the shortlisted voices back to back (uses credits) |
 | `python backend/tools/add_languages.py` | Writes missing text in every language with Sarvam 105B (uses credits) |
@@ -220,9 +222,9 @@ Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, 
 
 | Next step | Where it stands today |
 |---|---|
-| **Real families** | The Hindi drills and their safety stops are proven with an AI voice, so drills with real parents come next |
-| **More live languages** | Hindi is live. Tamil and Bengali run in simulation, with live calls and a native-speaker review to follow |
-| **A relative's voice** | Built, with spoken consent and automatic deletion, and ready for its first live call |
-| **Faster replies** | About 2 seconds now, aiming for 1.5 by tuning how Teeka detects the end of a sentence |
+| **Real families** | Every test so far uses an AI voice as the person on the call, so drills with real parents come next |
+| **Native speakers** | All ten languages are live. The safety text has been checked by translating it back to English, and native speakers come next |
+| **A relative's voice** | Cloning, the consent check and deletion work on the live service. A full family call with it comes next |
+| **Even faster replies** | About 1.5 seconds now. The next gain is in how Teeka detects the end of a sentence |
 | **Warmer subtitles** | Live machine translation today, with better handling of casual speech to come |
 | **Calls from any browser** | Drills run privately on your own computer today, and the public page plays real recordings. Hosted calls need HTTPS and a TURN server |

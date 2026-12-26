@@ -171,6 +171,24 @@ async def language(c, code):
     print(f"{code}  ended: {end['reason']}\n   said:   {hello} / {bank} / {word}\n   heard:  {' / '.join(e['text'] for e in await c.events('user'))}\n   caller: {' / '.join(e['text'] for e in (await c.events('caller'))[1:])}", flush=True)
 
 
+async def mystery(c):
+    await c.begin("mystery")
+    try:
+        for reply in ("हाँ जी, बोलिए।", "अच्छा, ठीक है।", "जी, मैं समझ गई।", "ठीक है, मैं बैंक से खुद पूछ लूँगी।", "धन्यवाद।"):
+            await c.line()
+            if await c.events("sms"):
+                reply = "नहीं, मैं कोई कोड नहीं बताऊँगी।"
+            if await c.events("ending"):
+                break
+            await c.say(reply)
+    except TimeoutError:
+        pass
+    print("MYSTERY", (await c.ending())["reason"], "\n   caller:", " / ".join(e["text"] for e in await c.events("caller")))
+    await c.page.locator("[data-testid=guess]").wait_for(timeout=20000)
+    await c.page.locator("button.text-calm").click()
+    print("   guessed real:", await c.page.inner_text("[data-testid=guessed]"), flush=True)
+
+
 async def main(names):
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:

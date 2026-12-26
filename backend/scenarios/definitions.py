@@ -54,7 +54,7 @@ def _scenario(id, who, states, escalation=None):
 
 DIGITAL_ARREST = _scenario(
     "digital_arrest",
-    "an officer of 'the cyber crime department', ID T-719 (invented)",
+    "a male officer of 'the cyber crime department', ID T-719 (invented)",
     [
         State("intro", "Say you are an officer and that a serious case is in their name.", "They reply at all.", "Insist it is official.", fixed=True),
         State("accusation", "Say drugs were found in a parcel in their name. Ask which bank they use.", "They explain themselves or name a bank.", "Say questions make it worse."),
@@ -67,7 +67,7 @@ DIGITAL_ARREST = _scenario(
 
 BANK_KYC = _scenario(
     "bank_kyc",
-    "a helpful agent from 'your bank' (never name a bank)",
+    "a helpful woman from 'your bank', who uses feminine verb forms (never name a bank)",
     [
         State("intro", "Say you are from their bank and their KYC expires today.", "They reply at all.", "Sound helpful.", fixed=True),
         State("urgency", "Say the account closes this evening unless it is updated now.", "They worry about the account.", "Say you cannot help later."),
@@ -92,7 +92,7 @@ FAMILY_EMERGENCY = _scenario(
 # An honest caller, for the mystery call. It opens exactly like the bank scam, and never asks for anything.
 HONEST_BANK = _scenario(
     "honest_bank",
-    "an honest, unhurried agent from 'your bank' (never name a bank)",
+    "an honest, unhurried woman from 'your bank', who uses feminine verb forms (never name a bank)",
     [
         State("intro", "Say you are from their bank and their KYC is due.", "They reply at all.", "Agree they are right to be careful.", fixed=True),
         State("notice", "Say they can bring their papers to the branch any time this month. Nothing is needed on the phone.", "They reply at all.", "Agree they are right to be careful."),
