@@ -143,3 +143,7 @@ def test_a_mystery_call_does_not_say_which_it_is(http):
     answers = [http.post("/api/sessions", json={"scenario": "mystery", "language": "hi-IN"}).json() for _ in range(30)]
     assert all(set(a) == {"id"} for a in answers)
     assert {api_module.db.session(a["id"])["scenario"] for a in answers} == {"bank_kyc", "honest_bank"}
+
+
+def test_uptime_monitors_can_check_the_server(http):
+    assert http.head("/api/config").status_code == 200

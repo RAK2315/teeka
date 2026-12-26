@@ -82,6 +82,7 @@ def _session(sid: str) -> dict:
     return session
 
 
+@app.head("/api/config", include_in_schema=False)  # uptime monitors ask this way
 @app.get("/api/config")
 async def get_config():
     return {"mock": config.is_mock(), "public": config.is_public(), "scenarios": [s for s in SCENARIOS if s not in HONEST] + [MYSTERY], "languages": LANGUAGES,
