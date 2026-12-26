@@ -9,9 +9,9 @@ import type { Scenario } from './types'
 export const SCENARIOS: Scenario[] = ['digital_arrest', 'bank_kyc', 'family_emergency', 'mystery']
 
 /** The vaccine card is the menu: each practice call is a dose, and the card shows which ones worked. */
-export default function Home({ t, language, onLanguage, english, onEnglish, first, onNext, onDemo, onCheck, onHome }: {
+export default function Home({ t, language, onLanguage, english, onEnglish, first, onNext, onDemo, onCheck, onHelp, onHome }: {
   t: T; language: Language; onLanguage(l: Language): void; english: boolean; onEnglish(v: boolean): void
-  first?: Scenario; onNext(s: Scenario): void; onDemo(): void; onCheck(): void; onHome?(): void
+  first?: Scenario; onNext(s: Scenario): void; onDemo(): void; onCheck(): void; onHelp?(): void; onHome?(): void
 }) {
   const [card] = useState(readCard)
   const [chosen, choose] = useState<Scenario>(() => first ?? SCENARIOS.find((s) => card[s] === 'booster') ?? SCENARIOS.find((s) => !card[s]) ?? 'digital_arrest')
@@ -60,6 +60,9 @@ export default function Home({ t, language, onLanguage, english, onEnglish, firs
         <button onClick={onCheck} className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border-2 border-ink px-5 py-3 text-left text-lg font-semibold hover:bg-ink hover:text-paper">
           {t('check_link')}<span aria-hidden="true">→</span>
         </button>
+        {onHelp && <button onClick={onHelp} className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border-2 border-ink px-5 py-3 text-left text-lg font-semibold hover:bg-ink hover:text-paper">
+          {t('help_link')}<span aria-hidden="true">→</span>
+        </button>}
         <div className="flex flex-wrap items-center justify-between gap-x-6 text-base">
           <button onClick={onDemo} className="min-h-11 underline underline-offset-4">{t('watch_demo')}</button>
           <p className="text-quiet">{t('card_where')}</p>

@@ -16,8 +16,8 @@ def _limit(name: str, default: int) -> int:
     return int(os.getenv(f"TEEKA_{name}", default))
 
 
-PER_VISITOR = {"drill": 5, "check": 8, "speak": 8}
-PER_DAY = {"drill": _limit("DRILLS_PER_DAY", 40), "check": _limit("CHECKS_PER_DAY", 60), "speak": 60}
+PER_VISITOR = {"drill": 5, "check": 8, "speak": 8, "help": 2}
+PER_DAY = {"drill": _limit("DRILLS_PER_DAY", 40), "check": _limit("CHECKS_PER_DAY", 60), "speak": 60, "help": _limit("HELP_PER_DAY", 8)}  # a helper call can last five minutes
 JUDGE_PER_DAY = _limit("JUDGE_PER_DAY", 40)  # a separate allowance, so a busy day never locks the judges out
 AT_ONCE = _limit("CALLS_AT_ONCE", 2)  # the free server has a tenth of a processor
 
@@ -45,7 +45,7 @@ def spend(request: Request, kind: str):
         _day = today
         _used.clear()
     if is_judge(request):
-        limits = [((kind, "judge"), JUDGE_PER_DAY)]
+        limits = [((kind, "judge"), PER_DAY[kind] if kind == "help" else JUDGE_PER_DAY)]
     else:
         limits = [((kind, "all"), PER_DAY[kind]), ((kind, visitor(request)), PER_VISITOR[kind])]
     if any(_used[key] >= most for key, most in limits):

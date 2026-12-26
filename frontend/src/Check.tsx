@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { toWav } from './audio'
 import { EnglishToggle } from './Consent'
-import { api } from './drivers'
+import { api, speak } from './drivers'
 import { translator, type Key, type Language, type T, type Ui } from './i18n'
 import type { Scenario } from './types'
 
@@ -13,8 +13,8 @@ const ERRORS: Key[] = ['err_too_large', 'err_wrong_type', 'err_nothing_read', 'e
 const LIMIT = 30_000
 
 /** Is this real? A letter, message or call from life, checked for the signs scammers leave. */
-export default function Check({ t, language, english, onEnglish, onBack, onPractise }: {
-  t: T; language: Language; english: boolean; onEnglish(v: boolean): void; onBack(): void; onPractise(s: Scenario): void
+export default function Check({ t, language, english, onEnglish, onBack, onPractise, onHelp }: {
+  t: T; language: Language; english: boolean; onEnglish(v: boolean): void; onBack(): void; onPractise(s: Scenario): void; onHelp?(): void
 }) {
   const [way, setWay] = useState<Way>('photo')
   const [busy, setBusy] = useState(false)
@@ -67,9 +67,7 @@ export default function Check({ t, language, english, onEnglish, onBack, onPract
     const said = [own(`check_${result!.level}`), result!.why, own('check_do_1'), own('check_do_2')].filter(Boolean).join(' ')
     speech.current?.pause()
     try {
-      const res = await fetch('/api/check/speak', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ language, text: said.slice(0, 600) }) })
-      if (!res.ok) throw new Error()
-      speech.current = new Audio(URL.createObjectURL(await res.blob()))
+      speech.current = new Audio(URL.createObjectURL(await speak(language, said.slice(0, 600))))
       await speech.current.play()
     } catch { setError('err_check_failed') }
   }
@@ -153,6 +151,7 @@ export default function Check({ t, language, english, onEnglish, onBack, onPract
         <div className="mt-12 grid gap-4">
           <button onClick={listen} className={outline}>{t('check_listen')}</button>
           {result.level !== 'none' && <button onClick={() => onPractise(result.drill)} className={strong}>{t('check_practise')}</button>}
+          {onHelp && result.level !== 'none' && <button onClick={onHelp} className={outline}>{t('help_link')}</button>}
           <button onClick={() => { setResult(null); setPasted('') }} className={outline}>{t('check_another')}</button>
         </div>
         {error && <p role="alert" className="mt-6 font-semibold text-alarm">{t(error)}</p>}

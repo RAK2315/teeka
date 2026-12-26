@@ -33,3 +33,9 @@ SCOUT_AGENT = "01MARSDVK99Z0WZ5DQHQT5YZBP"  # made by tools/make_scout.py. Not a
 
 def scout_agent() -> str:
     return os.getenv("TEEKA_SCOUT_AGENT", SCOUT_AGENT)
+
+
+def helper() -> dict | None:
+    """The Voice Agents helper, once its four values are in .env. Off in mock mode, because every call to it is real."""
+    ours = {k: os.getenv(f"VOICE_AGENT_{k.upper()}", "").strip() for k in ("key", "org", "workspace", "app")}
+    return ours if all(ours.values()) and not is_mock() else None

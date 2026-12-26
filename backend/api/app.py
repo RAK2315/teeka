@@ -21,7 +21,7 @@ from agent import family_voice
 from agent.bot import run_call
 from agent.engine import Drill, Retry
 from agent.recorder import Recorder
-from api import check, limits
+from api import check, helper, limits
 from db import DB
 from mock.script import PERSONAS
 from sarvam_rest import get_client
@@ -65,6 +65,7 @@ app = FastAPI(title="Teeka", lifespan=lifespan, docs_url=None, redoc_url=None, o
 if config.is_public():
     app.add_middleware(CORSMiddleware, allow_origins=config.origins(), allow_methods=["*"], allow_headers=["*"])
 app.include_router(check.router)
+app.include_router(helper.router)
 
 
 class NewSession(BaseModel):
@@ -87,7 +88,7 @@ def _session(sid: str) -> dict:
 @app.get("/api/config")
 async def get_config():
     return {"mock": config.is_mock(), "public": config.is_public(), "scenarios": [s for s in SCENARIOS if s not in HONEST] + [MYSTERY], "languages": LANGUAGES,
-            "family": [] if config.is_public() else list(family_voice.SENTENCES), "personas": PERSONAS if config.is_mock() else []}
+            "helper": bool(config.helper()), "family": [] if config.is_public() else list(family_voice.SENTENCES), "personas": PERSONAS if config.is_mock() else []}
 
 
 @app.get("/api/scams")

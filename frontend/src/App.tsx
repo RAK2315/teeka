@@ -5,6 +5,7 @@ import Check from './Check'
 import Consent, { type Choice } from './Consent'
 import { api, getConfig, liveCall, replayCall, type Golden } from './drivers'
 import Guess from './Guess'
+import Helper from './Helper'
 import Home from './Home'
 import Hosted from './Hosted'
 import { load, translator, type Language, type Ui } from './i18n'
@@ -18,6 +19,7 @@ type Screen =
   | { at: 'home'; first?: Scenario }
   | { at: 'consent'; scenario: Scenario }
   | { at: 'check' }
+  | { at: 'help' }
   | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean }
   | { at: 'guess'; report: Report }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
@@ -30,6 +32,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>(START)
   const [demo, setDemo] = useState<Golden | null>(null)
   const [, redraw] = useReducer((n: number) => n + 1, 0)
+  const [helper, setHelper] = useState(false)
   const loading = useRef(false)
   const isDemo = location.pathname.replace(/\/$/, '') === '/demo'
 
@@ -39,7 +42,7 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = ui; void load(ui).then(redraw, () => {}) }, [ui])
   useEffect(() => { scrollTo(0, 0) }, [screen.at])
   // A sleeping server takes a while to wake, so knock as soon as somebody arrives.
-  useEffect(() => { if (!isDemo) getConfig().catch(() => {}) }, [isDemo])
+  useEffect(() => { if (!isDemo) getConfig().then((c) => setHelper(c.helper), () => {}) }, [isDemo])
 
   // golden: the parent gives in. held: the parent holds firm.
   const playDemo = async (reportOnly = location.hash === '#report', name = new URLSearchParams(location.search).get('call') === 'held' ? 'held' : 'golden') => {
@@ -84,10 +87,13 @@ export default function App() {
   if (isDemo && location.pathname.startsWith('/demo')) return null
   if (screen.at === 'landing')
     return <Hosted onTry={home} onCheck={() => setScreen({ at: 'check' })} onPlay={(name, report) => void playDemo(report, name)} />
+  const help = helper ? () => setScreen({ at: 'help' }) : undefined
+  if (screen.at === 'help')
+    return <Helper t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} />
   if (screen.at === 'check')
-    return <Check t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} onPractise={(first) => setScreen({ at: 'home', first })} />
+    return <Check t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} onPractise={(first) => setScreen({ at: 'home', first })} onHelp={help} />
   if (screen.at === 'consent')
     return <Consent t={t} language={language} english={english} onEnglish={setEnglish} scenario={screen.scenario} onStart={start} onBack={home} onDemo={() => void playDemo(false, 'golden')} />
   return <Home t={t} language={language} onLanguage={setLanguage} english={english} onEnglish={setEnglish} first={screen.first}
-    onNext={(scenario) => setScreen({ at: 'consent', scenario })} onDemo={() => void playDemo(false, 'golden')} onCheck={() => setScreen({ at: 'check' })} onHome={HOSTED ? () => setScreen({ at: 'landing' }) : undefined} />
+    onNext={(scenario) => setScreen({ at: 'consent', scenario })} onDemo={() => void playDemo(false, 'golden')} onCheck={() => setScreen({ at: 'check' })} onHelp={help} onHome={HOSTED ? () => setScreen({ at: 'landing' }) : undefined} />
 }

@@ -199,5 +199,18 @@
  "now_intro": "An AI agent reads new warnings on official Indian websites once a day. Open the source to read the notice itself.",
  "now_giveaway": "What gives it away",
  "now_source": "Official notice",
- "now_checked": "Last checked: {date}"
+ "now_checked": "Last checked: {date}",
+ "help_link": "Shaken by a call? Talk to a calm helper",
+ "help_title": "Talk it through",
+ "help_banner": "AI HELPER - NOT A PERSON",
+ "help_intro": "Tell the helper what the caller said. It listens, asks simple questions and tells you what to do next.",
+ "help_1930": "Money already gone, or a code shared? Call 1930 now, before anything else.",
+ "help_ai": "The helper is an AI, not a person, the police or your bank. It can make mistakes.",
+ "help_numbers": "Do not say any OTP, PIN, card, account or Aadhaar number.",
+ "help_data": "Sarvam AI runs this call and records it. Do not say anything you want to keep private.",
+ "help_start": "Start talking",
+ "help_end": "End the call",
+ "help_again": "Talk again",
+ "help_hello": "Namaste. I am Teeka's AI helper. Take your time. What happened?",
+ "help_limit": "The helper has used all its free calls for today. If money has gone or you shared a code, call 1930 now."
 }

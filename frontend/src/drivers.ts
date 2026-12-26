@@ -8,7 +8,7 @@ import type { CallDriver, CallEvent, Report } from './types'
 const SERVER = (import.meta.env.VITE_API ?? '').replace(/\/$/, '')
 const JUDGE = new URLSearchParams(location.search).get('judge') ?? ''
 
-export type Config = { mock: boolean; public: boolean; family: string[]; personas: string[] }
+export type Config = { mock: boolean; public: boolean; helper: boolean; family: string[]; personas: string[] }
 let config: Promise<Config> | undefined
 /** Asked once. A server that was asleep gets time to wake up. */
 export const getConfig = () => (config ??= wake().catch((e) => { config = undefined; throw e }))
@@ -32,6 +32,18 @@ export async function api<R>(path: string, method = 'GET', body?: unknown): Prom
   if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `HTTP ${res.status}`)
   return data
 }
+
+/** Sound comes back as a file, not as JSON. */
+export async function speak(language: string, text: string): Promise<Blob> {
+  const res = await fetch(`${SERVER}/api/check/speak`, {
+    method: 'POST', headers: { 'content-type': 'application/json', ...(JUDGE ? { 'x-teeka-judge': JUDGE } : {}) }, body: JSON.stringify({ language, text }),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.blob()
+}
+
+/** Where the helper's SDK asks for a call address: our server, which holds the key. */
+export const helperRoute = () => ({ baseUrl: `${SERVER || location.origin}/api/helper/`, customHeaders: JUDGE ? { 'x-teeka-judge': JUDGE } : undefined })
 
 export function liveCall(sid: string, hosted: boolean, persona?: string): CallDriver {
   let client: PipecatClient | undefined
