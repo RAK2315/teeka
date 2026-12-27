@@ -6,6 +6,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[3]
 IMAGES, FONTS = ROOT / "docs" / "images", ROOT / "video" / "public" / "fonts"
 STRIPS = {
+    "strip-try": [("Talk, or type", "phone-typed-agree"), ("Reply to the caller", "phone-typed-call"), ("See how you did", "phone-typed-report")],
     "strip-drill": [("You agree first", "phone-consent"), ("The pressure starts", "phone-otp"), ("See where you gave in", "phone-report"), ("Learn what to say", "phone-moment")],
     "strip-more": [("Try that moment again", "phone-retry"), ("Is this real?", "phone-check"), ("In your own language", "tamil-phone-call")],
     "strip-new": [("Your vaccine card", "phone-card"), ("Scams going round", "phone-now"), ("Talk it through", "phone-helper")],

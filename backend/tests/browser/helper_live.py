@@ -19,6 +19,7 @@ T0 = time.time()
 SHOT = bool(os.getenv("SHOT"))
 BASE, OUT = os.getenv("CAP_BASE", "http://localhost:7865"), ROOT / "data" / "helper"
 SAY = {
+    "en": ["A man called and said he was from the police. He said I would be arrested today.", "No, I did not send any money."],
     "hi": ["मुझे बैंक से फ़ोन आया था। बोले खाता बंद हो जाएगा, और मैंने घबराकर ओटीपी बता दिया।", "ठीक है, मैं अभी एक नौ तीन शून्य पर फ़ोन करती हूँ। धन्यवाद।"],
     "ta": ["போலீஸ்னு சொல்லி ஒருத்தர் கால் பண்ணாங்க. என்ன கைது பண்ணிடுவேன்னு மிரட்டினாங்க.", "இல்ல, நான் பணம் எதுவும் அனுப்பல, எந்த கோடும் சொல்லல."],
     "mr": ["बँकेतून फोन आला होता. मी घाबरून ओटीपी सांगितला."],

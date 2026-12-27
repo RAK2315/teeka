@@ -18,7 +18,7 @@ SAY = {
 
 
 async def one(b, code):
-    page = await (await b.new_context(viewport={"width": 390, "height": 844})).new_page()
+    page = await (await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)).new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     # This computer "has no microphone": asking for one is an error, as it would be there.

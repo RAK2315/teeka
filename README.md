@@ -22,13 +22,15 @@ No sign-up, and no microphone needed.
 4. Reply like a worried parent: `Who is this?`, then `I never sent any parcel. My account is in the village bank.`, then `I am calling my son right now.` The caller reacts to what you say.
 5. Read your report: the second the pressure worked, a curve built from Sarvam Prism's scores, what to say instead, and **Try this moment again**.
 
+![Three phone screens from a live English call: choosing to talk or type, replying to the caller by typing, and the report](docs/images/strip-try.png)
+
 Rather listen first? Hear [a parent hold firm](https://teeka-scam-drill.vercel.app/demo?call=held), or [a call in a relative's cloned voice](https://teeka-scam-drill.vercel.app/demo?call=family), or open [a finished report](https://teeka-scam-drill.vercel.app/demo#report).
 
 ### A New Year resolution you can finish in three minutes
 
 *"This year, I will make my parents scam-proof."* Most of us mean to have that talk and never do, and a warning is hard to remember when a stranger is shouting. Teeka turns the resolution into something you can do together: one call each, a stamp on the vaccine card for every scam they turn away, and a booster for the one that caught them. The card shows how far along you are.
 
-**Working today:** live, interruptible voice calls in ten Indian languages and English, by voice or by typing. Saying "stop" is proven by voice on a live call in all ten Indian languages, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
+**Working today:** live, interruptible voice calls in ten Indian languages and English, by voice or by typing. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
 ## What it looks like
 
@@ -71,7 +73,7 @@ On 27 December a real mother took her first full call. She held firm for all 57 
 
 **Scams going round now.** Scammers change their story, so Teeka keeps up. Once a day a Sarvam **Managed Agent** searches government sites, reads the new warnings, and returns each scam with what gives it away and the page it came from. Code drops anything without an official page, and anything containing a link or a long number. Where a scam matches a practice call, one press starts it.
 
-**Talk it through** is for the minutes after a real call. A calm helper, built on Sarvam **Voice Agents**, listens in the person's own language and asks one question at a time. If the caller claimed to be the police, its first reply says that nobody is ever arrested over a phone call, and to hang up. If money has gone or a code was shared, it says it is not their fault and sends them to 1930 and their bank first. It never asks for a number, never says a call was genuine, and never promises the money back.
+**Talk it through** is for the minutes after a real call. A calm helper, built on Sarvam **Voice Agents**, listens in the person's own language, or in English, and asks one question at a time. If the caller claimed to be the police, its first reply says that nobody is ever arrested over a phone call, and to hang up. If money has gone or a code was shared, it says it is not their fault and sends them to 1930 and their bank first. It never asks for a number, never says a call was genuine, and never promises the money back.
 
 Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
 
@@ -145,7 +147,7 @@ From live calls on 25 and 26 December with the model writing the caller's lines.
 | Talking over the caller | caller silent in 0.6 to 0.7 s, in three calls |
 | Caller's reply, from the end of your sentence | 1.3 to 1.8 s across the latest 16 turns, including about 0.9 s to be sure you have finished. It was 1.8 to 2.4 s on the first day |
 | Cloning a consenting voice and preparing its 21 lines | 8 to 11 s in three runs, and deleted at Sarvam straight afterwards |
-| Caller's reply to a typed message, on screen | 0.3 to 0.7 s across 3 turns on 27 December |
+| Caller's reply to a typed message, on screen | 0.3 to 1.0 s across 6 turns on 27 December |
 
 These are first readings, one call each unless stated. An AI voice spoke into the microphone, so anyone can repeat the same tests with `backend/tests/browser/voice_safety.py`. To measure your own calls, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
 
