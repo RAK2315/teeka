@@ -47,7 +47,7 @@ The pictures come from simulated drills, and live calls use the same screens.
 | Who | What happened | How they practised |
 |---|---|---|
 | A mother | Held firm for all 57 seconds | Her first full live call, on 27 December. A few seconds of it are in the demo, with her permission |
-| A neighbour, 60 | Gave away his bank on the first try. On the second he was scared, and still held firm | Practised twice |
+| A neighbour, 60 | Gave away his bank on the first try. On the second he was scared, and still held firm | Two live calls in the app |
 | A grandmother | Gave in twice, then held firm | Practised with the demo video |
 
 Two of the three gave in at first and held firm after practising, which is the whole idea of Teeka. The mother's visit also improved it: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.

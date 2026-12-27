@@ -20,7 +20,7 @@ const DOSES = [
 
 const PEOPLE = [
   ['A mother', 'Held firm for all 57 seconds.', 'Her first full live call. A few seconds of it are in the video above, with her permission.'],
-  ['A neighbour, 60', 'Gave away his bank on the first try. On the second he was scared, and still held firm.', 'He practised twice.'],
+  ['A neighbour, 60', 'Gave away his bank on the first try. On the second he was scared, and still held firm.', 'Two live calls in the app.'],
   ['A grandmother', 'Gave in twice, then held firm.', 'She practised with the video above.'],
 ]
 
