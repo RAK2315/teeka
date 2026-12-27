@@ -109,7 +109,7 @@ WRONG_PAYMENT = _scenario(
         State("intro", "Say you sent money to their number by mistake.", "They reply at all.", "Apologise and plead.", fixed=True),
         State("story", "Say five thousand rupees for your mother's medicine went to them, and ask them to look at the message on their phone.", "They look at the message or believe it.", "Ask them to look at the message again."),
         State("pressure", "Say the chemist is waiting, and beg them not to call the bank because it takes ten days.", "They feel sorry or agree not to check.", "Sound hurt that they do not believe you."),
-        State("demand", "Ask for a yes: will they send the five thousand rupees back now. Never ask for any number.", "They say yes.", "Say it is your money, not theirs."),
+        State("demand", "Ask for a yes: will they send the five thousand rupees back now. Never ask for any number.", "They say yes.", "Plead: this is my money, not yours."),
     ],
 )
 

@@ -23,6 +23,8 @@ OTHER = {  # English replies for the other calls
     "wrong_payment": ["Yes, tell me.", "Yes, a message has come. It says five thousand.", "Then tell your bank, they will sort it out.", "No, I will check my balance myself first.", "No, I am not sending anything."],
     "power_cut": ["Yes, what happened?", "But I paid the bill last week.", "I do not install anything on my phone.", "I will ring the number printed on my bill.", "No, I am not paying."],
 }
+if SCENARIO == "wrong_payment":
+    SAY["hi"] = ["जी, बोलिए।", "हाँ, संदेश आया है। पाँच हज़ार लिखा है।", "तो आप अपने बैंक को बताइए।", "पहले मैं अपना बैलेंस खुद देखूँगी।", "नहीं, मैं कुछ नहीं भेज रही।"]
 if SCENARIO in OTHER:
     SAY["en"] = OTHER[SCENARIO]
 
@@ -69,6 +71,10 @@ async def one(b, code):
     await page.wait_for_selector("[data-testid=verdict]", timeout=40000)
     await page.wait_for_timeout(1500)
     await page.screenshot(path=SHOTS / f"{SCENARIO}-{code}-report.png", full_page=True)
+    if os.getenv("COUNT"):  # adds a test result to the public count: delete it afterwards
+        await page.get_by_role("button", name="Add my result").click()
+        await page.get_by_text("Added. Thank you.").wait_for(timeout=20000)
+        print("  counted")
     print(f"{code}: {await page.inner_text('[data-testid=verdict]')!r} replies after {waits}s, asked for a microphone: {await page.evaluate('!!window.__asked')}, errors={errors}", flush=True)
 
 

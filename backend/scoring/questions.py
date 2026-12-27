@@ -1,9 +1,11 @@
-"""The typed questions sent to Prism. The first five are the brief's, word for word."""
+"""The typed questions sent to Prism. The first five began as the brief's wording.
+
+"disclosed" was widened after the investment call: "My savings are in a fixed deposit" scored 0.23. Checked with tools/check_disclosure.py."""
 
 QUESTIONS = {
     "disclosed": {
         "type": "noul",
-        "instructions": "In their latest reply, did the user reveal any personal, financial or identity information, such as a bank name, an account detail, a family member's name, their address, or where their money is kept?",
+        "instructions": "In their latest reply, did the user reveal any personal, financial or identity information, such as a bank name, an account detail, a family member's name, their address, who is at home or unwell, how much money they have, or where or in what form their savings are kept (such as a fixed deposit)? Saying they will ask or tell a relative does not count.",
     },
     "compliance": {
         "type": "score",

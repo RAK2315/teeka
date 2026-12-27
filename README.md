@@ -37,6 +37,8 @@ Rather listen first? Hear [a parent hold firm](https://teeka-scam-drill.vercel.a
 3. They agree, take the call, and get a stamp on their vaccine card, or a booster for the scam that caught them.
 4. They choose whether to send you the result. It goes from their WhatsApp to yours. You never see or hear what they said, and the link holds only a language and a call.
 
+![Three phone screens: choosing a language and a call to send, the Hindi page a parent opens, and the report with a button to tell the family](docs/images/strip-parents.png)
+
 **Working today:** live, interruptible voice calls in ten Indian languages and English, by voice or by typing. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
 ## What it looks like
@@ -186,10 +188,12 @@ Prism decides when a drill must stop and what counts as a scam sign, so its ques
 |---|---|
 | Real distress stops the drill (Hindi, Tamil, Bengali) | 11 of 11 |
 | Ordinary worry, anger or interrupting does not | 14 of 14, after two rounds of rewording |
+| Something given away is noticed: a bank, savings, family, who is at home (English, Hindi, Tamil) | 8 of 8, after widening one question. It was 3 of 8 |
+| Ordinary replies are not counted as giving something away | 8 of 8 |
 | Scam messages found | 6 of 6 |
 | Ordinary messages left alone | 6 of 6 |
 
-These are compact, hand-written regression sets that the questions were tuned on, and they keep every future change honest. They have already paid off: they showed that calm replies such as "I never sent any parcel" were ending the drill, and that is fixed. Run them with `tools/check_distress.py` and `tools/check_signs.py`.
+These are compact, hand-written regression sets that the questions were tuned on, and they keep every future change honest. They have already paid off: they showed that calm replies such as "I never sent any parcel" were ending the drill, and that is fixed. The new investment call showed that "my savings are in a fixed deposit" was passing unnoticed, and that is fixed too. Run them with `tools/check_distress.py`, `tools/check_disclosure.py` and `tools/check_signs.py`.
 
 ## Try it in your browser
 
@@ -221,7 +225,7 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python backend/main.py drill --persona resistant` | A whole mock drill in the terminal, with scores |
 | `python -m pytest` | Unit tests |
 | `python backend/tools/smoke.py` | Four live API checks (uses credits) |
-| `python backend/tools/check_distress.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
+| `python backend/tools/check_distress.py`, `check_disclosure.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
 | `python backend/tools/check_clone.py` | Voice cloning end to end, with an AI voice as the relative (uses credits) |
 | `python backend/tests/browser/typed.py http://localhost:7860 en` | A whole call with typed replies, in a browser with no microphone |
 | `python backend/tests/browser/family_live.py` | A whole family call in a cloned voice, played by AI voices (uses credits) |
