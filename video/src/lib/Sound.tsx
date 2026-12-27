@@ -39,7 +39,7 @@ export function Music({ only }: { only?: number[] }) {
   const beats = BEATS.filter((b) => !only || only.includes(b.n));
   const t0 = startOf(beats[0]!.n);
   const total = beats.reduce((s, b) => s + b.sec, 0);
-  const speech = beats.flatMap((b) => b.sentences.map((s) => [startOf(b.n) - t0 + s.start - 0.15, startOf(b.n) - t0 + s.end + 0.2] as const));
+  const speech = beats.flatMap((b) => [...b.sentences.map((s) => [s.start, s.end] as const), ...(b.talk ? [b.talk] : [])].map(([a, z]) => [startOf(b.n) - t0 + a - 0.15, startOf(b.n) - t0 + z + 0.2] as const));
   const volume = (f: number) => {
     const t = f / FPS;
     let d = Infinity;

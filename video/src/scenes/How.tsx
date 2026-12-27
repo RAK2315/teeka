@@ -3,12 +3,14 @@ import { AbsoluteFill } from "remotion";
 import { CALL1 } from "../calls";
 import { ramp, Words } from "../lib/Kinetic";
 import { useSec } from "../lib/Text";
+import { Wall } from "../lib/Wall";
 import { c, display, ease, sans } from "../theme";
 
 // The four models of a call, one full screen each, on one long strip the camera slides along as the voice names them;
 // then it pulls back to show the loop. The figures are the first call's real Prism scores.
 const AT = [0, 1.7, 3.75, 6.55, 8.6]; // opening line, Saaras, 105B, Bulbul, Prism
 const BACK = 10.75;
+const MORE = [["Managed Agents", "find new scams daily"], ["Voice Agents", "talk you through it"], ["Document AI", "reads a scary letter"], ["Dictate", "takes your story"], ["Token Factory", "explains the signs"], ["Translate", "subtitles"], ["Voice cloning", "with consent"]] as const;
 const [, slip, secret] = CALL1.turns;
 
 export function How() {
@@ -19,9 +21,11 @@ export function How() {
   const scale = 1 - 0.78 * back;
   return (
     <AbsoluteFill style={{ background: c.ink, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1920 * 5, height: 1080, display: "flex", transformOrigin: "0 0", transform: `translate(${-x * (1 - back) + back * (115 - 1920 * scale)}px, ${back * 330}px) scale(${scale})` }}>
-        <Panel bg={back > 0 ? c.ink : c.paper} radius={0}>
-          <Words at={0.15} per={0.13} text="Four Sarvam models. One call." hot={["One", "call."]} hotColor={c.alarm} style={{ fontFamily: display, fontWeight: 600, fontSize: 150, color: c.ink, width: 1250, lineHeight: 1.1, opacity: 1 - back }} />
+      <Wall />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1920 * 5, height: 1080, display: "flex", transformOrigin: "0 0", transform: `translate(${-x * (1 - back) + back * (115 - 1920 * scale)}px, ${back * 235}px) scale(${scale})` }}>
+        <Panel bg="transparent" radius={0}>
+          {back === 0 && <Wall day />}
+          <Words at={0.15} per={0.13} text="Four Sarvam models. One call." hot={["One", "call."]} hotColor={c.alarm} style={{ fontFamily: display, fontWeight: 600, fontSize: 150, color: c.ink, width: 1250, lineHeight: 1.1, position: "relative", opacity: 1 - back }} />
         </Panel>
         <Panel bg="#23302b" name="Saaras" job="hears you" radius={back * 90}><Saaras s={s - AT[1]!} /></Panel>
         <Panel bg={c.alarm} name="Sarvam 105B" job="writes his next line" radius={back * 90}><Brain s={s - AT[2]!} /></Panel>
@@ -30,11 +34,20 @@ export function How() {
       </div>
       {back > 0 && (
         <AbsoluteFill style={{ opacity: ramp(s, BACK + 0.5, BACK + 0.9) }}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: 92, color: c.paper }}>Every reply, all four.</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 76, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: 92, color: c.paper }}>Every reply, all four.</div>
           <svg width={1920} height={1080} style={{ position: "absolute" }}>
-            <path d="M 1610 600 C 1610 800, 310 800, 310 610" fill="none" stroke={c.paper} strokeWidth={6} strokeDasharray="16 18" strokeDashoffset={-s * 90} strokeLinecap="round" />
-            <path d="M 288 640 L 310 606 L 332 640" fill="none" stroke={c.paper} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 1610 505 C 1610 660, 310 660, 310 515" fill="none" stroke={c.paper} strokeWidth={6} strokeDasharray="16 18" strokeDashoffset={-s * 90} strokeLinecap="round" />
+            <path d="M 288 545 L 310 511 L 332 545" fill="none" stroke={c.paper} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
+          <div style={{ position: "absolute", left: 100, right: 100, top: 700, textAlign: "center", fontFamily: sans, color: c.paper }}>
+            <div style={{ fontWeight: 600, fontSize: 40 }}>And seven more around the call</div>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18, marginTop: 28 }}>
+              {MORE.map(([name, job], i) => {
+                const e = ramp(s, BACK + 0.7 + i * 0.06, BACK + 1.05 + i * 0.06);
+                return <span key={name} style={{ opacity: e, transform: `translateY(${(1 - e) * 24}px)`, background: "rgb(244 241 234 / .13)", borderRadius: 40, padding: "12px 28px 14px", fontSize: 31 }}><b style={{ fontWeight: 600 }}>{name}</b> {job}</span>;
+              })}
+            </div>
+          </div>
         </AbsoluteFill>
       )}
     </AbsoluteFill>

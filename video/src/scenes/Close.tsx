@@ -1,6 +1,7 @@
 import { AbsoluteFill, random } from "remotion";
 import { ramp, Ripples, useJolt, Words } from "../lib/Kinetic";
 import { useSec } from "../lib/Text";
+import { Wall } from "../lib/Wall";
 import { c, display, sans } from "../theme";
 
 // Scam calls fly at a filter. Most stop; some always get through and hit the person. Then the person is protected
@@ -22,6 +23,7 @@ export function Close() {
     <AbsoluteFill style={{ background: c.paper, overflow: "hidden", color: c.ink }}>
       {s < END && (
         <AbsoluteFill style={{ opacity: out, background: c.ink, color: c.paper }}>
+          <Wall />
           <AbsoluteFill style={{ transform: jolt }}>
             {DOTS.map((d, i) => {
               const u = s - d.t;
@@ -59,11 +61,14 @@ export function Close() {
         </AbsoluteFill>
       )}
       {s >= END - 0.3 && (
-        <AbsoluteFill style={{ opacity: 1 - out, justifyContent: "center", alignItems: "center", textAlign: "center", background: c.paper }}>
+        <AbsoluteFill style={{ opacity: 1 - out, justifyContent: "center", alignItems: "center", textAlign: "center" }}>
+          <Wall day />
+          <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
           <div style={{ fontFamily: display, fontWeight: 600, fontSize: 250, letterSpacing: "-0.03em", lineHeight: 1 }}>Teeka</div>
           <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 56, marginTop: 34 }}>A fire drill for scam calls</div>
-          <div style={{ fontFamily: sans, fontSize: 44, marginTop: 70, color: c.ink2 }}>github.com/RAK2315/teeka</div>
-          <div style={{ fontFamily: sans, fontSize: 44, marginTop: 14, color: c.ink2 }}>Built with Sarvam AI</div>
+          <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 50, marginTop: 64, background: c.calm, color: c.paper, padding: "16px 44px 18px", borderRadius: 60 }}>teeka-scam-drill.vercel.app</div>
+          <div style={{ fontFamily: sans, fontSize: 40, marginTop: 34, color: c.ink2 }}>github.com/RAK2315/teeka, built with Sarvam AI</div>
+          </AbsoluteFill>
         </AbsoluteFill>
       )}
     </AbsoluteFill>

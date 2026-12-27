@@ -8,12 +8,14 @@ import { Close } from "./scenes/Close";
 import { Consent } from "./scenes/Consent";
 import { Hook } from "./scenes/Hook";
 import { How } from "./scenes/How";
+import { Mom } from "./scenes/Mom";
+import { More } from "./scenes/More";
 import { Promise as PromiseScene } from "./scenes/Promise";
 import { Held, Report } from "./scenes/Reports";
 import { c } from "./theme";
 
 // Beats follow one another with a short crossfade: the new beat fades in over the held last frame of the one before.
-const SCENES: Record<string, ComponentType> = { hook: Hook, promise: PromiseScene, consent: Consent, call1: Call1, report: Report, call2: Call2, held: Held, how: How, close: Close };
+const SCENES: Record<string, ComponentType> = { hook: Hook, promise: PromiseScene, consent: Consent, call1: Call1, report: Report, call2: Call2, held: Held, mom: Mom, more: More, how: How, close: Close };
 
 export function Main() {
   return (

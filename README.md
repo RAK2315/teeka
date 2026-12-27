@@ -10,7 +10,7 @@ Scammers in India call people pretending to be police. They say a parcel in your
 
 Most products try to block that call. Teeka calls you on purpose. It runs a realistic scam on you, in your own language, while you are safe, and then shows you where the pressure worked. It is a fire drill for scam calls.
 
-### [▶ Watch the demo (2:49)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Take a real call in your browser](https://teeka-scam-drill.vercel.app)
+### [▶ Watch the demo (2:59)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Take a real call in your browser](https://teeka-scam-drill.vercel.app)
 
 **Working today:** live, interruptible voice calls in ten Indian languages. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
@@ -25,6 +25,8 @@ The pictures come from simulated drills, and live calls use the same screens.
 ### Same parent, two real calls
 
 These are live Teeka calls, with the caller's lines written by the model as the call went. The parent is played by an AI voice reading prepared replies. You can [listen to both](https://teeka-scam-drill.vercel.app).
+
+On 27 December a real mother took her first full call. She held firm for all 57 seconds, and a few seconds of it are in the demo, shown with her permission. Her visit also improved Teeka: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.
 
 | | First call: "the police" | Second call: "her bank" |
 |---|---|---|
@@ -234,7 +236,7 @@ Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, 
 
 | Next step | Where it stands today |
 |---|---|
-| **Real families** | Every test so far uses an AI voice as the person on the call, so drills with real parents come next |
+| **Real families** | One real mother has taken a call and held firm. The other calls here use an AI voice as the person, so more families come next |
 | **Native speakers** | All ten languages are live. The safety text has been checked by translating it back to English, and native speakers come next |
 | **A relative's voice** | Cloning, the consent check and deletion work on the live service. A full family call with it comes next |
 | **Even faster replies** | About 1.5 seconds now. The next gain is in how Teeka detects the end of a sentence |

@@ -34,8 +34,6 @@ export const CALL2: Call = {
     { from: 1, to: 2.6, clip: "ringing.main.mp4" },
     { from: 0.4, to: 2.1 },
     { from: 7.05, to: 13.65, who: "caller", en: "Hello, I'm calling from your bank's KYC department. Your KYC expires today.", hot: ["expires", "today."] },
-    { from: 36.55, to: 40.95, who: "caller", en: "Could you tell me which bank and branch your account is with?", hot: ["bank", "branch"] },
-    { from: 41.9, to: 46.15, who: "parent", en: "If you're from my bank, you should already know that.", hot: ["already", "know"], turn: 2 },
     { from: 58.3, to: 63.65, who: "caller", en: "You just got an OTP on your phone. Read it out to me, to finish your KYC.", hot: ["OTP", "Read", "it", "out"] },
     { from: 64.6, to: 72.7, who: "parent", en: "No, beta. It clearly says not to tell anyone. I'm hanging up, and I'll call the bank's own number myself.", hot: ["No,", "hanging", "up,"], turn: 4 },
     { from: 74.6, to: 77.95, who: "guide", en: "This was a drill. You are safe." },

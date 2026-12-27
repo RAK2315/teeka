@@ -8,8 +8,10 @@
  {"id": "report1", "beat": "report", "text": "She got scared, so she told him everything he wanted, and now Teeka shows her exactly where it went wrong."},
  {"id": "report2", "beat": "report", "text": "The first slip was naming her bank, and right below it, Teeka gives her something better to say."},
  {"id": "retry1", "beat": "call2", "text": "So she tries again, and this time it's a call from her bank."},
- {"id": "held1", "beat": "held", "text": "She read the message, she kept the code to herself, and this time she gave nothing away."},
  {"id": "held2", "beat": "held", "text": "And if she had started reading it out, Teeka would have cut the call right there, without ever saving the number."},
+ {"id": "mom1", "beat": "mom", "text": "And here's a real mother taking her first call, and she held firm all the way through."},
+ {"id": "more1", "beat": "more", "text": "Every call she handles well earns a stamp on her vaccine card, and she can practise in ten Indian languages."},
+ {"id": "more2", "beat": "more", "text": "And if a real scammer has already reached her, there's a calm voice she can talk to."},
  {"id": "how1", "beat": "how", "text": "Behind all of this, Saaras listens to what you say, Sarvam 105B decides how the caller answers, Bulbul gives him a voice, and Prism scores each of your replies."},
  {"id": "close1", "beat": "close", "text": "There will always be a scam call that gets past the filters, so while everyone else built a filter, we built a vaccine."}
 ]

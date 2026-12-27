@@ -3,6 +3,7 @@ import { frames } from "../config";
 import { ramp, Ripples, Slam, useJolt } from "../lib/Kinetic";
 import { Phone } from "../lib/Phone";
 import { useSec } from "../lib/Text";
+import { Wall } from "../lib/Wall";
 import { c, display } from "../theme";
 
 // The real ringing screen. It shakes on each ring; the scammer's three claims hit as the voice reaches them, and the
@@ -24,7 +25,8 @@ export function Hook() {
   const x = ramp(s, 4.9, 5.7, 545, 0);
   return (
     <AbsoluteFill style={{ background: c.ink, overflow: "hidden" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(circle at 25% 45%, rgb(200 55 45 / ${heat}), transparent 65%)` }} />
+      <Wall />
+      <AbsoluteFill style={{ background: c.alarm, opacity: heat * 0.45 }} />
       <AbsoluteFill style={{ transform: jolt }}>
         <div style={{ position: "absolute", left: 230 + 200 + x, top: 430 }}>
           <Ripples times={RINGS} color={c.alarm} from={190} to={760} dur={2} width={4} />

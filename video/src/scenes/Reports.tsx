@@ -1,15 +1,13 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill } from "remotion";
 import fail from "../../public/clips/gives_in.report.json";
-import pass from "../../public/clips/holds_firm.report.json";
-import { frames } from "../config";
 import { Footage } from "../lib/Footage";
 import type { Clip } from "../lib/clip";
 import { ramp, Ripples, Slam, useJolt } from "../lib/Kinetic";
 import { useSec } from "../lib/Text";
+import { Wall } from "../lib/Wall";
 import { c, display, sans } from "../theme";
 
 const failed = fail as unknown as Clip;
-const passed = pass as unknown as Clip;
 const curveBox = { x: 230, y: 40, width: 740, height: 500 };
 
 /** The real report of the first call: the verdict, the climbing curve, then the first slip and the better reply. */
@@ -19,7 +17,7 @@ export function Report() {
   return (
     <Footage
       clip={failed}
-      end={13.6}
+      end={13.4}
       cuts={[{ at: 0, from: 0.5 }, { at: 3, from: 4.1 }, { at: 7.4, from: 9.1 }]}
       spots={[
         { t0: 0.9, t1: 2.8, box: m.verdict!.box! },
@@ -31,24 +29,14 @@ export function Report() {
   );
 }
 
-/** The second call's real report, then what happens to a number that is read out. */
-const CUT = 5.4;
+/** What happens to a number that is read out. */
 export function Held() {
-  const s = useSec();
-  return (
-    <AbsoluteFill>
-      <Footage clip={passed} end={CUT + 0.3} cuts={[{ at: 0, from: 0.5 }, { at: 2.2, from: 4.1 }]} spots={[{ t0: 0.4, t1: 2, box: passed.marks.verdict!.box! }, { t0: 3.5, t1: 5.1, box: curveBox }]} />
-      <Sequence from={frames(CUT)}><AbsoluteFill style={{ opacity: ramp(s, CUT, CUT + 0.25) }}><Cutoff /></AbsoluteFill></Sequence>
-    </AbsoluteFill>
-  );
-}
-
-function Cutoff() {
   const s = useSec();
   const at = 2.65; // "cut the call right there"
   const jolt = useJolt([at], 26, 0.45);
   return (
     <AbsoluteFill style={{ background: c.ink, color: c.paper, overflow: "hidden" }}>
+      <Wall />
       <AbsoluteFill style={{ background: c.alarm, opacity: ramp(s, at, at + 0.06) * ramp(s, at + 0.06, at + 0.7, 0.9, 0.12) }} />
       <AbsoluteFill style={{ transform: jolt, justifyContent: "center", alignItems: "center", paddingBottom: 80 }}>
         <div style={{ position: "absolute", left: 960, top: 420 }}><Ripples times={[at, at + 0.15]} color={c.paper} from={80} to={1100} dur={1.2} width={8} /></div>

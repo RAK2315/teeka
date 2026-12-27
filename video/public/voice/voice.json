@@ -54,16 +54,28 @@
   "seconds": 2.5
  },
  {
-  "id": "held1",
-  "beat": "held",
-  "text": "She read the message, she kept the code to herself, and this time she gave nothing away.",
-  "seconds": 4.313
- },
- {
   "id": "held2",
   "beat": "held",
   "text": "And if she had started reading it out, Teeka would have cut the call right there, without ever saving the number.",
   "seconds": 5.141
+ },
+ {
+  "id": "mom1",
+  "beat": "mom",
+  "text": "And here's a real mother taking her first call, and she held firm all the way through.",
+  "seconds": 4.092
+ },
+ {
+  "id": "more1",
+  "beat": "more",
+  "text": "Every call she handles well earns a stamp on her vaccine card, and she can practise in ten Indian languages.",
+  "seconds": 6.204
+ },
+ {
+  "id": "more2",
+  "beat": "more",
+  "text": "And if a real scammer has already reached her, there's a calm voice she can talk to.",
+  "seconds": 3.701
  },
  {
   "id": "how1",

@@ -6,6 +6,7 @@ import { Cursor } from "./Cursor";
 import { ramp, Slam, useJolt, Words } from "./Kinetic";
 import { Phone } from "./Phone";
 import { useSec } from "./Text";
+import { Wall } from "./Wall";
 
 const LOOK: Record<Who, { name: string; colour: string }> = {
   caller: { name: "The scammer", colour: "#ff7a6b" },
@@ -42,7 +43,7 @@ export function CallScene({ call, loud, stamp, title, zoom }: { call: Call; titl
   const k = PHONE_W / 390;
   return (
     <AbsoluteFill style={{ background: c.ink, overflow: "hidden" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(circle at 22% 50%, color-mix(in srgb, ${colour} ${Math.round(14 + level(0) * 130)}%, transparent), transparent 60%)`, opacity: 0.55 }} />
+      <Wall />
       <AbsoluteFill style={{ transform: jolt }}>
         <div style={{ position: "absolute", left: 130, top: 78, transformOrigin: "0 0", transform: `translate(${-60 * close}px, ${-66 * close}px) scale(${1 + 0.15 * close})` }}>
           <Phone width={PHONE_W} at={-1}>

@@ -15,7 +15,7 @@ export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry
       <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <h2 className="max-w-3xl text-4xl sm:text-6xl">It’s hard to remember a warning when you’re scared.</h2>
         <p className="mt-6 max-w-2xl text-xl text-quiet">So Teeka lets people practise. It places a fake scam call, with their consent, in one of ten Indian languages. Then it shows them where the pressure worked.</p>
-        <video controls preload="none" poster="/poster.jpg" className="mt-12 aspect-video w-full bg-ink" aria-label="Teeka demo video, 2 minutes 49 seconds">
+        <video controls preload="none" poster="/poster.jpg" className="mt-12 aspect-video w-full bg-ink" aria-label="Teeka demo video, 2 minutes 59 seconds">
           <source src="/teeka-demo.mp4" type="video/mp4" />
         </video>
       </section>

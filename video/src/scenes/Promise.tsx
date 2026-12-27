@@ -1,6 +1,7 @@
 import { AbsoluteFill, interpolate, random } from "remotion";
 import { ramp, Ripples, Words } from "../lib/Kinetic";
 import { Rise, useSec } from "../lib/Text";
+import { Wall } from "../lib/Wall";
 import { c, display, sans } from "../theme";
 
 // The warnings everyone forwards pile up, then fear blows them away. What is left is practice, and the name.
@@ -20,9 +21,10 @@ export function Promise() {
   const gone = ramp(s, SWAP - 0.25, SWAP, 1, 0);
   return (
     <AbsoluteFill style={{ background: c.paper, color: c.ink, overflow: "hidden" }}>
+      <Wall day />
       {s < SWAP && (
         <AbsoluteFill style={{ opacity: gone }}>
-          <AbsoluteFill style={{ background: `radial-gradient(circle, transparent 35%, rgb(200 55 45 / ${0.05 + 0.3 * beat}))`, opacity: ramp(s, BLOW, BLOW + 0.2) * ramp(s, 5.0, 5.4, 1, 0) }} />
+          <AbsoluteFill style={{ background: c.alarm, opacity: (0.04 + 0.14 * beat) * ramp(s, BLOW, BLOW + 0.2) * ramp(s, 5.0, 5.4, 1, 0) }} />
           {CARDS.map((k, i) => {
             const e = ramp(s, k.t, k.t + 0.35);
             const b = interpolate(s, [BLOW + i * 0.06, BLOW + 0.75 + i * 0.06], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x });

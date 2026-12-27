@@ -11,4 +11,7 @@
 
 Description line for the upload: "Waits are trimmed; nothing is staged."
 
-- `public/bg-dark.png`, `public/bg-light.png`: AI-generated wall backgrounds supplied by the project owner, for the next cut.
+- `public/bg-dark.png`, `public/bg-light.png`: AI-generated wall backgrounds supplied by the project owner. `wall-dark.jpg` and `wall-light.jpg` are the same pictures at the size and brightness the video uses.
+- `public/screens/*`: the live site, from `capture/screens.py`, and the helper mid-call, from `backend/tests/browser/helper_live.py`.
+- `public/clips/helper.wav`: the helper's own voice in that live Bengali call (not in git).
+- `public/clips/mom.mp4`: a real first call, hands only and without sound, shown with her permission (not in git).
