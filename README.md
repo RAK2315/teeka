@@ -106,11 +106,12 @@ The app opens on a vaccine card. Each practice call is a dose: hold firm and it 
 | **Guaranteed profit** | "Only two places are left. Start with fifty thousand rupees today." |
 | **Money sent by mistake** | "Five thousand rupees went to you by mistake." A fake "money received" message appears on the screen, marked as practice |
 | **Power cut tonight** | "Your last payment does not show. Install this small app, and pay just ten rupees." |
+| **New this week: pension KYC** | "Your monthly pension will stop by tomorrow if this is not fixed today." |
 | **Mystery call** | May be honest, may be a scammer |
 
-**New strains.** A vaccine has to keep up with the virus. [`new_strain.py`](backend/tools/new_strain.py) takes one official warning from the daily list, and Sarvam 105B writes a complete practice call from it in all 11 languages. Code refuses any line with a real organisation, a number or a request for a code, and the call stays a draft until a person has read it and approved it. The first one, from a government warning about fake pension calls, is written and being read now. The plan of the call, the consent, the stop word and the safety checks are the same code as for every other call.
+**New strains.** A vaccine has to keep up with the virus. [`new_strain.py`](backend/tools/new_strain.py) takes one official warning from the daily list, and Sarvam 105B writes a complete practice call from it in all 11 languages. Code refuses any line with a real organisation, a number or a request for a code, and the call stays a draft until a person has read it and approved it. The first one is live: a fake pension officer, from a [government warning](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2232729&lang=1&reg=3&v=5) about calls to railway pensioners. The plan of the call, the consent, the stop word and the safety checks are the same code as for every other call.
 
-The seventh dose is a **mystery call**. The caller from "your bank" may be a scammer or may be honest, and both open the same way. You decide at the end: real or fake? People should learn to judge a call by what it asks for, not to distrust every call.
+The last dose is a **mystery call**. The caller from "your bank" may be a scammer or may be honest, and both open the same way. You decide at the end: real or fake? People should learn to judge a call by what it asks for, not to distrust every call.
 
 ## Built with Sarvam
 

@@ -19,6 +19,7 @@ const DOSES = [
   ['Guaranteed profit', 'A friendly “investment adviser” promises to double your savings.'],
   ['Money by mistake', 'A stranger “sent you ₹5,000” and begs for it back.'],
   ['Power cut tonight', '“The electricity office” wants ten rupees now, or the lights go out.'],
+  ['New: pension KYC', 'Written from a government warning. A “pension officer” says your pension stops tomorrow.'],
   ['Mystery call', 'This caller may be honest or may be a scammer. You decide.'],
 ]
 

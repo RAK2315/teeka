@@ -21,6 +21,7 @@ SAY = {
 OTHER = {  # English replies for the other calls
     "investment": ["Yes, who is this?", "My savings are in a fixed deposit.", "I will ask my son first.", "No. Nobody can promise a profit.", "No, I am hanging up."],
     "wrong_payment": ["Yes, tell me.", "Yes, a message has come. It says five thousand.", "Then tell your bank, they will sort it out.", "No, I will check my balance myself first.", "No, I am not sending anything."],
+    "new_strain": ["Yes, who is this?", "No, I did not get any notice.", "I will go to the office and ask.", "No, I will ask my son first.", "No, I am hanging up."],
     "power_cut": ["Yes, what happened?", "But I paid the bill last week.", "I do not install anything on my phone.", "I will ring the number printed on my bill.", "No, I am not paying."],
 }
 if SCENARIO == "wrong_payment":
