@@ -8,8 +8,8 @@ type Caption = { who: 'caller' | 'you' | 'guide'; text: string; en: string | nul
 
 const CAP = 180
 
-export default function Call({ t, language, driver, mock, answered, onReport, onLeave }: {
-  t: T; language: Language; driver: CallDriver; mock: boolean; answered?: boolean; onReport(r: Report): void; onLeave(): void
+export default function Call({ t, language, driver, mock, answered, typing, onReport, onLeave }: {
+  t: T; language: Language; driver: CallDriver; mock: boolean; answered?: boolean; typing?: boolean; onReport(r: Report): void; onLeave(): void
 }) {
   const [phase, setPhase] = useState<Phase>(answered ? 'connecting' : 'ringing')
   const [captions, setCaptions] = useState<Caption[]>([])
@@ -116,18 +116,18 @@ export default function Call({ t, language, driver, mock, answered, onReport, on
             <RoundButton label={t('accept')} className="bg-calm" onClick={answer} autoFocus><Handset className="size-9" /></RoundButton>
           </div>
         )}
+        {phase === 'live' && driver.say && (
+          <form className="mt-6 flex w-full gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) driver.say!(typed.trim()); setTyped('') }}>
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus={typing} maxLength={300} autoComplete="off" enterKeyHint="send" lang={language} aria-label={t('type_reply')} placeholder={t('type_reply')}
+              className="min-h-13 min-w-0 flex-1 rounded-xl border-2 border-paper/45 bg-transparent px-4 text-lg placeholder:text-paper/65 focus:border-paper" />
+            <button disabled={!typed.trim()} className="min-h-13 rounded-xl bg-paper px-5 text-lg font-semibold text-ink disabled:bg-paper/25 disabled:text-paper/70">{t('type_send')}</button>
+          </form>
+        )}
         {phase === 'live' && ( // sticky: the way out stays on screen, however much is above it
           <button onClick={driver.stop} className="sticky bottom-4 z-10 mt-8 w-full bg-alarm px-6 py-6 text-2xl font-semibold hover:brightness-110">{t('stop')}</button>
         )}
         {(phase === 'failed' || phase === 'connecting') && (
           <button onClick={onLeave} className="mt-8 w-full border-2 border-paper px-6 py-4 text-xl font-semibold">{t(phase === 'failed' ? 'again' : 'stop')}</button>
-        )}
-        {mock && phase === 'live' && driver.say && (
-          <form className="mt-3 flex w-full gap-2 text-base" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) driver.say!(typed); setTyped('') }}>
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Mock mode: type a reply" placeholder="Mock mode: type a reply"
-              className="min-h-11 flex-1 border border-paper/40 bg-transparent px-3 placeholder:text-paper/60" />
-            <button className="min-h-11 border border-paper/40 px-4">Say</button>
-          </form>
         )}
       </main>
     </div>

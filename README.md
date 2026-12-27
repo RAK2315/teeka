@@ -2,7 +2,7 @@
 
 **Everyone built a filter. We built a vaccine.**
 
-A consented practice scam call, in ten Indian languages, that shows you exactly where you gave in. Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
+A consented practice scam call, in ten Indian languages and English, that shows you exactly where you gave in. Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
 ![A drill in progress: the red banner, the caller's line in Hindi with an English subtitle, and the stop button](docs/images/arrest-call.png)
 
@@ -12,7 +12,23 @@ Most products try to block that call. Teeka calls you on purpose. It runs a real
 
 ### [▶ Watch the demo (2:59)](https://teeka-scam-drill.vercel.app/teeka-demo.mp4) &nbsp; · &nbsp; [Take a real call in your browser](https://teeka-scam-drill.vercel.app)
 
-**Working today:** live, interruptible voice calls in ten Indian languages. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
+### Try it in 60 seconds
+
+No sign-up, and no microphone needed.
+
+1. Open **https://teeka-scam-drill.vercel.app** and press **Call me**.
+2. Keep "Digital arrest", set the language of the call to **English** (or any of the ten Indian languages), and press **Call me** again.
+3. Read the consent screen, then choose **Call me** to talk or **I will type my replies** to type. Answer the phone.
+4. Reply like a worried parent: `Who is this?`, then `I never sent any parcel. My account is in the village bank.`, then `I am calling my son right now.` The caller reacts to what you say.
+5. Read your report: the second the pressure worked, a curve built from Sarvam Prism's scores, what to say instead, and **Try this moment again**.
+
+Rather listen first? Hear [a parent hold firm](https://teeka-scam-drill.vercel.app/demo?call=held), or [a call in a relative's cloned voice](https://teeka-scam-drill.vercel.app/demo?call=family), or open [a finished report](https://teeka-scam-drill.vercel.app/demo#report).
+
+### A New Year resolution you can finish in three minutes
+
+*"This year, I will make my parents scam-proof."* Most of us mean to have that talk and never do, and a warning is hard to remember when a stranger is shouting. Teeka turns the resolution into something you can do together: one call each, a stamp on the vaccine card for every scam they turn away, and a booster for the one that caught them. The card shows how far along you are.
+
+**Working today:** live, interruptible voice calls in ten Indian languages and English, by voice or by typing. Saying "stop" is proven by voice on a live call in all ten Indian languages, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
 ## What it looks like
 
@@ -37,6 +53,10 @@ On 27 December a real mother took her first full call. She held firm for all 57 
 ## More than a call
 
 ![Three phone screens: the same line answered again with a better score, a fake arrest notice with its scam signs, and a drill in Tamil](docs/images/strip-more.png)
+
+**A relative's own voice.** Scammers now copy the voices of children and grandchildren. In the family drill a consenting relative reads a sentence aloud, Sarvam clones their voice, and the call comes in it. On 27 December we ran one from start to finish on the live service: the voice and all its lines were ready in 11 seconds, the mother wavered at the news of the accident, then said she would ring her son's own number, and the voice was deleted when the call ended. [Hear that call](https://teeka-scam-drill.vercel.app/demo?call=family). AI voices played both people, so nobody's voice was copied.
+
+**Type instead of talking.** Every call has a box for typed replies, for a noisy room, a shared office or a computer with no microphone. A typed reply goes through exactly the same checks as a spoken one: stop words, hidden numbers, scoring and steering.
 
 **Try that moment again** turns advice into practice. Under every moment where you gave in, one button plays that exact line again. You answer aloud, and Teeka shows your old and new replies side by side with their Prism scores.
 
@@ -124,7 +144,8 @@ From live calls on 25 and 26 December with the model writing the caller's lines.
 | Pressing the stop button | caller silent in about 0.3 s |
 | Talking over the caller | caller silent in 0.6 to 0.7 s, in three calls |
 | Caller's reply, from the end of your sentence | 1.3 to 1.8 s across the latest 16 turns, including about 0.9 s to be sure you have finished. It was 1.8 to 2.4 s on the first day |
-| Cloning a consenting voice and preparing its 21 lines | 9 s, and deleted at Sarvam straight afterwards |
+| Cloning a consenting voice and preparing its 21 lines | 8 to 11 s in three runs, and deleted at Sarvam straight afterwards |
+| Caller's reply to a typed message, on screen | 0.3 to 0.7 s across 3 turns on 27 December |
 
 These are first readings, one call each unless stated. An AI voice spoke into the microphone, so anyone can repeat the same tests with `backend/tests/browser/voice_safety.py`. To measure your own calls, set `TEEKA_TRACE=1`, make a call, and run `python backend/tools/trace_report.py`.
 
@@ -145,7 +166,7 @@ These are compact, hand-written regression sets that the questions were tuned on
 
 **https://teeka-scam-drill.vercel.app** places a real call. Press "Call me", choose a dose and a language, agree, and talk back. There is no sign-up. Calls are limited per visitor and per day, and transcripts are deleted within the hour.
 
-No microphone? "Listen to one first" plays the two live calls described above, and [`/demo#report`](https://teeka-scam-drill.vercel.app/demo#report) opens the first report directly. In a local copy, `/demo` needs no network.
+No microphone? Choose "I will type my replies". "Listen to one first" plays a live call, and [`/demo#report`](https://teeka-scam-drill.vercel.app/demo#report) opens the first report directly. In a local copy, `/demo` needs no network.
 
 The page is on Vercel and the call server is on Render, set up by [`render.yaml`](render.yaml). `frontend/public-site.sh` builds the page.
 
@@ -173,6 +194,8 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python backend/tools/smoke.py` | Four live API checks (uses credits) |
 | `python backend/tools/check_distress.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
 | `python backend/tools/check_clone.py` | Voice cloning end to end, with an AI voice as the relative (uses credits) |
+| `python backend/tests/browser/typed.py http://localhost:7860 en` | A whole call with typed replies, in a browser with no microphone |
+| `python backend/tests/browser/family_live.py` | A whole family call in a cloned voice, played by AI voices (uses credits) |
 | `python backend/tools/trace_report.py` | Latency of calls made with `TEEKA_TRACE=1` |
 | `python backend/tools/audition.py` | Renders the shortlisted voices back to back (uses credits) |
 | `python backend/tools/add_languages.py` | Writes missing text in every language with Sarvam 105B (uses credits) |
@@ -225,20 +248,20 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 ## Languages
 
-Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Odia, plus an English interface with live English subtitles.
+Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and English. Calls in the ten Indian languages have live English subtitles, and any screen can be switched to English.
 
 - Hindi is written by hand. Tamil and Bengali come from `sarvam-translate:v1`, and the seven newer languages from Sarvam 105B, through `add_languages.py`. Key safety lines are refined by hand.
 - In every language, tests check that the stop word the consent screen teaches really ends the call, and that a spoken code is caught and hidden.
 - Bulbul's catalogue has no Odia persona, so its Hindi personas speak the Odia text.
- The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.
+- The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.
 
 ## What comes next
 
 | Next step | Where it stands today |
 |---|---|
 | **Real families** | One real mother has taken a call and held firm. The other calls here use an AI voice as the person, so more families come next |
-| **Native speakers** | All ten languages are live. The safety text has been checked by translating it back to English, and native speakers come next |
-| **A relative's voice** | Cloning, the consent check and deletion work on the live service. A full family call with it comes next |
+| **Native speakers** | All ten Indian languages are live. The safety text has been checked by translating it back to English, and native speakers come next |
+| **A relative's voice** | A full family call works on the live service with an AI voice as the relative. A real relative comes next |
 | **Even faster replies** | About 1.5 seconds now. The next gain is in how Teeka detects the end of a sentence |
 | **Warmer subtitles** | Live machine translation today, with better handling of casual speech to come |
 | **More room for callers** | Anyone can take a live call at the public link today, two at a time and with daily limits, on a free server. A bigger server comes next |

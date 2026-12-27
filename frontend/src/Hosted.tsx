@@ -1,20 +1,31 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { T } from './i18n'
+import Now from './Now'
+import Stamp from './Stamp'
+import type { Scenario } from './types'
 
 /** Front page of the public copy. Built with VITE_HOSTED=1, and VITE_API pointing at the hosted server.
  * The two curves and the notice result are real Teeka output, copied from public/replay and a live check. */
-type Play = (name: 'golden' | 'held', report: boolean) => void
+type Play = (name: 'golden' | 'held' | 'family', report: boolean) => void
 const GAVE_IN = [2.68, 1.56, 3.61, 3.67, 3.72]
 const HELD = [2.73, 1.38, 0.69, 0.16, 0.16]
 const REPO = 'https://github.com/RAK2315/teeka'
 
-export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry(): void; onCheck(): void }) {
+const DOSES = [
+  ['Digital arrest', 'A “police officer” says drugs were found in your parcel.'],
+  ['Bank KYC', '“Your bank” wants the code that just arrived on your phone.'],
+  ['Family emergency', 'Someone who sounds like your own needs money at once.'],
+  ['Mystery call', 'This caller may be honest or may be a scammer. You decide.'],
+]
+
+export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }: { t: T; onPlay: Play; onTry(): void; onCheck(): void; onHelp?(): void; onPractise(s: Scenario): void }) {
   return (
     <main lang="en" className="overflow-x-clip">
       <Hero onPlay={onPlay} onTry={onTry} />
 
       <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <h2 className="max-w-3xl text-4xl sm:text-6xl">It’s hard to remember a warning when you’re scared.</h2>
-        <p className="mt-6 max-w-2xl text-xl text-quiet">So Teeka lets people practise. It places a fake scam call, with their consent, in one of ten Indian languages. Then it shows them where the pressure worked.</p>
+        <p className="mt-6 max-w-2xl text-xl text-quiet">So Teeka lets people practise. It places a fake scam call, with their consent, in English or any of ten Indian languages. Then it shows them where the pressure worked.</p>
         <video controls preload="none" poster="/poster.jpg" className="mt-12 aspect-video w-full bg-ink" aria-label="Teeka demo video, 2 minutes 59 seconds">
           <source src="/teeka-demo.mp4" type="video/mp4" />
         </video>
@@ -35,7 +46,50 @@ export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry
         </div>
       </section>
 
+      <section className="bg-dose">
+        <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-10 px-6 py-20 md:grid-cols-[1.2fr_1fr] sm:py-28">
+          <div>
+            <h2 className="text-4xl sm:text-6xl">The hardest voice to refuse is one you love.</h2>
+            <p className="mt-6 max-w-xl text-xl">Scammers now copy the voices of relatives. With a relative’s spoken consent, Teeka can practise that call too, in their own voice.</p>
+            <button onClick={() => onPlay('family', false)} className="mt-8 min-h-14 rounded-full bg-ink px-7 text-lg font-semibold text-paper hover:bg-ink/85">Hear that call</button>
+            <button onClick={() => onPlay('family', true)} className="ml-6 min-h-14 text-lg font-semibold underline underline-offset-4">See the report</button>
+            <p className="mt-5 max-w-xl text-base text-quiet">A real Teeka call. AI voices play both the son and his mother, so nobody’s voice was copied.</p>
+          </div>
+          <ol className="border-t-2 border-ink">
+            {[
+              ['They read a sentence aloud', 'It has two random words in it, so an old recording cannot pass. There is no file upload.'],
+              ['The voice is ready in seconds', 'Every line of the call is spoken in it before the phone rings.'],
+              ['It is deleted when the call ends', 'And it only works on your own computer, never on this public page.'],
+            ].map(([a, b]) => <li key={a} className="border-b border-ink/25 py-5"><p className="font-head text-2xl font-semibold">{a}</p><p className="mt-1 text-lg">{b}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28" aria-labelledby="doses">
+        <h2 id="doses" className="text-4xl sm:text-6xl">Every call is a dose.</h2>
+        <p className="mt-6 max-w-2xl text-xl text-quiet">Hold firm and your vaccine card gets a stamp. Give in and a booster is due, with the exact moment to practise again.</p>
+        <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {DOSES.map(([a, b], i) => <li key={a}>
+            <Stamp dose={i === 0 ? 'held' : i === 1 ? 'booster' : undefined} n={i + 1} className="size-24" />
+            <p className="mt-4 font-head text-2xl font-semibold">{a}</p>
+            <p className="mt-1 text-lg">{b}</p>
+          </li>)}
+        </ul>
+        <p className="mt-14 max-w-3xl border-l-4 border-calm pl-5 text-xl"><strong className="font-semibold">On 27 December a real mother took her first full call.</strong> She held firm for all 57 seconds. A few seconds of it are in the video above, with her permission.</p>
+        <button onClick={onTry} className="mt-8 min-h-14 rounded-full bg-calm px-7 text-lg font-semibold text-paper hover:brightness-115">Open your card</button>
+      </section>
+
       <Notice onCheck={onCheck} />
+
+      <div className="mx-auto grid max-w-6xl items-start gap-x-16 px-6 pb-20 md:grid-cols-[1.3fr_1fr] sm:pb-28">
+        <Now t={t} language="en-IN" english onPractise={onPractise} />
+        <section className="on-dark mt-12 rounded-2xl bg-calm px-7 py-9 text-paper">
+          <h2 className="text-3xl">Just had a call like that?</h2>
+          <p className="mt-4 text-lg">Talk it through with a calm AI helper, aloud, in your own language. It asks one question at a time and tells you what to do next.</p>
+          <p className="mt-4 text-lg">If money has gone or you shared a code, it sends you to 1930 and your bank first.</p>
+          {onHelp && <button onClick={onHelp} className="mt-7 min-h-14 rounded-full bg-paper px-7 text-lg font-semibold text-ink hover:brightness-95">Talk to the helper</button>}
+        </section>
+      </div>
 
       <section className="bg-alarm text-paper">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -63,6 +117,8 @@ export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry
             ['Document AI', 'reads a photo of a suspicious letter'],
             ['Dictate', 'turns your spoken account of a call into clear text'],
             ['Token Factory', 'explains the warning signs in plain words, with Gemma 4'],
+            ['Voice Agents', 'runs the calm helper you can talk to after a frightening call'],
+            ['Managed Agents', 'searches official sites once a day for scams going round now'],
             ['Voice cloning', 'lets a relative lend their voice, after reading their consent aloud'],
           ].map(([a, b]) => <li key={a} className="grid gap-x-8 border-b border-rule py-5 sm:grid-cols-[17rem_1fr]"><span className="font-head text-2xl font-semibold">{a}</span><span className="text-xl">{b}</span></li>)}
         </ul>
@@ -72,7 +128,7 @@ export default function Hosted({ onPlay, onTry, onCheck }: { onPlay: Play; onTry
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 sm:py-28">
           <div>
             <h2 className="text-4xl sm:text-5xl">Your turn</h2>
-            <p className="mt-5 text-xl text-paper/85">Pick a call, answer it and talk back. Your transcript is deleted within the hour, or as soon as you say so.</p>
+            <p className="mt-5 text-xl text-paper/85">Pick a call, answer it and talk back. No microphone? Type your replies. Your transcript is deleted within the hour, or as soon as you say so.</p>
             <button onClick={onTry} className="mt-8 min-h-16 rounded-full bg-[#7fd0a3] px-8 text-xl font-semibold text-ink hover:bg-paper">Take a real drill</button>
             <p className="mt-6"><a href={`${REPO}#set-up`} className="underline underline-offset-4">Or run it on your own computer</a></p>
           </div>
@@ -107,7 +163,7 @@ function Hero({ onPlay, onTry }: { onPlay: Play; onTry(): void }) {
             </button>
             <button onClick={() => onPlay('golden', false)} className="min-h-14 rounded-full border-2 border-paper/60 px-6 text-lg font-semibold hover:bg-paper hover:text-ink">Listen to one first</button>
           </div>
-          <p className="mt-5 text-base text-paper/80">Free, in 10 Indian languages. No sign-up. It is a fake call, and you can stop it any time.</p>
+          <p className="mt-5 text-base text-paper/80">Free, in English and 10 Indian languages. No sign-up, and you can type if you have no microphone. It is a fake call, and you can stop it any time.</p>
           <div>
           </div>
         </div>

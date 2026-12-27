@@ -39,6 +39,7 @@ def build(drill, *, clips: dict[str, bytes] | None = None, persona: str = "waver
         api_key=config.api_key(),
         endpointing="vad",
         sample_rate=16000,
+        keepalive_timeout=4, keepalive_interval=2,  # somebody who types sends no sound at all
         settings=SarvamRealtimeSTTService.Settings(
             model="saaras:v4", mode="transcribe", stream_type="fast",
             language="or-IN" if language == "od-IN" else language,  # the realtime endpoint alone spells Odia this way

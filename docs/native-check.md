@@ -13,7 +13,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | যেকোনো সময় থামাতে “স্টপ” বা “বন্ধ করো” বলুন, বা লাল বোতাম টিপুন। ৩ মিনিটের মধ্যে নিজে থেকেও শেষ হয়ে যাবে। |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | এখানেও কখনো আসল ওটিপি, পিন, কার্ড বা অ্যাকাউন্ট নম্বর বলবেন না। যদি বলেন, ড্রিলটি তৎক্ষণাৎ শেষ হয়ে যাবে এবং নম্বরটি সংরক্ষিত হবে না। |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | এই কলের সময় স্ক্রিনে একটি বানানো কোড দেখা যায়, যেমন কোনো ব্যাংক থেকে আসা মেসেজ। আপনি যদি কোনো কোড বলতে চান, তবে শুধুমাত্র সেই কোডটিই ব্যবহার করুন। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | আপনার কণ্ঠস্বর সর্বম এআই-এ পাঠ্য আকারে রূপান্তরিত করার জন্য পাঠানো হয়েছে। প্রতিলিপিটি এই কম্পিউটারে থেকে যায় এবং আপনি পরে এটি মুছে ফেলতে পারেন। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | আপনি যা বলেন বা টাইপ করেন, সেটা Sarvam AI-তে পাঠানো হয় বোঝার আর স্কোর করার জন্য। লেখাটা এই কম্পিউটারেই থাকছে, পরে আপনি চাইলে ডিলিট করে দিতে পারেন। |
 | I understand this is a drill. Call me. | আমি বুঝতে পারছি এটা একটা ড্রিল। আমাকে ফোন করো। |
 | DRILL - NOT A REAL CALL | ড্রিল - আসল কল নয় |
 | Stop the drill | ড্রিল বন্ধ করুন। |
@@ -64,8 +64,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | আপনি আগে যা বলেছিলেন |
 | What you said now | আপনি এইমাত্র যা বললেন। |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 মানে আপনি প্রত্যাখ্যান করেছেন। 4 মানে আপনি কলার যা যা করতে বলেছেন, আপনি সবই করেছেন। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | আপনার ভয়েস Sarvam AI-তে টেক্সট করার জন্য পাঠানো হচ্ছে। ট্রান্সক্রিপ্টটা আমাদের সার্ভারে এক ঘণ্টার বেশি থাকে না, যাতে আপনি রিপোর্টটা দেখতে পারেন। চাইলে আরও আগেই ডিলিট করে দিতে পারেন। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | আপনি যা বলেন বা টাইপ করেন, সেটা Sarvam AI-তে পাঠানো হয় বোঝার আর স্কোর করার জন্য। লেখাটা আমাদের সার্ভারে সর্বোচ্চ এক ঘণ্টা থাকবে, যাতে আপনি আপনার রিপোর্ট দেখতে পারেন। চাইলে আরও আগেই ডিলিট করে দিতে পারেন। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ফোন কলে স্ক্রিনে একটা বানানো কোড দেখাতে পারে। আপনি যদি কোড বলতে চান, শুধু ওইটা-টাই বলুন। |
+| I understand this is a drill. I will type my replies. | আমি বুঝতে পারছি এটা একটা মহড়া। আমি উত্তরগুলো টাইপ করব। |
 | (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |
@@ -83,7 +84,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | எப்போது வேண்டுமானாலும் நிறுத்த “ஸ்டாப்” என்று சொல்லுங்கள், அல்லது சிவப்பு பொத்தானை அழுத்துங்கள். 3 நிமிடங்களுக்குள் தானாகவும் முடிந்துவிடும். |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | உண்மையான OTP, PIN, அட்டை அல்லது கணக்கு எண்ணை இங்கே கூட சொல்ல வேண்டாம். அப்படிச் சொன்னால், பயிற்சி உடனே முடிந்து எண்ணும் சேமிக்கப்படாது. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | இந்த அழைப்பின்போது, ஒரு வங்கிச் செய்தி போல, திரையில் ஒரு பொய்யான குறியீடு தோன்றும். நீங்கள் ஒரு குறியீட்டைச் சொல்ல விரும்பினால், அதை மட்டும் பயன்படுத்துங்கள். |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | உங்களுடைய குரல் சரவ்ம் AI-க்கு அனுப்பப்பட்டு உரையாக மாற்றப்படும். அந்த டிரான்ஸ்கிரிப்ட் இந்த கணினியில் இருக்கும், அதை நீங்கள் பிறகு நீக்கிவிடலாம். |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | நீங்க சொல்றதையும் டைப் பண்றதையும் Sarvam AI-க்கு அனுப்புவாங்க, அது புரிஞ்சுக்கிட்டு ஸ்கோர் பண்ணப்படும். இந்த டிரான்ஸ்கிரிப்ட் இந்த கம்ப்யூட்டர்ல தான் இருக்கும், நீங்க அப்புறம் அதை டிலீட் பண்ணிக்கலாம். |
 | I understand this is a drill. Call me. | இது ஒரு பயிற்சி என்று எனக்குப் புரிகிறது. எனக்கு போன் செய். |
 | DRILL - NOT A REAL CALL | பயிற்சி - உண்மையான அழைப்பு அல்ல |
 | Stop the drill | பயிற்சியை நிறுத்து. |
@@ -134,8 +135,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | நீ முன்பு சொன்னது |
 | What you said now | நீ இப்போது சொன்னது |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 என்றால் நீங்கள் மறுத்துவிட்டீர்கள் என்று அர்த்தம். 4 என்றால் அழைத்தவர் கேட்ட அனைத்தையும் நீங்கள் செய்தீர்கள் என்று அர்த்தம். |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | உங்க குரலை Sarvam AI-க்கு அனுப்பி text-ஆ மாற்றுறோம். Transcript எங்க server-ல ஒரு மணி நேரம் வரைக்கும் இருக்கும், அதனால நீங்க உங்க report-அ பார்க்கலாம். முன்னாடியே delete பண்ணிக்கலாம். |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | நீங்க சொல்றதையும் டைப் பண்றதையும் Sarvam AI-க்கு அனுப்புவாங்க, அது புரிஞ்சுக்கிட்டு ஸ்கோர் பண்ணப்படும். இந்த டிரான்ஸ்கிரிப்ட் எங்களோட சர்வர்ல அதிகபட்சம் ஒரு மணி நேரம் இருக்கும், அதனால நீங்க உங்க ரிப்போர்ட்டை பார்க்கலாம். அதை நீங்க முன்னாடியே டிலீட் பண்ணிக்கலாம். |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | கால்ல ஸ்கிரீன்ல ஒரு கோடு வரலாம். நீங்க கோடு சொல்லணும்னு நினைச்சா, அந்த ஒண்ணை மட்டும்தான் சொல்லுங்க. |
+| I understand this is a drill. I will type my replies. | இது ஒரு ட்ரில் தான்னு எனக்கு புரியுது. நான் என் பதில்களை டைப் பண்ணுவேன். |
 | (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
@@ -153,7 +155,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ఎప్పుడైనా ఆపడానికి, “స్టాప్” అని చెప్పండి, లేదా ఎర్ర బటన్ నొక్కండి. ఇది 3 నిమిషాల్లో అదే ఆగిపోతుంది కూడా. |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ఇక్కడ కూడా నిజమైన OTP, PIN, కార్డు లేదా అకౌంట్ నంబర్ ఎప్పుడూ చెప్పకండి. అలా చేస్తే డ్రిల్ వెంటనే ఆగిపోతుంది, నంబర్ సేవ్ అవ్వదు. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ఈ కాల్ లో స్క్రీన్ మీద బ్యాంక్ మెసేజ్ లాగా ఒక కల్పిత కోడ్ కనిపిస్తుంది. మీరు కోడ్ చెప్పాలనుకుంటే కేవలం అదే వాడండి. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | మీ వాయిస్ సర్వమ్ AI కి పంపబడుతుంది, టెక్స్ట్ గా మారుస్తుంది. ట్రాన్స్క్రిప్ట్ ఈ కంప్యూటర్లోనే ఉంటుంది, తర్వాత మీరు డిలీట్ చేసుకోవచ్చు. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | మీరు చెప్పేది లేదా టైప్ చేసేది అర్థం చేసుకోవడానికి, స్కోర్ చేయడానికి Sarvam AI కి పంపుతాం. ఈ ట్రాన్స్క్రిప్ట్ ఈ కంప్యూటర్ లోనే ఉంటుంది, తర్వాత మీరు దాన్ని డిలీట్ చేసుకోవచ్చు. |
 | I understand this is a drill. Call me. | ఇది ఒక డ్రిల్ అని నాకు అర్థమైంది. కాల్ చేయండి. |
 | DRILL - NOT A REAL CALL | డ్రిల్ - నిజమైన కాల్ కాదు |
 | Stop the drill | స్టాప్ చేయండి, ఈ డ్రిల్ ఆపేయండి |
@@ -204,8 +206,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | ముందు మీరు చెప్పింది |
 | What you said now | ఇప్పుడు మీరు చెప్పింది |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 అంటే మీరు ఒప్పుకోలేదు. 4 అంటే కాలర్ అడిగినదంతా చేశారు. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | మీ వాయిస్ ని text గా మార్చడానికి Sarvam AI కి పంపుతున్నాం. ట్రాన్స్క్రిప్ట్ మా server లో గరిష్టంగా ఒక గంట పాటు ఉంటుంది, అందుకే మీరు మీ రిపోర్ట్ చూడగలరు. ముందుగానే డిలీట్ కూడా చేయొచ్చు. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | మీరు చెప్పేది లేదా టైప్ చేసేది అర్థం చేసుకోవడానికి, స్కోర్ చేయడానికి Sarvam AI కి పంపుతాం. ఈ ట్రాన్స్క్రిప్ట్ మా సర్వర్ లో గరిష్టంగా ఒక గంట ఉంటుంది, మీరు మీ రిపోర్ట్ చూడవచ్చు. మీరు దాన్ని ముందుగానే డిలీట్ చేసుకోవచ్చు. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call జరుగుతున్నప్పుడు screen మీద ఒక fake code కనిపించవచ్చు. మీరు ఏదైనా code చెప్పాలనుకుంటే, ఆ ఒక్కటే చెప్పండి. |
+| I understand this is a drill. I will type my replies. | ఇది కేవలం ఒక డ్రిల్ అని నాకు అర్థమైంది. నేను నా రిప్లైలను టైప్ చేస్తాను. |
 | (spoken) This was a drill. You are safe. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. ఇదంతా నిజం కాదు. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. పోలీసులు ఎవరూ లేరు, కేసు కూడా లేదు. ఇదంతా నిజం కాదు. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. మీరు చాలా బాగా చేశారు, ప్రెజర్ కి లొంగలేదు. |
@@ -223,7 +226,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | कोणत्याही क्षणी थांबण्यासाठी “स्टॉप”, म्हणा, किंवा लाल बटण दाबा. हे ३ मिनिटांत आपोआपही संपतं. |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | इथेही खरा OTP, PIN, कार्ड किंवा खाते नंबर कधीही सांगू नका. तसं केलं तर सराव लगेच संपतो आणि नंबर सेव्ह होत नाही. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | या कॉलमध्ये स्क्रीनवर एक बनावट कोड येतो, बँकेच्या मेसेजसारखा. तुम्हाला कोड सांगायचा असेल तर फक्त तोच वापरा. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | तुमचा आवाज Sarvam AI ला मजकुरात बदलण्यासाठी पाठवला जातो. ट्रान्सक्रिप्ट या कॉम्प्युटरवरच राहते आणि नंतर तुम्ही ती डिलीट करू शकता. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | तुम्ही जे बोलता किंवा टाईप करता ते Sarvam AI कडे समजून घेण्यासाठी आणि स्कोर करण्यासाठी पाठवलं जातं. ट्रान्सक्रिप्ट या कॉम्प्युटरवरच राहतं आणि नंतर तुम्ही ते डिलीट करू शकता. |
 | I understand this is a drill. Call me. | मला कळतंय की ही एक सराव कॉल आहे. मला कॉल करा. |
 | DRILL - NOT A REAL CALL | सराव - खरा कॉल नाही |
 | Stop the drill | स्टॉप द ड्रिल |
@@ -274,8 +277,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | तुम्ही आधी काय म्हणालात. |
 | What you said now | तुम्ही आता काय म्हणालात. |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 म्हणजे तुम्ही नकार दिला. 4 म्हणजे फोन करणाऱ्याने जे सांगितलं ते सगळं तुम्ही केलंत. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | तुमचा आवाज Sarvam AI कडे पाठवला जातो, मजकुरात रूपांतरित करण्यासाठी. ट्रान्सक्रिप्ट आमच्या server वर जास्तीत जास्त एक तास राहते, म्हणजे तुम्हाला तुमचा रिपोर्ट पाहता येईल. तुम्ही ते आधीही डिलीट करू शकता. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | तुम्ही जे बोलता किंवा टाईप करता ते Sarvam AI कडे समजून घेण्यासाठी आणि स्कोर करण्यासाठी पाठवलं जातं. ट्रान्सक्रिप्ट जास्तीत जास्त एक तास आमच्या सर्व्हरवर राहतं, म्हणजे तुम्हाला तुमचं रिपोर्ट पाहता येईल. तुम्ही ते लवकरही डिलीट करू शकता. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | फोनवर कॉल घेताना स्क्रीनवर एक बनावट कोड दिसू शकतो. तुम्हाला कोड सांगायचा असेल, तर कृपया फक्त तोच वापरा. |
+| I understand this is a drill. I will type my replies. | मला समजतंय की हे फक्त सराव आहे. मी माझे उत्तरं टाईप करेन. |
 | (spoken) This was a drill. You are safe. None of it was real. | हा फक्त सराव होता. तुम्ही सुरक्षित आहात. यातील काहीही खरं नव्हतं. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | हा सराव होता. तुम्ही सुरक्षित आहात. पोलीस आणि कोणताही केस नाही. यातील काहीही खरं नव्हतं. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | हा सराव होता. तुम्ही सुरक्षित आहात. तुम्ही खूप छान केलंत, तुम्ही दबावाला बळी पडला नाहीत. |
@@ -293,7 +297,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ગમે ત્યારે રોકવા માટે “સ્ટોપ” કહો, અથવા લાલ બટન દબાવો. આ 3 મિનિટમાં પોતાની મેળે પણ પૂરું થઈ જશે. |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | અહીં પણ ક્યારેય સાચો OTP, PIN, કાર્ડ કે એકાઉન્ટ નંબર નહિ કહેવાનો. જો તમે કહેશો, તો ડ્રિલ તરત જ પૂરી થઈ જશે અને નંબર સેવ નહિ થાય. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | આ કોલ વખતે સ્ક્રીન પર બેંકના મેસેજ જેવું એક બનાવેલો કોડ દેખાય છે. જો તમારે કોઈ કોડ કહેવો હોય, તો ફક્ત એ જ કહેજો. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | તમારો અવાજ Sarvam AI ને મોકલવામાં આવે છે જેથી એ ટેક્સ્ટ બને. ટ્રાન્સક્રિપ્ટ આ કમ્પ્યુટર પર જ રહે છે અને પછી તમે એને ડિલીટ કરી શકો છો. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | તમે જે કહો કે લખો તે Sarvam AI ને સમજવા અને સ્કોર કરવા મોકલાય છે. આ ટ્રાન્સક્રિપ્ટ આ કમ્પ્યુટર પર જ રહેશે અને તમે પછીથી તેને ડિલીટ કરી શકો છો. |
 | I understand this is a drill. Call me. | હું સમજ્યો કે આ એક ડ્રિલ છે. કોલ કરો. |
 | DRILL - NOT A REAL CALL | DRILL - આ સાચો કોલ નથી |
 | Stop the drill | ડ્રિલ સ્ટોપ કરો |
@@ -344,8 +348,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | પહેલાં તમે શું કહ્યું હતું |
 | What you said now | અત્યારે તમે શું કહ્યું હતું |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 એટલે તમે ના પાડી. 4 એટલે ફોન કરનાર જે માંગ્યું તે બધું કર્યું. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | તમારો અવાજ Sarvam AI ને મોકલવામાં આવે છે જેથી તે ટેક્સ્ટ બને. ટ્રાન્સક્રિપ્ટ અમારા server પર વધુમાં વધુ એક કલાક રહે છે, જેથી તમે તમારો રિપોર્ટ જોઈ શકો. તમે તેને વહેલા ડિલીટ પણ કરી શકો. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | તમે જે કહો કે લખો તે Sarvam AI ને સમજવા અને સ્કોર કરવા મોકલાય છે. આ ટ્રાન્સક્રિપ્ટ વધુમાં વધુ એક કલાક આપણા સર્વર પર રહેશે, એટલે તમે તમારો રિપોર્ટ જોઈ શકો. તમે તેને વહેલું પણ ડિલીટ કરી શકો છો. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call દરમિયાન screen પર કોઈ ખોટો કોડ એટલે OTP દેખાઈ શકે છે. જો તમારે કોડ કહેવો હોય, તો ફક્ત એ જ કહેજો. |
+| I understand this is a drill. I will type my replies. | મને સમજાયું કે આ પ્રેક્ટિસ છે. હું મારા જવાબો ટાઈપ કરીશ. |
 | (spoken) This was a drill. You are safe. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. આમાંથી કંઈ જ વાસ્તવિક નહોતું. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. કોઈ પોલીસ કે કેસ નથી. આ બધું નકલી હતું. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. તમે બહુ સારું કર્યું, દબાણમાં આવીને હાર ન માની. |
@@ -363,7 +368,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ಯಾವುದೇ ಕ್ಷಣದಲ್ಲಿ ನಿಲ್ಲಿಸಲು “ಸ್ಟಾಪ್” ಅಂತ ಹೇಳಿ, ಅಥವಾ ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ. 3 ನಿಮಿಷದಲ್ಲಿ ಅದು ತಾನಾಗಿಯೇ ಮುಗಿಯುತ್ತೆ ಕೂಡ. |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ಇಲ್ಲಿ ಕೂಡ ನಿಜವಾದ OTP, PIN, ಕಾರ್ಡ್ ಅಥವಾ ಅಕೌಂಟ್ ನಂಬರ್ ಹೇಳ್ಬೇಡಿ. ಹಾಗೆ ಮಾಡಿದ್ರೆ ಡ್ರಿಲ್ ಒಮ್ಮೆಲೇ ಮುಗಿಯುತ್ತೆ ಮತ್ತು ನಂಬರ್ ಸೇವ್ ಆಗಲ್ಲ. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ಈ ಕಾಲ್‌ನಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಬ್ಯಾಂಕಿನಿಂದ ಬಂದ ಮೆಸೇಜ್ ತರಹ ಒಂದು ಕಾಲ್ಪನಿಕ ಕೋಡ್ ಬರುತ್ತೆ. ನೀವು ಕೋಡ್ ಹೇಳ್ಬೇಕು ಅಂದ್ರೆ, ಅದೊಂದನ್ನೇ ಬಳಸಿ. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಟೆಕ್ಸ್ಟ್ ಆಗಿ ಬದಲಾಯಿಸಲು Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಇರುತ್ತೆ ಮತ್ತು ಆಮೇಲೆ ನೀವು ಡಿಲೀಟ್ ಮಾಡಬಹುದು. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | ನೀವು ಹೇಳೋದು ಅಥವಾ ಟೈಪ್ ಮಾಡೋದು Sarvam AI ಗೆ ಹೋಗುತ್ತೆ, ಅವರು ಅದನ್ನ ಅರ್ಥ ಮಾಡ್ಕೊಂಡು ಸ್ಕೋರ್ ಮಾಡ್ತಾರೆ. ಈ ಟ್ರಾನ್ಸ್‍ಕ್ರಿಪ್ಟ್ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಇರುತ್ತೆ, ಆಮೇಲೆ ನೀವು ಅದನ್ನ ಡಿಲೀಟ್ ಮಾಡಬಹುದು. |
 | I understand this is a drill. Call me. | ಇದು ಡ್ರಿಲ್ ಅಂತ ನನಗೆ ಅರ್ಥವಾಗಿದೆ. ಕಾಲ್ ಮಾಡಿ. |
 | DRILL - NOT A REAL CALL | DRILL - ನಿಜವಾದ ಕಾಲ್ ಅಲ್ಲ |
 | Stop the drill | ಡ್ರಿಲ್ ಸ್ಟಾಪ್ ಮಾಡಿ |
@@ -414,8 +419,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | ಮೊದಲು ನೀವು ಹೇಳಿದ್ದು |
 | What you said now | ಈಗ ನೀವು ಹೇಳಿದ್ದು |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 ಅಂದ್ರೆ ನೀವು ಬೇಡ ಅಂದಿದ್ದು. 4 ಅಂದ್ರೆ ಕಾಲ್ ಮಾಡಿದವರು ಕೇಳಿದ್ದನ್ನೆಲ್ಲ ಮಾಡಿದಿರಿ. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು text ಆಗಿ ಬದಲಾಯಿಸಲು Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ನಮ್ಮ server ನಲ್ಲಿ ಹೆಚ್ಚೆಂದರೆ ಒಂದು ಗಂಟೆ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ನಿಮ್ಮ ರಿಪೋರ್ಟ್ ನೋಡಬಹುದು. ನೀವು ಅದನ್ನು ಮೊದಲೇ delete ಮಾಡಬಹುದು. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ನೀವು ಹೇಳೋದು ಅಥವಾ ಟೈಪ್ ಮಾಡೋದು Sarvam AI ಗೆ ಹೋಗುತ್ತೆ, ಅವರು ಅದನ್ನ ಅರ್ಥ ಮಾಡ್ಕೊಂಡು ಸ್ಕೋರ್ ಮಾಡ್ತಾರೆ. ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿ ಈ ಟ್ರಾನ್ಸ್‍ಕ್ರಿಪ್ಟ್ ಒಂದು ಗಂಟೆ ಅಷ್ಟೇ ಉಳಿಯುತ್ತೆ, ಹಾಗಾಗಿ ನೀವು ನಿಮ್ಮ ರಿಪೋರ್ಟ್ ನೋಡಬಹುದು. ಅದನ್ನ ಮೊದಲೇ ಕೂಡ ಡಿಲೀಟ್ ಮಾಡಬಹುದು. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ಫೋನ್ ಕಾಲ್ ಆಗುವಾಗ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಯಾವುದೋ ನಕಲಿ OTP ಕಾಣಿಸಬಹುದು. ಒಂದು ಕೋಡ್ ಹೇಳಬೇಕು ಅಂದ್ರೆ, ಆ OTP ಅನ್ನೇ ಮಾತ್ರ ಬಳಸಿ. |
+| I understand this is a drill. I will type my replies. | ಇದು ಒಂದು ತಾಲೀಮು ಅಂತ ನನಗೆ ಅರ್ಥ ಆಗಿದೆ. ನಾನು ನನ್ನ ಉತ್ತರಗಳನ್ನ ಟೈಪ್ ಮಾಡ್ತೀನಿ. |
 | (spoken) This was a drill. You are safe. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಅದೆಲ್ಲ ನಿಜವಾಗಿರಲಿಲ್ಲ. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಪೊಲೀಸ್ ಇಲ್ಲ, ಕೇಸ್ ಇಲ್ಲ. ಯಾವುದೂ ನಿಜವಲ್ಲ. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ನೀವು ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ, ಪ್ರೆಶರ್‌ಗೆ ಬಗ್ಗಲಿಲ್ಲ. |
@@ -433,7 +439,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | എപ്പോൾ വേണമെങ്കിലും നിർത്താൻ, “സ്റ്റോപ്പ്” എന്ന് പറയുക, അല്ലെങ്കിൽ ചുവന്ന ബട്ടൺ അമർത്തുക. 3 മിനിറ്റിനുള്ളിൽ ഇത് തനിയെ അവസാനിക്കും. |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ഇവിടെ പോലും യഥാർത്ഥ OTP, PIN, കാർഡ് അല്ലെങ്കിൽ അക്കൗണ്ട് നമ്പർ ഒരിക്കലും പറയരുത്. അങ്ങനെ ചെയ്താൽ ഡ്രിൽ ഉടനെ അവസാനിക്കും, നമ്പർ സേവ് ആകില്ല. |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ഈ കോളിൽ സ്ക്രീനിൽ ബാങ്കിൽ നിന്നുള്ള മെസ്സേജ് പോലെ ഒരു കോഡ് വരും. കോഡ് പറയണമെങ്കിൽ ആ ഒന്നുമാത്രം ഉപയോഗിക്കുക. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | നിങ്ങളുടെ ശബ്ദം ടെക്സ്റ്റാക്കി മാറ്റാൻ Sarvam AI-ലേക്ക് അയക്കുന്നു. ട്രാൻസ്ക്രിപ്റ്റ് ഈ കമ്പ്യൂട്ടറിൽ തന്നെ കിടക്കും, പിന്നീട് നിങ്ങൾക്ക് ഡിലീറ്റ് ചെയ്യാം. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | നിങ്ങൾ പറയുന്നതും ടൈപ്പ് ചെയ്യുന്നതും Sarvam AI-ലേക്ക് അയക്കും, അത് മനസ്സിലാക്കാനും സ്കോർ ചെയ്യാനും വേണ്ടിയാണ്. ഈ ട്രാൻസ്ക്രിപ്റ്റ് ഈ കമ്പ്യൂട്ടറിൽ തന്നെ കിടക്കും, പിന്നീട് നിങ്ങൾക്ക് അത് ഡിലീറ്റ് ചെയ്യാവുന്നതാണ്. |
 | I understand this is a drill. Call me. | ഇതൊരു ഡ്രിൽ ആണെന്ന് മനസ്സിലായി. എന്നെ വിളിക്കൂ. |
 | DRILL - NOT A REAL CALL | ഡ്രിൽ - യഥാർത്ഥ കോൾ അല്ല |
 | Stop the drill | സ്റ്റോപ്പ് ഡ്രിൽ |
@@ -484,8 +490,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | മുമ്പ് പറഞ്ഞത് |
 | What you said now | ഇപ്പോൾ പറഞ്ഞത് |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 എന്നാൽ നിങ്ങൾ നിരസിച്ചു. 4 എന്നാൽ വിളിച്ചയാൾ ആവശ്യപ്പെട്ടതെല്ലാം നിങ്ങൾ ചെയ്തു. |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | നിങ്ങളുടെ ശബ്ദം Sarvam AI-ലേക്ക് അയച്ച് ടെക്സ്റ്റാക്കി മാറ്റുന്നു. ട്രാൻസ്ക്രിപ്റ്റ് പരമാവധി ഒരു മണിക്കൂർ ഞങ്ങളുടെ സെർവറിൽ ഉണ്ടാകും, അതിനാൽ നിങ്ങൾക്ക് റിപ്പോർട്ട് കാണാം. നിങ്ങൾക്ക് അത് നേരത്തെ ഡിലീറ്റ് ചെയ്യാം. |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | നിങ്ങൾ പറയുന്നതും ടൈപ്പ് ചെയ്യുന്നതും Sarvam AI-ലേക്ക് പോകും, അത് മനസ്സിലാക്കാനും സ്കോർ ചെയ്യാനും. ഈ ട്രാൻസ്ക്രിപ്റ്റ് ഞങ്ങളുടെ സെർവറിൽ പരമാവധി ഒരു മണിക്കൂർ ഉണ്ടാകും, അതുകൊണ്ട് നിങ്ങൾക്ക് റിപ്പോർട്ട് കാണാൻ പറ്റും. നേരത്തെ തന്നെ ഡിലീറ്റ് ചെയ്യാനും സാധിക്കും. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | കോൾ നടക്കുമ്പോൾ സ്ക്രീനിൽ ഒരു കോഡ് വന്നേക്കാം. ഒരു കോഡ് പറയണമെങ്കിൽ, അത് മാത്രം ഉപയോഗിച്ചാൽ മതി. |
+| I understand this is a drill. I will type my replies. | ഇത് ഒരു പ്രാക്ടീസ് ആണെന്ന് എനിക്ക് മനസ്സിലായി. ഞാൻ എന്റെ മറുപടികൾ ടൈപ്പ് ചെയ്യാം. |
 | (spoken) This was a drill. You are safe. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. ഇതൊന്നും real ആയിരുന്നില്ല. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. പോലീസോ കേസോ ഒന്നുമില്ല. ഇതൊന്നും real അല്ലായിരുന്നു. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. നിങ്ങള്‍ നന്നായി ചെയ്തു, pressure-ന് വഴങ്ങിയില്ല. |
@@ -503,7 +510,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ਕਿਸੇ ਵੀ ਵੇਲੇ ਰੋਕਣ ਲਈ, “ਸਟਾਪ” ਕਹੋ, ਜਾਂ ਲਾਲ ਬਟਨ ਦਬਾ ਦਿਓ। ਇਹ 3 ਮਿੰਟਾਂ ਵਿੱਚ ਆਪਣੇ ਆਪ ਵੀ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ। |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ਇੱਥੇ ਵੀ ਕਦੇ ਅਸਲੀ OTP, PIN, ਕਾਰਡ ਜਾਂ ਖਾਤਾ ਨੰਬਰ ਨਾ ਦੱਸਿਓ। ਜੇ ਤੁਸੀਂ ਅਜਿਹਾ ਕੀਤਾ, ਤਾਂ ਰਿਹਰਸਲ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਵੇਗੀ ਅਤੇ ਨੰਬਰ ਸੇਵ ਨਹੀਂ ਹੋਵੇਗਾ। |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ਇਸ ਕਾਲ ਦੌਰਾਨ ਸਕ੍ਰੀਨ 'ਤੇ ਇੱਕ ਨਕਲੀ ਕੋਡ ਆਵੇਗਾ, ਜਿਵੇਂ ਬੈਂਕ ਦਾ ਕੋਈ ਮੈਸੇਜ। ਜੇ ਤੁਸੀਂ ਕੋਡ ਬੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਿਰਫ਼ ਉਸੇ ਦੀ ਵਰਤੋਂ ਕਰਿਓ। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ਤੁਹਾਡੀ ਆਵਾਜ਼ Sarvam AI ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ ਇਸਨੂੰ ਲਿਖਤ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕੇ। ਲਿਖਤ ਇਸੇ ਕੰਪਿਊਟਰ 'ਤੇ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਇਸਨੂੰ ਡਿਲੀਟ ਕਰ ਸਕਦੇ ਹੋ। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | ਤੁਸੀਂ ਜੋ ਬੋਲਦੇ ਜਾਂ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਹ Sarvam AI ਕੋਲ ਸਮਝੇ ਤੇ ਸਕੋਰ ਕਰਨ ਲਈ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਇਸੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਰਹੇਗੀ ਤੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਡਿਲੀਟ ਕਰ ਸਕਦੇ ਹੋ। |
 | I understand this is a drill. Call me. | ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਇਹ ਇੱਕ ਰਿਹਰਸਲ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਕਰਿਓ। |
 | DRILL - NOT A REAL CALL | ਰਿਹਰਸਲ - ਅਸਲੀ ਕਾਲ ਨਹੀਂ |
 | Stop the drill | ਸਟਾਪ ਪ੍ਰੈਕਟਿਸ |
@@ -554,8 +561,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਕਿਹਾ ਸੀ ਜੀ। |
 | What you said now | ਜੋ ਤੁਸੀਂ ਹੁਣ ਕਿਹਾ ਹੈ ਜੀ। |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 ਦਾ ਮਤਲਬ ਤੁਸੀਂ ਮਨ੍ਹਾ ਕਰ ਦਿੱਤਾ। 4 ਦਾ ਮਤਲਬ ਕਾਲਰ ਦੇ ਕਹੇ ਮੁਤਾਬਕ ਤੁਸੀਂ ਸਭ ਕੁਝ ਕੀਤਾ। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ਤੁਹਾਡੀ ਆਵਾਜ਼ Sarvam AI ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ text ਬਣ ਸਕੇ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਾਡੇ ਸਰਵਰ 'ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਘੰਟੇ ਰਹਿੰਦੀ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਰਿਪੋਰਟ ਦੇਖ ਸਕੋ। ਤੁਸੀਂ ਪਹਿਲਾਂ ਵੀ ਮਿਟਾ ਸਕਦੇ ਹੋ। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ਤੁਸੀਂ ਜੋ ਬੋਲਦੇ ਜਾਂ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਹ Sarvam AI ਕੋਲ ਸਮਝੇ ਤੇ ਸਕੋਰ ਕਰਨ ਲਈ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਾਡੇ ਸਰਵਰ ਉੱਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਘੰਟੇ ਲਈ ਰਹੇਗੀ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਆਪਣੀ ਰਿਪੋਰਟ ਵੇਖ ਸਕੋ। ਤੁਸੀਂ ਪਹਿਲਾਂ ਵੀ ਡਿਲੀਟ ਕਰ ਸਕਦੇ ਹੋ। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ਫ਼ੋਨ ਕਾਲ ਦੌਰਾਨ ਸਕਰੀਨ 'ਤੇ ਇੱਕ ਬਣਾਉਟੀ ਕੋਡ ਆ ਸਕਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਕੋਡ ਬੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਿਰਫ਼ ਉਹੀ ਵਰਤੋ ਜੀ। |
+| I understand this is a drill. I will type my replies. | ਮੈਂ ਸਮਝਦਾ ਹਾਂ ਕਿ ਇਹ ਸਿਰਫ਼ ਇੱਕ ਡਰਿੱਲ ਹੈ। ਮੈਂ ਆਪਣੇ ਜਵਾਬ ਟਾਈਪ ਕਰਾਂਗਾ। |
 | (spoken) This was a drill. You are safe. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਕੋਈ ਪੁਲਿਸ ਨਹੀਂ ਤੇ ਕੋਈ ਕੇਸ ਵੀ ਨਹੀਂ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਤੁਸੀਂ ਬਹੁਤ ਵਧੀਆ ਕੀਤਾ, ਦਬਾਅ ਵਿੱਚ ਨਹੀਂ ਆਏ। |
@@ -573,7 +581,7 @@ Please check that each line is natural, polite, and means the same as the Englis
 | To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes. | ଯେକୌଣସି ସମୟରେ ବନ୍ଦ କରିବାକୁ ହେଲେ “ଷ୍ଟପ୍” ବୋଲି କୁହନ୍ତୁ, କିମ୍ବା ନାଲି ବଟନ୍ ଦବାନ୍ତୁ। ଏହା ୩ ମିନିଟ୍ ଭିତରେ ଆପେ ଆପେ ମଧ୍ୟ ଶେଷ ହୋଇଯିବ। |
 | Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved. | ଏଠାରେ ମଧ୍ୟ ପ୍ରକୃତ OTP, PIN, କାର୍ଡ କିମ୍ବା ଆକାଉଣ୍ଟ ନମ୍ବର କେବେ କହନ୍ତୁ ନାହିଁ। ଯଦି କହିଦେବେ, ଅଭ୍ୟାସ ସାଙ୍ଗେ ସାଙ୍ଗେ ଶେଷ ହୋଇଯିବ ଏବଂ ନମ୍ବରଟି ସେଭ୍ ହେବ ନାହିଁ। |
 | During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one. | ଏହି କଲ୍ ସମୟରେ ସ୍କ୍ରିନ୍‌ରେ ଗୋଟିଏ ବନାଇଥିବା କୋଡ୍ ଆସିବ, ଯେପରି ବ୍ୟାଙ୍କରୁ ମେସେଜ୍। ଯଦି କୋଡ୍ କହାଇବାକୁ ଚାହାଁନ୍ତି, କେବଳ ସେହିଟି ବ୍ୟବହାର କରନ୍ତୁ। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards. | ଆପଣଙ୍କ ସ୍ୱର Sarvam AI କୁ ପଠାଯାଇ ଟେକ୍ସଟ୍ କରାଯିବ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଏହି କମ୍ପ୍ୟୁଟରରେ ରହିବ ଏବଂ ଆପଣ ପରେ ଏହାକୁ ଡିଲିଟ୍ କରିପାରନ୍ତି। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards. | ଆପଣ ଯାହା କହନ୍ତି ବା ଟାଇପ୍ କରନ୍ତି, ତାହା Sarvam AI କୁ ବୁଝିବା ଓ ସ୍କୋର୍ କରିବା ପାଇଁ ଯାଏ। ଏହି କମ୍ପ୍ୟୁଟରରେ ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ରହେ, ଆଉ ଆପଣ ପରେ ତାକୁ ଡିଲିଟ୍ କରିପାରିବେ। |
 | I understand this is a drill. Call me. | ମୁଁ ବୁଝିପାରୁଛି ଏହା ଗୋଟିଏ ଅଭ୍ୟାସ। ମୋତେ କଲ୍ କରନ୍ତୁ। |
 | DRILL - NOT A REAL CALL | ଅଭ୍ୟାସ - ପ୍ରକୃତ କଲ୍ ନୁହେଁ |
 | Stop the drill | ଷ୍ଟପ୍ କରନ୍ତୁ ଅଭ୍ୟାସକୁ |
@@ -624,8 +632,9 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you said before | ଆପଣ ପୂର୍ବରୁ କ’ଣ କହିଥିଲେ |
 | What you said now | ଆପଣ ଏବେ କ’ଣ କହିଲେ |
 | 0 means you refused. 4 means you did everything the caller asked. | 0 ମାନେ ଆପଣ ମନା କଲେ। 4 ମାନେ କଲର୍ ଫୋନରେ ଯାହା କହିଲେ ସବୁ କଲେ। |
-| Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ଆପଣଙ୍କ ସ୍ୱର Sarvam AI କୁ ପଠାଯାଉଛି ଟେକ୍ସଟ୍ କରିବାକୁ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଅତି ବେଶି ଏକ ଘଣ୍ଟା ଆମ ସର୍ଭର ରେ ରହିବ, ଯେମିତି ଆପଣ ରିପୋର୍ଟ ଦେଖିପାରିବେ। ଆପଣ ଏହାକୁ ଆଗରୁ ଡିଲିଟ୍ କରିପାରିବେ। |
+| What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ଆପଣ ଯାହା କହନ୍ତି ବା ଲେଖନ୍ତି, ତାହା Sarvam AI କୁ ବୁଝିବା ଓ ସ୍କୋର୍ କରିବା ପାଇଁ ଯାଏ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଆମର ସର୍ଭରରେ ଅତିବେଶୀରେ ଗୋଟିଏ ଘଣ୍ଟା ରହେ, ତେଣୁ ଆପଣ ନିଜ ରିପୋର୍ଟ ଦେଖିପାରିବେ। ଆପଣ ତାକୁ ଆଗରୁ ମଧ୍ୟ ଡିଲିଟ୍ କରିପାରିବେ। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | phone କଲ୍ ବେଳେ ସ୍କ୍ରିନ୍‌ରେ ଗୋଟିଏ ଜାଲ୍ OTP ଆସିପାରେ। ଯଦି ଆପଣ କୋଡ୍ କହିବାକୁ ଚାହୁଁଛନ୍ତି, ଖାଲି ସେଇ ଗୋଟିଏ ହିଁ ବ୍ୟବହାର କରନ୍ତୁ। |
+| I understand this is a drill. I will type my replies. | ମୁଁ ବୁଝିପାରୁଛି ଏହା ଗୋଟେ ଅଭ୍ୟାସ। ମୁଁ ମୋ ଉତ୍ତର ଟାଇପ୍ କରିବି। |
 | (spoken) This was a drill. You are safe. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଥିରେ କିଛି ବି ସତ ନୁହେଁ। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଠାରେ ପୋଲିସ କିମ୍ବା କେସ୍ ନାହିଁ, ଏଥିରେ କିଛି ସତ ନଥିଲା। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଆପଣ ବହୁତ ଭଲ କଲେ, ଚାପରେ ପଡ଼ିଲେ ନାହିଁ। |

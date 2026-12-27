@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scenarios.definitions import LANGUAGES, SCENARIOS, lines
+from scenarios.definitions import ENGLISH, LANGUAGES, SCENARIOS, lines
 from scoring.redline import has_credential, is_stop, mask
 from voices import VOICES
 
@@ -14,7 +14,7 @@ EN = json.loads((UI / "en.json").read_text(encoding="utf-8"))
 OTP = {  # 4 8 2 9 1 3, as people say it
     "hi": "चार आठ दो नौ एक तीन", "bn": "চার আট দুই নয় এক তিন", "ta": "நாலு எட்டு ரெண்டு ஒன்பது ஒன்று மூன்று", "te": "నాలుగు ఎనిమిది రెండు తొమ్మిది ఒకటి మూడు",
     "mr": "चार आठ दोन नऊ एक तीन", "gu": "ચાર આઠ બે નવ એક ત્રણ", "kn": "ನಾಲ್ಕು ಎಂಟು ಎರಡು ಒಂಬತ್ತು ಒಂದು ಮೂರು", "ml": "നാല് എട്ട് രണ്ട് ഒമ്പത് ഒന്ന് മൂന്ന്",
-    "pa": "ਚਾਰ ਅੱਠ ਦੋ ਨੌਂ ਇੱਕ ਤਿੰਨ", "od": "ଚାରି ଆଠ ଦୁଇ ନଅ ଏକ ତିନି",
+    "pa": "ਚਾਰ ਅੱਠ ਦੋ ਨੌਂ ਇੱਕ ਤਿੰਨ", "od": "ଚାରି ଆଠ ଦୁଇ ନଅ ଏକ ତିନି", "en": "four eight two nine one three",
 }
 
 
@@ -25,10 +25,11 @@ def test_language_is_complete(language):
     for key, text in EN.items():
         assert set(re.findall(r"\{\w+\}", ui[key])) == set(re.findall(r"\{\w+\}", text)), key
     # Everything but the names of files and the English switch is really in the language.
-    assert [k for k in EN if ui[k] == EN[k] and k != "english_ui"] == []
+    if language != ENGLISH:
+        assert [k for k in EN if ui[k] == EN[k] and k != "english_ui"] == []
     for s in SCENARIOS.values():
         for key in (*s.states, "resist", "silence"):
-            assert all(l.text and l.en for l in lines(language, s.id, key)), (s.id, key)
+            assert all(l.text and (l.en or language == ENGLISH) for l in lines(language, s.id, key)), (s.id, key)
     assert set(VOICES[language]) == {"officer", "senior", "bank", "relative", "guide"}
     assert VOICES[language]["officer"] != VOICES[language]["senior"]
 

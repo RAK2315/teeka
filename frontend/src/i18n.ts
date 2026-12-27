@@ -5,13 +5,13 @@ export type Key = keyof typeof en
 export type T = (key: Key, values?: Record<string, string | number>) => string
 type Table = Record<Key, string>
 
-const CODES = ['hi', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'od'] as const
+const CODES = ['hi', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'od', 'en'] as const
 export type Language = `${(typeof CODES)[number]}-IN`
-export type Ui = (typeof CODES)[number] | 'en'
+export type Ui = (typeof CODES)[number]
 
 export const LANGUAGES: { code: Language; name: string }[] = [
   { code: 'hi-IN', name: 'हिन्दी' }, { code: 'bn-IN', name: 'বাংলা' }, { code: 'ta-IN', name: 'தமிழ்' }, { code: 'te-IN', name: 'తెలుగు' }, { code: 'mr-IN', name: 'मराठी' },
-  { code: 'gu-IN', name: 'ગુજરાતી' }, { code: 'kn-IN', name: 'ಕನ್ನಡ' }, { code: 'ml-IN', name: 'മലയാളം' }, { code: 'pa-IN', name: 'ਪੰਜਾਬੀ' }, { code: 'od-IN', name: 'ଓଡ଼ିଆ' },
+  { code: 'gu-IN', name: 'ગુજરાતી' }, { code: 'kn-IN', name: 'ಕನ್ನಡ' }, { code: 'ml-IN', name: 'മലയാളം' }, { code: 'pa-IN', name: 'ਪੰਜਾਬੀ' }, { code: 'od-IN', name: 'ଓଡ଼ିଆ' }, { code: 'en-IN', name: 'English' },
 ]
 
 // Hindi and English come with the page. The others are fetched when they are chosen.

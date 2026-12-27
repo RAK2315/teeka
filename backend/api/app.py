@@ -96,7 +96,7 @@ async def get_config():
 @app.get("/api/scams")
 async def scams(language: str = "en-IN"):
     """What officials are warning about now, found by an agent at most once a day."""
-    if language not in (*LANGUAGES, "en-IN"):
+    if language not in LANGUAGES:
         raise HTTPException(422, "unknown language")
     return await scout.latest(language, get_client())
 
@@ -124,7 +124,7 @@ async def consent(sid: str, body: Consent, request: Request):
 
 
 @app.post("/api/sessions/{sid}/offer")
-async def offer(sid: str, request: Request, persona: str = "wavering"):
+async def offer(sid: str, request: Request, persona: str = "wavering", typing: bool = False):
     session = _session(sid)
     body = await request.json()
     renegotiating = bool(body.get("pc_id")) and sid in calls
@@ -132,7 +132,7 @@ async def offer(sid: str, request: Request, persona: str = "wavering"):
         _may_start(session)
 
     async def begin(connection):
-        _begin(session, connection, persona)
+        _begin(session, connection, persona, typing)
 
     return await webrtc.handle_web_request(SmallWebRTCRequest.from_dict(body), begin)
 
@@ -151,18 +151,18 @@ def _false_start(sid: str) -> bool:
     return bool(session) and (session["ended_ms"] or 0) < FALSE_START_MS and not db.turns(sid)
 
 
-def _begin(session: dict, connection, persona: str) -> asyncio.Task:
+def _begin(session: dict, connection, persona: str, typing: bool) -> asyncio.Task:
     sid = session["id"]
     clips = family_voice.clips(sid, session["language"]) if session["scenario"] == family_voice.SCENARIO else None
     drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None, retry=retries.get(sid))
-    task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering"))
+    task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering", typing=typing))
     calls[sid] = task
     task.add_done_callback(lambda t: (calls.pop(sid, None), limits.finish(sid, _false_start(sid)), _log_failure(t)))
     return task
 
 
 @app.websocket("/api/sessions/{sid}/ws")
-async def websocket(ws: WebSocket, sid: str, persona: str = "wavering"):
+async def websocket(ws: WebSocket, sid: str, persona: str = "wavering", typing: bool = False):
     """The same call over a WebSocket, for the hosted copy. Consent and limits apply as before."""
     session = db.session(sid)
     if config.is_public() and ws.headers.get("origin") not in config.origins():
@@ -174,7 +174,7 @@ async def websocket(ws: WebSocket, sid: str, persona: str = "wavering"):
     except HTTPException as e:
         return await ws.close(4000 + e.status_code)
     await ws.accept()
-    await asyncio.wait([_begin(session, ws, persona)])
+    await asyncio.wait([_begin(session, ws, persona, typing)])
 
 
 @app.patch("/api/sessions/{sid}/offer")

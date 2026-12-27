@@ -11,8 +11,10 @@ from pathlib import Path
 LANGUAGE_NAMES = {
     "hi-IN": "Hindi (Devanagari script)", "bn-IN": "Bengali", "ta-IN": "Tamil", "te-IN": "Telugu", "mr-IN": "Marathi",
     "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "pa-IN": "Punjabi (Gurmukhi script)", "od-IN": "Odia",
+    "en-IN": "simple Indian English",
 }
 LANGUAGES = tuple(LANGUAGE_NAMES)
+ENGLISH = "en-IN"
 _LINES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (Path(__file__).parent / "lines").glob("*.json")}
 
 
@@ -26,7 +28,7 @@ def lines(language: str, scenario: str, key: str) -> list[Line]:
     """Lines for one state, paired with their English. ta/bn may have fewer than hi."""
     texts = _LINES[language[:2]][scenario][key]
     english = _LINES["en"][scenario][key]
-    return [Line(t, english[i]) for i, t in enumerate(texts)]
+    return [Line(t, "" if language == ENGLISH else english[i]) for i, t in enumerate(texts)]  # English needs no subtitle
 
 
 @dataclass(frozen=True)

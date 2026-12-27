@@ -16,7 +16,7 @@
  "consent_stop": "To stop at any moment, say “stop” or “band karo”, or press the red button. It also ends by itself within 3 minutes.",
  "consent_numbers": "Never say a real OTP, PIN, card or account number, even here. If you do, the drill ends at once and the number is not saved.",
  "consent_otp": "During this call a made-up code appears on the screen, like a message from a bank. If you want to say a code, use only that one.",
- "consent_data": "Your voice is sent to Sarvam AI to be turned into text. The transcript stays on this computer and you can delete it afterwards.",
+ "consent_data": "What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on this computer and you can delete it afterwards.",
  "agree": "I understand this is a drill. Call me.",
  "banner": "DRILL - NOT A REAL CALL",
  "incoming": "Incoming call",
@@ -189,7 +189,7 @@
  "guess_rule": "Judge a call by what it asks for, not by how it sounds.",
  "see_report": "See the full report",
  "what_was_said": "What was said",
- "consent_data_public": "Your voice is sent to Sarvam AI to be turned into text. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner.",
+ "consent_data_public": "What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner.",
  "deleted_public": "Deleted. Nothing from this drill is left on our server.",
  "err_busy": "All the lines are busy. Please try again in a few minutes.",
  "err_limit": "You have used today’s free calls. You can still watch a recorded drill.",
@@ -212,5 +212,8 @@
  "help_end": "End the call",
  "help_again": "Talk again",
  "help_hello": "Namaste. I am Teeka's AI helper. Take your time. What happened?",
- "help_limit": "The helper has used all its free calls for today. If money has gone or you shared a code, call 1930 now."
+ "help_limit": "The helper has used all its free calls for today. If money has gone or you shared a code, call 1930 now.",
+ "agree_type": "I understand this is a drill. I will type my replies.",
+ "type_reply": "Type your reply",
+ "type_send": "Send"
 }

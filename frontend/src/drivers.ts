@@ -45,7 +45,7 @@ export async function speak(language: string, text: string): Promise<Blob> {
 /** Where the helper's SDK asks for a call address: our server, which holds the key. */
 export const helperRoute = () => ({ baseUrl: `${SERVER || location.origin}/api/helper/`, customHeaders: JUDGE ? { 'x-teeka-judge': JUDGE } : undefined })
 
-export function liveCall(sid: string, hosted: boolean, persona?: string): CallDriver {
+export function liveCall(sid: string, hosted: boolean, persona?: string, typing = false): CallDriver {
   let client: PipecatClient | undefined
   let audio: HTMLAudioElement | undefined
   let closed = false
@@ -57,7 +57,7 @@ export function liveCall(sid: string, hosted: boolean, persona?: string): CallDr
       const fail = (key: 'mic_error' | 'connect_error') => { if (!done && !closed) { done = true; on.failed(key) } }
       client = new PipecatClient({
         transport: socket ?? new SmallWebRTCTransport(),
-        enableMic: true,
+        enableMic: !typing,
         enableCam: false,
         callbacks: {
           onServerMessage: (e: CallEvent) => { if (!closed) on.event(e) },
@@ -73,7 +73,8 @@ export function liveCall(sid: string, hosted: boolean, persona?: string): CallDr
           onDisconnected: over,
         },
       })
-      const url = new URL(`${SERVER}/api/sessions/${sid}/${hosted ? 'ws' : 'offer'}${persona ? `?persona=${persona}` : ''}`, location.href).href
+      const query = new URLSearchParams({ ...(persona && { persona }), ...(typing && { typing: '1' }) })
+      const url = new URL(`${SERVER}/api/sessions/${sid}/${hosted ? 'ws' : 'offer'}?${query}`, location.href).href
       client.connect(hosted ? { wsUrl: url.replace(/^http/, 'ws') } : { webrtcRequestParams: { endpoint: url } }).then(() => {
         if (closed) return
         // The transport plays the caller itself and offers no stream, so borrow its analyser for the waveform.

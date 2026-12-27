@@ -1,5 +1,5 @@
 """The way in to a call, shared by the browser tests: card, consent, ringing."""
-LANGUAGES = ["hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "od"]
+LANGUAGES = ["hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "od", "en"]
 
 
 async def to_consent(page, scenario="digital_arrest", language="hi", english=True):

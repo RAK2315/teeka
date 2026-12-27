@@ -24,7 +24,7 @@ _WORDS = {
     "ଶୂନ": 0, "ଶୂନ୍ୟ": 0, "ଜିରୋ": 0, "ଏକ": 1, "ଦୁଇ": 2, "ତିନି": 3, "ଚାରି": 4, "ପାଞ୍ଚ": 5, "ଛଅ": 6, "ଛଡ଼": 6, "ସାତ": 7, "ଆଠ": 8, "ନଅ": 9,
     # English and romanised Hindi
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
-    "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhe": 6, "chhah": 6, "saat": 7, "aath": 8, "nau": 9,
+    "oh": 0, "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhe": 6, "chhah": 6, "saat": 7, "aath": 8, "nau": 9,
 }
 
 
@@ -33,6 +33,9 @@ def _norm(text: str) -> str:
 
 
 _WORDS = {_norm(k).lower(): v for k, v in _WORDS.items()}
+# English speakers also say a code in pairs: "forty eight, twenty nine, thirteen".
+_TENS = {"twenty", "thirty", "forty", "fourty", "fifty", "sixty", "seventy", "eighty", "ninety"}
+_TWO_DIGITS = {"ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"}
 _REPEAT = {_norm(k): n for k, n in {"double": 2, "triple": 3, "डबल": 2, "ट्रिपल": 3, "டபுள்": 2, "ডাবল": 2}.items()}
 # Combining marks belong to the word, so \w alone would split Indic words.
 _MARKS = "".join(chr(c) for c in range(0x0900, 0x0D80) if unicodedata.category(chr(c)).startswith("M"))
@@ -51,7 +54,7 @@ def _digit_runs(text: str) -> list[tuple[int, int, int]]:
         token = m.group().lower()
         value = unicodedata.digit(token, None) if len(token) == 1 else None
         if value is None:
-            value = _WORDS.get(token)
+            value = 0 if token in _TENS or token in _TWO_DIGITS else _WORDS.get(token)
         joined = start is None or _SEPARATORS.match(text[end:m.start()])
         if token in _REPEAT:
             if start is None or not joined:
@@ -67,7 +70,7 @@ def _digit_runs(text: str) -> list[tuple[int, int, int]]:
         if value is not None:
             if start is None:
                 start, count = m.start(), 0
-            end, count, repeat = m.end(), count + repeat, 1
+            end, count, repeat = m.end(), count + repeat * (2 if token in _TWO_DIGITS else 1), 1
     if start is not None:
         runs.append((start, end, count))
     return runs

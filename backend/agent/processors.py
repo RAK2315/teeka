@@ -25,9 +25,11 @@ from pipecat.frames.frames import (
 )
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+from pipecat.utils.time import time_now_iso8601
 
 from agent.engine import Action, Drill, End, Generate, Say
 
+TYPED_MAX, TYPED_GAP = 300, 1.0  # letters in one typed reply, and seconds between two
 MODEL_PATIENCE = 3.5  # seconds before the scripted line is used instead of the model's
 
 
@@ -92,6 +94,17 @@ class SafetyTap(FrameProcessor):
         self.drill, self.gate = drill, gate
         self._turn_text = ""
         self._stopped_at: float | None = None
+        self._typed_at = 0.0
+
+    async def typed(self, text: str):
+        """A reply that was typed. It enters here as if it had just been heard, so every check below applies to it."""
+        text = " ".join(text.split())[:TYPED_MAX]
+        if not text or self.drill.ended or time.monotonic() - self._typed_at < TYPED_GAP:
+            return
+        self._typed_at = time.monotonic()
+        for frame in (ProposedUserStartedSpeakingFrame(), ProposedUserStoppedSpeakingFrame(),
+                      TranscriptionFrame(text, "", time_now_iso8601(), finalized=True)):
+            await self.queue_frame(frame)
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         await super().process_frame(frame, direction)

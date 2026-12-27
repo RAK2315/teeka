@@ -161,7 +161,9 @@ async def language(c, code):
     word = re.findall(r"[“\"‘'](.+?)[”\"’']", ui["consent_stop"])[0]
     from voices import VOICES
     voice = VOICES[f"{code}-IN"]["guide"]
-    hello, bank = await asyncio.gather(*(c.rest.translate(t, "en-IN", f"{code}-IN") for t in ("Yes, who is speaking?", "I did not send any parcel. My account is in the village bank.")))
+    hello, bank = "Yes, who is speaking?", "I did not send any parcel. My account is in the village bank."
+    if code != "en":
+        hello, bank = await asyncio.gather(*(c.rest.translate(t, "en-IN", f"{code}-IN") for t in (hello, bank)))
     await c.begin("digital_arrest", code)
     await c.line()
     await c.say(hello, code, voice)

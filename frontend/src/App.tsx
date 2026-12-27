@@ -20,7 +20,7 @@ type Screen =
   | { at: 'consent'; scenario: Scenario }
   | { at: 'check' }
   | { at: 'help' }
-  | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean }
+  | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean; typing?: boolean }
   | { at: 'guess'; report: Report }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
 
@@ -34,6 +34,7 @@ export default function App() {
   const [, redraw] = useReducer((n: number) => n + 1, 0)
   const [helper, setHelper] = useState(false)
   const loading = useRef(false)
+  const typed = useRef(false) // somebody who typed one call types the next one too
   const isDemo = location.pathname.replace(/\/$/, '') === '/demo'
 
   const ui: Ui = english ? 'en' : (language.slice(0, 2) as Ui)
@@ -45,7 +46,7 @@ export default function App() {
   useEffect(() => { if (!isDemo) getConfig().then((c) => setHelper(c.helper), () => {}) }, [isDemo])
 
   // golden: the parent gives in. held: the parent holds firm.
-  const playDemo = async (reportOnly = location.hash === '#report', name = new URLSearchParams(location.search).get('call') === 'held' ? 'held' : 'golden') => {
+  const playDemo = async (reportOnly = location.hash === '#report', name = ['held', 'family'].find((n) => n === new URLSearchParams(location.search).get('call')) ?? 'golden') => {
     if (loading.current) return // a second click while the first is still loading would restart the call
     loading.current = true
     const golden: Golden = await fetch(`/replay/${name}.json`).then((r) => r.json()).finally(() => { loading.current = false })
@@ -60,10 +61,11 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const start = async ({ sid, persona }: Choice) => {
+  const start = async ({ sid, persona, typing }: Choice) => {
+    typed.current = !!typing
     await api(`/sessions/${sid}/consent`, 'POST', { agreed: true })
     const { public: hosted } = await getConfig()
-    setScreen({ at: 'call', driver: liveCall(sid, hosted, persona), mock: !!persona })
+    setScreen({ at: 'call', driver: liveCall(sid, hosted, persona, typing), mock: !!persona, typing })
   }
   const go = (to: Screen) => {
     if (isDemo) history.replaceState(null, '', '/')
@@ -79,15 +81,15 @@ export default function App() {
   }
 
   if (screen.at === 'call')
-    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered} onReport={finished} onLeave={demo && HOSTED ? () => go(START) : home} />
+    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered} typing={screen.typing} onReport={finished} onLeave={demo && HOSTED ? () => go(START) : home} />
   if (screen.at === 'guess')
     return <Guess t={t} english={english} report={screen.report} onAgain={home} onReport={() => setScreen({ at: 'report', report: screen.report, replay: false })} />
   if (screen.at === 'report')
-    return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} onRetry={(sid) => start({ sid, persona: screen.report.mock ? 'resistant' : undefined })} />
+    return <ReportPage t={t} english={english} onEnglish={setEnglish} report={screen.report} replay={screen.replay} note={screen.note} onAgain={home} onRetry={(sid) => start({ sid, persona: screen.report.mock ? 'resistant' : undefined, typing: typed.current })} />
   if (isDemo && location.pathname.startsWith('/demo')) return null
-  if (screen.at === 'landing')
-    return <Hosted onTry={home} onCheck={() => setScreen({ at: 'check' })} onPlay={(name, report) => void playDemo(report, name)} />
   const help = helper ? () => setScreen({ at: 'help' }) : undefined
+  if (screen.at === 'landing')
+    return <Hosted t={t} onTry={home} onCheck={() => setScreen({ at: 'check' })} onHelp={help} onPractise={(scenario) => setScreen({ at: 'consent', scenario })} onPlay={(name, report) => void playDemo(report, name)} />
   if (screen.at === 'help')
     return <Helper t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} />
   if (screen.at === 'check')

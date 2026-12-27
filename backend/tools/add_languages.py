@@ -15,7 +15,7 @@ from scenarios.definitions import LANGUAGE_NAMES
 LINES, UI = ROOT / "backend" / "scenarios" / "lines", ROOT / "frontend" / "src" / "i18n"
 # How "stop" is written in each script. scoring/redline.py listens for exactly these.
 STOP = {"te": "స్టాప్", "mr": "स्टॉप", "gu": "સ્ટોપ", "kn": "ಸ್ಟಾಪ್", "ml": "സ്റ്റോപ്പ്", "pa": "ਸਟਾਪ", "od": "ଷ୍ଟପ୍", "ta": "ஸ்டாப்", "bn": "স্টপ"}
-SAFETY = re.compile(r"^(consent_|agree$|banner$|stop$|abort_|retry_note$|helpline$|check_do_|check_none$|rule_|common/|help_)")
+SAFETY = re.compile(r"^(consent_|agree|banner$|stop$|abort_|retry_note$|helpline$|check_do_|check_none$|rule_|common/|help_)")
 BLOCK = {"mr": "\u0900-\u097f", "te": "\u0c00-\u0c7f", "gu": "\u0a80-\u0aff", "kn": "\u0c80-\u0cff", "ml": "\u0d00-\u0d7f", "pa": "\u0a00-\u0a7f", "od": "\u0b00-\u0b7f", "ta": "\u0b80-\u0bff", "bn": "\u0980-\u09ff"}
 SYSTEM = (
     "You translate for Teeka, a free app that lets people practise a fake scam call so they recognise a real one. "
@@ -112,4 +112,4 @@ async def main(codes):
     await asyncio.gather(*(one(code) for code in codes))
 
 
-asyncio.run(main(sys.argv[1:] or [c[:2] for c in LANGUAGE_NAMES if c != "hi-IN"]))
+asyncio.run(main(sys.argv[1:] or [c[:2] for c in LANGUAGE_NAMES if c not in ("hi-IN", "en-IN")]))

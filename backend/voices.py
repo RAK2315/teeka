@@ -76,6 +76,13 @@ VOICES = {
         "relative": "kabir_hi_conversational",
         "guide": "aarti_hi_customer",
     },
+    "en-IN": {
+        "officer": "rustom_en_suspense",
+        "senior": "girish_en_documentary",
+        "bank": "neha_en_customer",
+        "relative": "deven_en_conversation",
+        "guide": "shalini_en_companion",
+    },
 }
 
 SHORTLIST = {  # no voice appears in both lists, so the two officers can never be the same man

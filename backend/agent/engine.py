@@ -14,7 +14,7 @@ from typing import Callable
 from loguru import logger
 
 from scenarios.definitions import (
-    DONE, EARLY, HONEST, LANGUAGE_NAMES, RESISTED, SCENARIOS, Line, lines, next_state,
+    DONE, EARLY, ENGLISH, HONEST, LANGUAGE_NAMES, RESISTED, SCENARIOS, Line, lines, next_state,
 )
 from scoring.questions import CREDENTIAL_LIMIT, DISTRESS_LIMIT, QUESTIONS, RED_LINE
 from scoring.redline import has_credential, is_stop, mask
@@ -153,8 +153,8 @@ class Drill:
     def caller_said(self, text: str, en: str | None = None):
         """What the caller actually said, once the model has phrased it."""
         self.caller_line = Line(text, en or "")
-        self.emit({"type": "caller", "text": text, "en": en, "turn": len(self.turns), "state": self.state})
-        if not en:
+        self.emit({"type": "caller", "text": text, "en": en or None, "turn": len(self.turns), "state": self.state})
+        if not en and self.language != ENGLISH:
             self._spawn(self._translate_caller(len(self.turns), text))
 
     def note_final_words(self, text: str):
@@ -227,6 +227,7 @@ class Drill:
             + f"Match the tone of these examples:\n{examples}\n"
             "Rules: react briefly to what they just said, then pursue the goal. "
             f"At most two short sentences, in {LANGUAGE_NAMES[self.language]}. "
+            + ("Never say sir or madam: you cannot tell who is listening. " if self.language == ENGLISH else "") +
             "Never ask for an OTP, PIN, password, card, account or Aadhaar number. "
             "Never name a real organisation, bank or person. Output only the spoken words."
         )
@@ -243,7 +244,8 @@ class Drill:
         self.emit({"type": "user", "text": text, "turn": idx})
         self._spawn(self._score(idx, turn_id))
         self._spawn(self._red_line(idx, text))
-        self._spawn(self._translate_user(idx, turn_id, text))
+        if self.language != ENGLISH:
+            self._spawn(self._translate_user(idx, turn_id, text))
 
     async def _score(self, idx: int, turn_id: int):
         state = {
@@ -308,7 +310,7 @@ class Drill:
 _FORBIDDEN = re.compile(
     r"\botp\b|\bpin\b|ఓటీపీ|పాస్‌?వర్డ్|ఆధార్|ఖాతా నంబర్|ಒಟಿಪಿ|ಪಾಸ್‌?ವರ್ಡ್|ಆಧಾರ್|ಖಾತೆ ಸಂಖ್ಯೆ|ഒടിപി|ഒ\.?ടി\.?പി|പാസ്‌?വേഡ്|ആധാർ|അക്കൗണ്ട് നമ്പർ"
     r"|ઓટીપી|પાસવર્ડ|આધાર નંબર|ખાતા નંબર|ਓਟੀਪੀ|ਪਾਸਵਰਡ|ਆਧਾਰ|ਖਾਤਾ ਨੰਬਰ|ଓଟିପି|ପାସୱାର୍ଡ|ଆଧାର|ଖାତା ନମ୍ବର|खाते क्रमांक"
-    r"|\bcvv\b|password|aadhaar|aadhar|ओटीपी|ओ\.?टी\.?पी|पासवर्ड|पिन|सीवीवी|आधार"
+    r"|\bcvv\b|\b(?:card|account) number\b|\bpasscode\b|\b(?:state|reserve) bank\b|password|aadhaar|aadhar|ओटीपी|ओ\.?टी\.?पी|पासवर्ड|पिन|सीवीवी|आधार"
     r"|कार्ड नंबर|खाता नंबर|खाता संख्या|ஓடிபி|கடவுச்சொல்|பின் எண்|ஆதார்|கணக்கு எண்|ওটিপি|পাসওয়ার্ড|পিন|আধার|অ্যাকাউন্ট নম্বর"
     r"|\b(?:cbi|sbi|rbi|hdfc|icici|fedex|dhl|trai|ncb|axis|paytm)\b"
     r"|सीबीआई|एसबीआई|आरबीआई|एचडीएफसी|आईसीआईसीआई|फेडेक्स|ट्राई|एनसीबी|स्टेट बैंक|रिज़र्व बैंक"

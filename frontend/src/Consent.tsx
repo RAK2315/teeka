@@ -4,7 +4,7 @@ import FamilyVoice from './FamilyVoice'
 import type { Key, Language, T } from './i18n'
 import type { Scenario } from './types'
 
-export type Choice = { sid: string; persona?: string }
+export type Choice = { sid: string; persona?: string; typing?: boolean }
 
 export function EnglishToggle({ on, set, t }: { on: boolean; set(v: boolean): void; t: T }) {
   return (
@@ -36,11 +36,11 @@ export default function Consent({ t, language, english, onEnglish, scenario, onS
     onBack()
   }
 
-  const start = async () => {
+  const start = async (typing: boolean) => {
     setBusy(true)
     setError(null)
     try {
-      await onStart({ sid: await sessionId(), persona: config?.mock ? persona : undefined })
+      await onStart({ sid: await sessionId(), persona: config?.mock ? persona : undefined, typing })
     } catch (e) {
       setError(problem(e))
       setBusy(false)
@@ -66,8 +66,11 @@ export default function Consent({ t, language, english, onEnglish, scenario, onS
 
         {scenario === 'family_emergency' && config?.family.includes(language) && <FamilyVoice t={t} language={language} sessionId={sessionId} />}
 
-        <button onClick={start} disabled={busy || !config} className="mt-8 min-h-16 w-full rounded-full bg-calm px-6 py-4 text-xl font-semibold text-paper hover:brightness-115 disabled:opacity-60">
+        <button onClick={() => void start(false)} disabled={busy || !config} className="mt-8 min-h-16 w-full rounded-full bg-calm px-6 py-4 text-xl font-semibold text-paper hover:brightness-115 disabled:opacity-60">
           {t('agree')}
+        </button>
+        <button onClick={() => void start(true)} disabled={busy || !config} data-testid="agree-type" className="mt-3 min-h-14 w-full rounded-full border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper disabled:opacity-60">
+          {t('agree_type')}
         </button>
         {!config && !error && <p role="status" className="mt-4 text-quiet">{t('waking')}</p>}
         {error && <div role="alert" className="mt-4 font-semibold">

@@ -27,9 +27,9 @@ OURS_SPOKEN = {"reveal", "reveal_police", "reveal_resisted", "abort_distress"}
 def native_check():
     en, out = json.loads((UI / "en.json").read_text(encoding="utf-8")), ["# Consent and safety text to check\n"]
     out.append("Please check that each line is natural, polite, and means the same as the English.\n")
-    keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_", "retry")) or k in ("agree", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
+    keys = [k for k in en if k.startswith("consent_") or k.startswith(("check_", "sign_", "retry")) or k in ("agree", "agree_type", "banner", "stop", "abort_credential", "abort_distress", "isolation_note", "helpline", "sms_practice", "sms_text")]
     spoken = json.loads((LINES / "en.json").read_text(encoding="utf-8"))["common"]
-    for code, name in {c[:2]: n.split(" ")[0] for c, n in LANGUAGE_NAMES.items() if c != "hi-IN"}.items():
+    for code, name in {c[:2]: n.split(" ")[0] for c, n in LANGUAGE_NAMES.items() if c not in ("hi-IN", "en-IN")}.items():
         ui, said = (json.loads((folder / f"{code}.json").read_text(encoding="utf-8")) for folder in (UI, LINES))
         out += [f"\n## {name}\n", "| English | " + name + " |", "|---|---|"]
         out += [f"| {en[k]} | {ui[k]} |" for k in keys]

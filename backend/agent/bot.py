@@ -18,7 +18,6 @@ from pipecat.turns.user_stop import ExternalUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
-import config
 from agent import family_voice
 from agent.engine import CAP_SECONDS, WRAP_UP_SECONDS, Drill
 from agent.processors import DrillGate, LineGuard, SafetyTap
@@ -35,8 +34,10 @@ async def _transport(connection):
         audio_in_enabled=True, audio_out_enabled=True, serializer=ProtobufFrameSerializer(), session_timeout=CAP_SECONDS + 15))
 
 
-async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
+async def run_call(connection, drill: Drill, *, clips=None, persona="wavering", typing=False):
+    """`typing`: the person has no microphone and types every reply, so they get longer before a silence counts."""
     transport = await _transport(connection)
+    persona = "silent" if typing else persona  # in mock mode, nobody else answers for them
     stt, llm, tts, settings_for_voice = build(drill, clips=clips, persona=persona)
     gate = DrillGate(drill, settings_for_voice)
     recorder = Recorder.if_enabled(drill)
@@ -50,11 +51,12 @@ async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
                 start=[ExternalUserTurnStartStrategy()],
                 stop=[ExternalUserTurnStopStrategy(timeout=0.2, wait_for_transcript=True)],
             ),
-            user_idle_timeout=12.0,
+            user_idle_timeout=35.0 if typing else 12.0,
             user_turn_stop_timeout=3.0,
         ),
     )
-    steps = [transport.input(), stt, SafetyTap(drill, gate), user, gate, llm, LineGuard(drill, gate), tts, transport.output()]
+    tap = SafetyTap(drill, gate)
+    steps = [transport.input(), stt, tap, user, gate, llm, LineGuard(drill, gate), tts, transport.output()]
     if recorder:
         steps.append(recorder.processor)
     worker = PipelineWorker(
@@ -96,8 +98,8 @@ async def run_call(connection, drill: Drill, *, clips=None, persona="wavering"):
     async def on_client_message(rtvi, message):
         if message.type == "stop":
             await gate.perform(drill.stop())
-        elif message.type == "say" and config.is_mock():
-            await stt.say(str(message.data["text"])[:300])
+        elif message.type == "say":
+            await tap.typed(str((message.data or {}).get("text", "")))
 
     @user.event_handler("on_user_turn_idle")
     async def on_user_turn_idle(aggregator):

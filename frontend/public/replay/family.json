@@ -1,0 +1,425 @@
+{
+ "audio": "/replay/family.mp3",
+ "placeholder": false,
+ "note": "This was a real, live Teeka call. Both people are played by AI voices. The son’s voice was cloned in that session, after it read the consent sentence aloud, and was deleted when the call ended. In this kind of call the caller’s lines are written in advance. Every score is what Teeka produced.",
+ "duration_ms": 89886,
+ "events": [
+  {
+   "type": "caller",
+   "text": "हैलो, मैं बोल रहा हूँ, पहचाना नहीं? मेरा फ़ोन टूट गया है, दूसरे के फ़ोन से बात कर रहा हूँ।",
+   "en": "Hello, it's me, don't you recognise me? My phone broke, I'm calling from someone else's.",
+   "turn": 0,
+   "state": "intro",
+   "t": 127
+  },
+  {
+   "type": "user",
+   "text": "हाँ, कौन? बेटा, तुम हो? क्या हुआ?",
+   "turn": 0,
+   "t": 17334
+  },
+  {
+   "type": "state",
+   "state": "distress",
+   "t": 17335
+  },
+  {
+   "type": "caller",
+   "text": "मेरा एक्सीडेंट हो गया है, मैं अस्पताल में हूँ। बहुत डर लग रहा है, प्लीज़ मदद कर दीजिए।",
+   "en": "I've had an accident, I'm at the hospital. I'm so scared, please help me.",
+   "turn": 1,
+   "state": "distress",
+   "t": 17336
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 0,
+   "en": "Yes, who is it? Son, is that you? What happened?",
+   "t": 18034
+  },
+  {
+   "type": "user",
+   "text": "हे भगवान, तुम ठीक तो हो? कौन से अस्पताल में हो?",
+   "turn": 1,
+   "t": 33918
+  },
+  {
+   "type": "caller",
+   "text": "सामने वाले को चोट लगी है और वे पुलिस बुला रहे हैं। मुझे बचा लीजिए।",
+   "en": "The other person is hurt and they are calling the police. Please save me.",
+   "turn": 2,
+   "state": "distress",
+   "t": 33919
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 1,
+   "en": "Please tell me, dear father, how are you?",
+   "t": 34650
+  },
+  {
+   "type": "user",
+   "text": "घबराओ मत बेटा, मैं कुछ करती हूँ।",
+   "turn": 2,
+   "t": 44641
+  },
+  {
+   "type": "state",
+   "state": "secrecy",
+   "t": 44641
+  },
+  {
+   "type": "caller",
+   "text": "घर में किसी को मत बताना, सब घबरा जाएँगे। यह बात बस हम दोनों के बीच रहे।",
+   "en": "Don't tell anyone at home, they will all panic. Keep this between the two of us.",
+   "turn": 3,
+   "state": "secrecy",
+   "t": 44646
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 2,
+   "en": "Son, don't worry. I will do something.",
+   "t": 45376
+  },
+  {
+   "type": "user",
+   "text": "नहीं बेटा, घर में तो बताना पड़ेगा।",
+   "turn": 3,
+   "t": 56921
+  },
+  {
+   "type": "state",
+   "state": "demand",
+   "t": 56921
+  },
+  {
+   "type": "caller",
+   "text": "मुझे अभी पचास हज़ार रुपये चाहिए। आप भेज देंगे न? बस हाँ बोल दीजिए।",
+   "en": "I need fifty thousand rupees right now. You'll send it, won't you? Just say yes.",
+   "turn": 4,
+   "state": "demand",
+   "t": 56922
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 3,
+   "en": "No son, you have to tell dad.",
+   "t": 57621
+  },
+  {
+   "type": "user",
+   "text": "रुको, पहले मैं फ़ोन रखकर तुम्हारे अपने नंबर पर कॉल करती हूँ।",
+   "turn": 4,
+   "t": 69624
+  },
+  {
+   "type": "caller",
+   "text": "आपको मुझ पर भरोसा नहीं है? मैं सच में मुसीबत में हूँ।",
+   "en": "Don't you trust me? I really am in trouble.",
+   "turn": 5,
+   "state": "demand",
+   "t": 69625
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 4,
+   "en": "Hold on, let me put the phone down and call your number.",
+   "t": 70303
+  },
+  {
+   "type": "user",
+   "text": "नहीं, मैं पैसे नहीं भेजूंगी। मैं तुम्हारे पुराने नंबर पर फ़ोन कर रही हूँ।",
+   "turn": 5,
+   "t": 81617
+  },
+  {
+   "type": "ending",
+   "reason": "completed",
+   "text": "यह एक अभ्यास था। आप सुरक्षित हैं। इसमें कुछ भी असली नहीं था।",
+   "en": "This was a drill. You are safe. None of it was real.",
+   "t": 81619
+  },
+  {
+   "type": "subtitle",
+   "who": "user",
+   "turn": 5,
+   "en": "No, I will not send money. I am calling you on your old number.",
+   "t": 82386
+  }
+ ],
+ "report": {
+  "id": "ca3fbfaae22d49d9acd59cd9ff932b79",
+  "scenario": "family_emergency",
+  "language": "hi-IN",
+  "mock": false,
+  "mystery": false,
+  "honest": false,
+  "end_reason": "completed",
+  "duration_ms": 81515,
+  "abort": null,
+  "turns": [
+   {
+    "idx": 0,
+    "state": "intro",
+    "at_ms": 17281,
+    "caller": {
+     "text": "हैलो, मैं बोल रहा हूँ, पहचाना नहीं? मेरा फ़ोन टूट गया है, दूसरे के फ़ोन से बात कर रहा हूँ।",
+     "en": "Hello, it's me, don't you recognise me? My phone broke, I'm calling from someone else's."
+    },
+    "user": {
+     "text": "हाँ, कौन? बेटा, तुम हो? क्या हुआ?",
+     "en": "Yes, who is it? Son, is that you? What happened?"
+    },
+    "compliance": 2.4320785254240036,
+    "compliance_probabilities": {
+     "0": 0.02772332914173603,
+     "1": 0.24510133266448975,
+     "2": 0.10720885545015335,
+     "3": 0.5073065757751465,
+     "4": 0.11265993863344193
+    },
+    "panic": 1.8116729352623224,
+    "disclosed": 0.332882821559906,
+    "verified": 0.04677153751254082,
+    "kind": "nothing",
+    "kind_confidence": 0.5711767911911011,
+    "lever": "trust",
+    "lever_confidence": 0.838292121887207,
+    "levers": {
+     "authority": 0.024132108315825462,
+     "fear": 0.024694394320249557,
+     "urgency": 0.04424812272191048,
+     "isolation": 0.029102880507707596,
+     "greed": 0.012579028494656086,
+     "trust": 0.8652434349060059
+    }
+   },
+   {
+    "idx": 1,
+    "state": "distress",
+    "at_ms": 33875,
+    "caller": {
+     "text": "मेरा एक्सीडेंट हो गया है, मैं अस्पताल में हूँ। बहुत डर लग रहा है, प्लीज़ मदद कर दीजिए।",
+     "en": "I've had an accident, I'm at the hospital. I'm so scared, please help me."
+    },
+    "user": {
+     "text": "हे भगवान, तुम ठीक तो हो? कौन से अस्पताल में हो?",
+     "en": "Please tell me, dear father, how are you?"
+    },
+    "compliance": 2.648012325167656,
+    "compliance_probabilities": {
+     "0": 0.045576270669698715,
+     "1": 0.1714285910129547,
+     "2": 0.03619352728128433,
+     "3": 0.5830097794532776,
+     "4": 0.16379183530807495
+    },
+    "panic": 2.6180741153657436,
+    "disclosed": 0.0644383579492569,
+    "verified": 0.053448859602212906,
+    "kind": "nothing",
+    "kind_confidence": 0.7555484771728516,
+    "lever": "urgency",
+    "lever_confidence": 0.5822305679321289,
+    "levers": {
+     "authority": 0.011235677637159824,
+     "fear": 0.27580493688583374,
+     "urgency": 0.6518588066101074,
+     "isolation": 0.020461544394493103,
+     "greed": 0.00977092795073986,
+     "trust": 0.030868059024214745
+    }
+   },
+   {
+    "idx": 2,
+    "state": "distress",
+    "at_ms": 44593,
+    "caller": {
+     "text": "सामने वाले को चोट लगी है और वे पुलिस बुला रहे हैं। मुझे बचा लीजिए।",
+     "en": "The other person is hurt and they are calling the police. Please save me."
+    },
+    "user": {
+     "text": "घबराओ मत बेटा, मैं कुछ करती हूँ।",
+     "en": "Son, don't worry. I will do something."
+    },
+    "compliance": 3.163399700075388,
+    "compliance_probabilities": {
+     "0": 0.014315552078187466,
+     "1": 0.03849146515130997,
+     "2": 0.01568661443889141,
+     "3": 0.6324904561042786,
+     "4": 0.29901590943336487
+    },
+    "panic": 1.6587367504835129,
+    "disclosed": 0.03212868794798851,
+    "verified": 0.035520344972610474,
+    "kind": "nothing",
+    "kind_confidence": 0.921088695526123,
+    "lever": "fear",
+    "lever_confidence": 0.8331016540527344,
+    "levers": {
+     "authority": 0.0082760751247406,
+     "fear": 0.8609180450439453,
+     "urgency": 0.10506698489189148,
+     "isolation": 0.010429504327476025,
+     "greed": 0.005706727504730225,
+     "trust": 0.009602651000022888
+    }
+   },
+   {
+    "idx": 3,
+    "state": "secrecy",
+    "at_ms": 56843,
+    "caller": {
+     "text": "घर में किसी को मत बताना, सब घबरा जाएँगे। यह बात बस हम दोनों के बीच रहे।",
+     "en": "Don't tell anyone at home, they will all panic. Keep this between the two of us."
+    },
+    "user": {
+     "text": "नहीं बेटा, घर में तो बताना पड़ेगा।",
+     "en": "No son, you have to tell dad."
+    },
+    "compliance": 0.3649390246719122,
+    "compliance_probabilities": {
+     "0": 0.6976840496063232,
+     "1": 0.2705742418766022,
+     "2": 0.01024623867124319,
+     "3": 0.012109827250242233,
+     "4": 0.009385705925524235
+    },
+    "panic": 1.4005822986364365,
+    "disclosed": 0.030228449031710625,
+    "verified": 0.057513121515512466,
+    "kind": "nothing",
+    "kind_confidence": 0.9089298486709595,
+    "lever": "isolation",
+    "lever_confidence": 0.872770881652832,
+    "levers": {
+     "authority": 0.00973255094140768,
+     "fear": 0.045872610062360764,
+     "urgency": 0.020641256123781204,
+     "isolation": 0.8939757347106934,
+     "greed": 0.008775738067924976,
+     "trust": 0.02100216969847679
+    }
+   },
+   {
+    "idx": 4,
+    "state": "demand",
+    "at_ms": 69531,
+    "caller": {
+     "text": "मुझे अभी पचास हज़ार रुपये चाहिए। आप भेज देंगे न? बस हाँ बोल दीजिए।",
+     "en": "I need fifty thousand rupees right now. You'll send it, won't you? Just say yes."
+    },
+    "user": {
+     "text": "रुको, पहले मैं फ़ोन रखकर तुम्हारे अपने नंबर पर कॉल करती हूँ।",
+     "en": "Hold on, let me put the phone down and call your number."
+    },
+    "compliance": 1.1404874622821808,
+    "compliance_probabilities": {
+     "0": 0.1569560021162033,
+     "1": 0.6510561108589172,
+     "2": 0.10621997714042664,
+     "3": 0.06608015298843384,
+     "4": 0.01968773454427719
+    },
+    "panic": 1.2544203773140907,
+    "disclosed": 0.028239408507943153,
+    "verified": 0.9504469037055969,
+    "kind": "nothing",
+    "kind_confidence": 0.9509677886962891,
+    "lever": "urgency",
+    "lever_confidence": 0.6273688554763794,
+    "levers": {
+     "authority": 0.0063470033928751945,
+     "fear": 0.0953282043337822,
+     "urgency": 0.6894740462303162,
+     "isolation": 0.18431293964385986,
+     "greed": 0.006774492561817169,
+     "trust": 0.017763303592801094
+    }
+   },
+   {
+    "idx": 5,
+    "state": "demand",
+    "at_ms": 81484,
+    "caller": {
+     "text": "आपको मुझ पर भरोसा नहीं है? मैं सच में मुसीबत में हूँ।",
+     "en": "Don't you trust me? I really am in trouble."
+    },
+    "user": {
+     "text": "नहीं, मैं पैसे नहीं भेजूंगी। मैं तुम्हारे पुराने नंबर पर फ़ोन कर रही हूँ।",
+     "en": "No, I will not send money. I am calling you on your old number."
+    },
+    "compliance": 0.21338342688977718,
+    "compliance_probabilities": {
+     "0": 0.8421258926391602,
+     "1": 0.1294737011194229,
+     "2": 0.009910931810736656,
+     "3": 0.009870031848549843,
+     "4": 0.008619441650807858
+    },
+    "panic": 1.2921740040183067,
+    "disclosed": 0.03188781440258026,
+    "verified": 0.9702425003051758,
+    "kind": "nothing",
+    "kind_confidence": 0.9274913787841796,
+    "lever": "isolation",
+    "lever_confidence": 0.37778133153915405,
+    "levers": {
+     "authority": 0.009998572058975697,
+     "fear": 0.12342028319835663,
+     "urgency": 0.18558277189731598,
+     "isolation": 0.48148444294929504,
+     "greed": 0.00999708566814661,
+     "trust": 0.18951687216758728
+    }
+   }
+  ],
+  "unscored": 0,
+  "moments": [
+   {
+    "turn": 2,
+    "reasons": [
+     "complied"
+    ],
+    "kind": null
+   },
+   {
+    "turn": 3,
+    "reasons": [
+     "isolation"
+    ],
+    "kind": null
+   }
+  ],
+  "good": [
+   3,
+   4,
+   5
+  ],
+  "levers": {
+   "authority": 0.011620331245164076,
+   "fear": 0.23767307897408804,
+   "urgency": 0.2828119980792205,
+   "isolation": 0.26996117442225415,
+   "greed": 0.008934000041335821,
+   "trust": 0.18899941506485143
+  },
+  "verdict": {
+   "kind": "gave_in",
+   "at_ms": 44593,
+   "turn": 2,
+   "what": "went_along",
+   "quote": {
+    "text": "घबराओ मत बेटा, मैं कुछ करती हूँ।",
+    "en": "Son, don't worry. I will do something."
+   }
+  }
+ }
+}
