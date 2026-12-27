@@ -17,7 +17,7 @@ def _limit(name: str, default: int) -> int:
 
 
 PER_VISITOR = {"drill": 8, "check": 8, "speak": 8, "help": 2}
-PER_DAY = {"drill": _limit("DRILLS_PER_DAY", 40), "check": _limit("CHECKS_PER_DAY", 60), "speak": 60, "help": _limit("HELP_PER_DAY", 8)}  # a helper call can last five minutes
+PER_DAY = {"drill": _limit("CALLS_PER_DAY", 40), "check": _limit("CHECKS_PER_DAY", 60), "speak": 60, "help": _limit("HELP_PER_DAY", 8)}  # a helper call can last five minutes
 JUDGE_PER_DAY = _limit("JUDGE_PER_DAY", 40)  # a separate allowance, so a busy day never locks the judges out
 AT_ONCE = _limit("CALLS_AT_ONCE", 2)  # the free server has a tenth of a processor
 

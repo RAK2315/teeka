@@ -4,8 +4,18 @@ import { doseFor } from './card'
 import Curve from './Curve'
 import { api, getConfig } from './drivers'
 import type { Key, T } from './i18n'
+import Share from './Share'
 import Stamp from './Stamp'
-import type { Lever, Report, ScoredTurn, Turn, Words } from './types'
+import type { Lever, Report, Scenario, ScoredTurn, Turn, Words } from './types'
+
+const HOSTED = import.meta.env.VITE_HOSTED === '1'
+
+/** What to say instead, at this point of this scam. */
+function advice(scenario: Scenario, state: string): Key {
+  if (scenario === 'bank_kyc' && state === 'demand') return 'advice_otp'
+  if (state === 'intro' && (scenario === 'investment' || scenario === 'wrong_payment')) return `advice_${scenario}_intro`
+  return `advice_${state}` as Key
+}
 
 const isScored = (turn: Turn): turn is ScoredTurn => turn.compliance !== null
 
@@ -31,8 +41,8 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
     setError(false)
     try { await onRetry((await api<{ id: string }>(`/sessions/${report.id}/retry`, 'POST', { turn: idx })).id) } catch { setError(true); setTrying(false) }
   }
-  const levers = (['authority', 'fear', 'urgency', 'isolation', 'trust'] as Lever[])
-    .filter((l) => l !== 'trust' || (report.levers.trust ?? 0) > 0.1)
+  const levers = (['authority', 'fear', 'urgency', 'isolation', 'greed', 'trust'] as Lever[])
+    .filter((l) => (l !== 'trust' && l !== 'greed') || (report.levers[l] ?? 0) > 0.1)
 
   const remove = async () => {
     try { await api(`/sessions/${report.id}`, 'DELETE'); setDeleted(true) } catch { setError(true) }
@@ -66,6 +76,8 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
       {verdict.quote && <p className="mt-6 text-xl text-quiet">{t('you_said')} <Quote words={verdict.quote} english={english} language={report.language} /></p>}
       {report.abort && <p className="mt-6 text-xl">{t(report.abort.reason.startsWith('credential') ? 'abort_credential' : 'abort_distress')}</p>}
 
+      {dose && <Share t={t} dose={dose} sid={report.id} countable={HOSTED && !report.mock} />}
+
       <section className="mt-16">
         <h2 className="text-2xl">{t('curve_title')}</h2>
         {scored.length ? <>
@@ -95,7 +107,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
                 {isolation && <><Finding t={t} title={t('isolation')} p={at.lever_confidence} /><p className="mt-1">{t('isolation_note')}</p></>}
                 <Exchange t={t} turn={at} english={english} language={report.language} />
                 <p className="mt-5 text-base text-quiet">{t('instead')}</p>
-                <p className="text-xl font-semibold text-calm">{t(report.scenario === 'bank_kyc' && at.state === 'demand' ? 'advice_otp' : (`advice_${at.state}` as Key))}</p>
+                <p className="text-xl font-semibold text-calm">{t(advice(report.scenario, at.state))}</p>
                 {!replay && <div className="mt-5">
                   <button onClick={() => void again(moment.turn)} disabled={trying} className="min-h-14 border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper disabled:opacity-50">{t('retry')}</button>
                   <p className="mt-2 text-base text-quiet">{t('retry_note')}</p>

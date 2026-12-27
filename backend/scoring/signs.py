@@ -22,7 +22,10 @@ QUESTIONS = {
         "instructions": "Which practice call is closest to this?",
         "criteria": {
             "digital_arrest": "police, courts, customs, parcels, arrest or a legal case",
-            "bank_kyc": "a bank, KYC, a card, an account, a bill, a refund or an OTP",
+            "investment": "an investment, trading tips, a job or a scheme that promises easy profit",
+            "wrong_payment": "money sent by mistake that should be returned",
+            "power_cut": "an electricity, gas, water or phone connection that will be cut off",
+            "bank_kyc": "a bank, KYC, a card, an account, a refund or an OTP",
             "family_emergency": "a relative or friend in trouble who needs money",
         },
     },

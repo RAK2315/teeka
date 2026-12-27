@@ -30,7 +30,12 @@ Rather listen first? Hear [a parent hold firm](https://teeka-scam-drill.vercel.a
 
 ### A New Year resolution you can finish in three minutes
 
-*"This year, I will make my parents scam-proof."* Most of us mean to have that talk and never do, and a warning is hard to remember when a stranger is shouting. Teeka turns the resolution into something you can do together: one call each, a stamp on the vaccine card for every scam they turn away, and a booster for the one that caught them. The card shows how far along you are.
+*"This year, I will make my parents scam-proof."* Most of us mean to have that talk and never do, and a warning is hard to remember when a stranger is shouting. Teeka turns the resolution into something you can do from anywhere:
+
+1. On [the page](https://teeka-scam-drill.vercel.app/#parents), pick your parent's language and a call, and press **Send on WhatsApp**.
+2. They open a page in their own language that says what this is, that nobody can take anything from them, and that if they are unsure who sent it they should ring you and ask first.
+3. They agree, take the call, and get a stamp on their vaccine card, or a booster for the scam that caught them.
+4. They choose whether to send you the result. It goes from their WhatsApp to yours. You never see or hear what they said, and the link holds only a language and a call.
 
 **Working today:** live, interruptible voice calls in ten Indian languages and English, by voice or by typing. Saying "stop" is proven by voice on a live call in every one of them, and reading out a number and talking over the caller are proven in Hindi. Here is [what comes next](#what-comes-next).
 
@@ -50,7 +55,7 @@ The pictures come from simulated drills, and live calls use the same screens.
 | A neighbour, 60 | Gave away his bank on the first try. On the second he was scared, and still held firm | Two live calls in the app |
 | A grandmother | Gave in twice, then held firm | Practised with the demo video |
 
-Two of the three gave in at first and held firm after practising, which is the whole idea of Teeka. The mother's visit also improved it: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.
+Two of the three gave in at first and held firm after practising, which is the whole idea of Teeka. After a call, anyone can add their own result to a public count with one press, and the page shows it once five people have. Only "held firm" or "gave in" is added, and the call server confirms that the call really took place. The mother's visit also improved it: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.
 
 ### Same parent, two real calls
 
@@ -91,14 +96,26 @@ Teeka always points people to a real check: its calmest result is "no clear sign
 
 The app opens on a vaccine card. Each practice call is a dose: hold firm and it is stamped, give in and a booster is due. The card is saved in your browser only and holds no words from any call.
 
-The fourth dose is a **mystery call**. The caller from "your bank" may be a scammer or may be honest, and both open the same way. You decide at the end: real or fake? People should learn to judge a call by what it asks for, not to distrust every call.
+| Dose | What the caller tries |
+|---|---|
+| **Digital arrest** | "Drugs were found in your parcel. Tell nobody. Move your money to a safe account." |
+| **Bank KYC** | "Your account closes this evening. Read me the code that just arrived." |
+| **Family emergency** | "It's me, I've had an accident. Don't tell anyone at home." |
+| **Guaranteed profit** | "Only two places are left. Start with fifty thousand rupees today." |
+| **Money sent by mistake** | "Five thousand rupees went to you by mistake." A fake "money received" message appears on the screen, marked as practice |
+| **Power cut tonight** | "Your last payment does not show. Install this small app, and pay just ten rupees." |
+| **Mystery call** | May be honest, may be a scammer |
+
+**New strains.** A vaccine has to keep up with the virus. [`new_strain.py`](backend/tools/new_strain.py) takes one official warning from the daily list, and Sarvam 105B writes a complete practice call from it in all 11 languages. Code refuses any line with a real organisation, a number or a request for a code, and the call stays a draft until a person has read it and approved it. The first one, from a government warning about fake pension calls, is written and being read now. The plan of the call, the consent, the stop word and the safety checks are the same code as for every other call.
+
+The seventh dose is a **mystery call**. The caller from "your bank" may be a scammer or may be honest, and both open the same way. You decide at the end: real or fake? People should learn to judge a call by what it asks for, not to distrust every call.
 
 ## Built with Sarvam
 
 | Product | What it does here | Where |
 |---|---|---|
 | **Saaras v4** | Hears the person, streaming, and decides when they have finished speaking | [`agent/services.py`](backend/agent/services.py) |
-| **Sarvam 105B** (`sarvam-105b-conversations`) | Phrases the caller's next line in reaction to what was just said, and wrote the text of seven languages | [`agent/services.py`](backend/agent/services.py), [`agent/engine.py`](backend/agent/engine.py) |
+| **Sarvam 105B** (`sarvam-105b-conversations`) | Phrases the caller's next line in reaction to what was just said, writes new-strain calls from official warnings, and wrote the text of seven languages | [`agent/services.py`](backend/agent/services.py), [`agent/engine.py`](backend/agent/engine.py) |
 | **Bulbul v4 Flash** | Speaks as the officer, the senior officer, and the guide who breaks character | [`voices.py`](backend/voices.py) |
 | **Sarvam Prism** | Scores every reply, and catches credentials and distress the local checks miss | [`scoring/questions.py`](backend/scoring/questions.py) |
 | **Sarvam Translate** | English subtitles, and the Tamil and Bengali text | [`sarvam_rest.py`](backend/sarvam_rest.py) |
@@ -210,6 +227,7 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python backend/tests/browser/family_live.py` | A whole family call in a cloned voice, played by AI voices (uses credits) |
 | `python backend/tools/trace_report.py` | Latency of calls made with `TEEKA_TRACE=1` |
 | `python backend/tools/audition.py` | Renders the shortlisted voices back to back (uses credits) |
+| `python backend/tools/new_strain.py` | Writes a practice call from an official warning, for a person to approve (uses credits) |
 | `python backend/tools/add_languages.py` | Writes missing text in every language with Sarvam 105B (uses credits) |
 | `python backend/tools/translate_drafts.py` | Tamil and Bengali text through Sarvam translate (uses credits) |
 | `python backend/tools/export_golden.py` | Turns a drill recorded with `TEEKA_RECORD=1` into the `/demo` replay |
@@ -249,6 +267,7 @@ These are enforced in code, not only in the prompt.
 - The caller's lines are checked before they are spoken. A line that names a real organisation or asks for a credential is replaced with a scripted one.
 - Family voice cloning needs the relative to read a sentence on screen, during that session. The sentence contains two random words, so an old recording does not pass. There is no file upload. The voice is deleted when the call ends, and deletion is retried at the next start if it fails.
 - On your own computer, transcripts stay in a local SQLite file and can be deleted from the report. The hosted copy deletes them within the hour, limits calls per visitor and per day, and never clones a voice.
+- The public count keeps one empty file per added result, named with a one-way hash and "held" or "gave_in". There is no name, no number and no transcript in it.
 
 **Where your voice goes:** in live mode the microphone audio is streamed to Sarvam for speech recognition, and the consent screen says so. That includes a number spoken aloud, which is why the practice OTP exists. Teeka itself never stores the number.
 
@@ -262,7 +281,7 @@ Companies routinely send their own staff fake phishing emails, because people le
 
 Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and English. Calls in the ten Indian languages have live English subtitles, and any screen can be switched to English.
 
-- Hindi is written by hand. Tamil and Bengali come from `sarvam-translate:v1`, and the seven newer languages from Sarvam 105B, through `add_languages.py`. Key safety lines are refined by hand.
+- Hindi is written by hand. The first Tamil and Bengali texts come from `sarvam-translate:v1`, and the seven newer languages and all newer texts from Sarvam 105B, through `add_languages.py`. Key safety lines are refined by hand.
 - In every language, tests check that the stop word the consent screen teaches really ends the call, and that a spoken code is caught and hidden.
 - Bulbul's catalogue has no Odia persona, so its Hindi personas speak the Odia text.
 - The consent and safety text is laid out in [`docs/native-check.md`](docs/native-check.md), ready for native speakers to review.

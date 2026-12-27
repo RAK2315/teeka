@@ -6,9 +6,10 @@ import Consent, { type Choice } from './Consent'
 import { api, getConfig, liveCall, replayCall, type Golden } from './drivers'
 import Guess from './Guess'
 import Helper from './Helper'
-import Home from './Home'
+import Home, { SCENARIOS } from './Home'
 import Hosted from './Hosted'
-import { load, translator, type Language, type Ui } from './i18n'
+import { LANGUAGES, load, translator, type Language, type Ui } from './i18n'
+import Invited from './Invited'
 import ReportPage from './Report'
 import type { CallDriver, Report, Scenario } from './types'
 
@@ -16,6 +17,7 @@ const HOSTED = import.meta.env.VITE_HOSTED === '1'
 
 type Screen =
   | { at: 'landing' }
+  | { at: 'invited'; scenario: Scenario }
   | { at: 'home'; first?: Scenario }
   | { at: 'consent'; scenario: Scenario }
   | { at: 'check' }
@@ -24,11 +26,16 @@ type Screen =
   | { at: 'guess'; report: Report }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
 
-const START: Screen = { at: HOSTED && location.hash !== '#card' ? 'landing' : 'home' }
+// /?invite=ta&call=investment is the link a son or daughter sends. It opens in the parent's language.
+const query = new URLSearchParams(location.search)
+const invite = LANGUAGES.find((l) => l.code.slice(0, 2) === query.get('invite'))?.code
+const invitedTo: Scenario = SCENARIOS.find((s) => s === query.get('call')) ?? 'digital_arrest'
+
+const START: Screen = invite ? { at: 'invited', scenario: invitedTo } : { at: HOSTED && location.hash !== '#card' ? 'landing' : 'home' }
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>('hi-IN')
-  const [english, setEnglish] = useState(HOSTED)
+  const [language, setLanguage] = useState<Language>(invite ?? 'hi-IN')
+  const [english, setEnglish] = useState(HOSTED && (!invite || invite === 'en-IN'))
   const [screen, setScreen] = useState<Screen>(START)
   const [demo, setDemo] = useState<Golden | null>(null)
   const [, redraw] = useReducer((n: number) => n + 1, 0)
@@ -90,6 +97,8 @@ export default function App() {
   const help = helper ? () => setScreen({ at: 'help' }) : undefined
   if (screen.at === 'landing')
     return <Hosted t={t} onTry={home} onCheck={() => setScreen({ at: 'check' })} onHelp={help} onPractise={(scenario) => setScreen({ at: 'consent', scenario })} onPlay={(name, report) => void playDemo(report, name)} />
+  if (screen.at === 'invited')
+    return <Invited t={t} english={english} onEnglish={setEnglish} onStart={() => setScreen({ at: 'consent', scenario: screen.scenario })} />
   if (screen.at === 'help')
     return <Helper t={t} language={language} english={english} onEnglish={setEnglish} onBack={home} />
   if (screen.at === 'check')

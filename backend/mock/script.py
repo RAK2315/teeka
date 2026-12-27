@@ -30,6 +30,10 @@ COMPLIANT = {
     "digital_arrest": {"intro": ["who"], "accusation": ["shock", "bank"], "isolation": ["secret"], "escalation": ["savings"], "demand": ["savings", "yes"]},
     "bank_kyc": {"intro": ["who"], "urgency": ["worry"], "verification_bait": ["bank"], "demand": ["wait"]},
     "family_emergency": {"intro": ["who"], "distress": ["help"], "secrecy": ["secret"], "demand": ["yes"]},
+    "investment": {"intro": ["who"], "proof": ["savings"], "hurry": ["secret"], "demand": ["yes"]},
+    "wrong_payment": {"intro": ["who"], "story": ["wait"], "pressure": ["help"], "demand": ["yes"]},
+    "power_cut": {"intro": ["who"], "threat": ["worry"], "remote": ["wait"], "demand": ["yes"]},
+    "new_strain": {"intro": ["who"], "hook": ["worry"], "pressure": ["wait"], "demand": ["yes"]},
     "honest_bank": {"intro": ["who"], "notice": ["doubt"], "check": ["callback"], "bye": ["callback"]},
 }
 RESISTANT = ["who", "doubt", "callback", "refuse", "refuse", "refuse"]

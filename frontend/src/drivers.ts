@@ -1,14 +1,16 @@
 import { PipecatClient } from '@pipecat-ai/client-js'
 import { SmallWebRTCTransport } from '@pipecat-ai/small-webrtc-transport'
 import { WebSocketTransport } from '@pipecat-ai/websocket-transport'
-import type { Key } from './i18n'
+import type { Key, Ui } from './i18n'
 import type { CallDriver, CallEvent, Report } from './types'
 
 /** Empty when this page and the server are the same site, which is how it runs on your own computer. */
 const SERVER = (import.meta.env.VITE_API ?? '').replace(/\/$/, '')
 const JUDGE = new URLSearchParams(location.search).get('judge') ?? ''
 
-export type Config = { mock: boolean; public: boolean; helper: boolean; family: string[]; personas: string[] }
+/** The newest practice call, written from an official warning and approved by a person. */
+export type Strain = { name: Record<Ui, string>; who: Record<Ui, string>; source: { url: string; title: string; date: string } }
+export type Config = { mock: boolean; public: boolean; strain: Strain | null; helper: boolean; family: string[]; personas: string[] }
 let config: Promise<Config> | undefined
 /** Asked once. A server that was asleep gets time to wake up. */
 export const getConfig = () => (config ??= wake().catch((e) => { config = undefined; throw e }))

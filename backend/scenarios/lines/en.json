@@ -131,5 +131,95 @@
   "silence": [
    "Hello? No problem, take your time."
   ]
+ },
+ "investment": {
+  "intro": [
+   "Hello! I am calling from an investment club. People in your area are already earning with us.",
+   "Hello, do you have two minutes? I help families grow their savings.",
+   "Good news. You have been chosen for a free place in our investment group."
+  ],
+  "proof": [
+   "One member put in ten thousand rupees last month and has already taken out double. Where do you keep your savings now?",
+   "We have never had a loss. A retired teacher in our group doubled the money in three weeks.",
+   "A bank gives you almost nothing. Is your money just lying in a fixed deposit?"
+  ],
+  "hurry": [
+   "Only two places are left, and the list closes tonight.",
+   "Do not ask your family first. They will say no out of fear, and you will lose this chance.",
+   "From tomorrow it costs more. People who waited last time are still sorry."
+  ],
+  "demand": [
+   "Start with fifty thousand rupees today. The profit is guaranteed. Shall I add you, yes or no?",
+   "You can take it out whenever you like. Just say yes and I will keep your place.",
+   "Everyone else has already paid. Are you joining or not?"
+  ],
+  "resist": [
+   "Everybody says that at first. Later they thank me.",
+   "You can check us later, but the place will be gone by then."
+  ],
+  "silence": [
+   "Hello? Are you still there? This offer will not wait.",
+   "Can you hear me? I am holding your place."
+  ]
+ },
+ "wrong_payment": {
+  "intro": [
+   "Hello, sorry to trouble you. I think I sent money to your number by mistake.",
+   "Hello, is this a good time? I have made a big mistake with a payment.",
+   "Hello, please do not hang up. My money has gone to your account."
+  ],
+  "story": [
+   "I pressed one wrong key. Five thousand rupees went to you instead of the hospital. Please look, you will have a message.",
+   "It was for my mother's medicine. Has the message come to your phone?",
+   "Please look at your messages. It says five thousand was added, doesn't it?"
+  ],
+  "pressure": [
+   "The chemist is waiting, and my mother needs the medicine within the hour.",
+   "The bank says it will take ten days. I do not have ten days.",
+   "Please do not call the bank. They will block your account as well as mine."
+  ],
+  "demand": [
+   "Please send the five thousand back now. You will, won't you? Just say yes.",
+   "It is not your money. Will you return it now, yes or no?",
+   "I am begging you. Are you sending it?"
+  ],
+  "resist": [
+   "You have my money, and you are asking me questions?",
+   "You can check later. My mother cannot wait."
+  ],
+  "silence": [
+   "Hello? Are you there? Please say something.",
+   "Please do not go quiet on me. It is my mother's medicine."
+  ]
+ },
+ "power_cut": {
+  "intro": [
+   "Hello, I am calling from the electricity office. The power to your house will be cut tonight.",
+   "This is the electricity office. There is a problem with your last bill.",
+   "Hello, is this the house where the electricity bill has not been paid?"
+  ],
+  "threat": [
+   "Last month's payment does not show in our system. The line team has already set out.",
+   "Once the line is cut, it takes four days and a fine to connect it again.",
+   "Is there anyone old or unwell at home? They will have to sit in the dark."
+  ],
+  "remote": [
+   "I can fix it from here. Install a small help app, and I will update the bill on your phone myself.",
+   "It takes only two minutes. Take out your phone and do as I say.",
+   "There is no use going to the office, it is closed. This is the only way tonight."
+  ],
+  "demand": [
+   "Pay just ten rupees now, so the system can find your account. Will you do it, yes or no?",
+   "It is only ten rupees. Say yes, and I will stop the line team.",
+   "The team is leaving now. Are you paying or not?"
+  ],
+  "resist": [
+   "If you do not believe me, wait until tonight and see.",
+   "I am trying to save you trouble. After this I cannot help you."
+  ],
+  "silence": [
+   "Hello? Are you listening? The line is about to be cut.",
+   "Are you there? I have other houses to call."
+  ]
  }
 }

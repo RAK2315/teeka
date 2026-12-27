@@ -67,6 +67,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | আপনি যা বলেন বা টাইপ করেন, সেটা Sarvam AI-তে পাঠানো হয় বোঝার আর স্কোর করার জন্য। লেখাটা আমাদের সার্ভারে সর্বোচ্চ এক ঘণ্টা থাকবে, যাতে আপনি আপনার রিপোর্ট দেখতে পারেন। চাইলে আরও আগেই ডিলিট করে দিতে পারেন। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ফোন কলে স্ক্রিনে একটা বানানো কোড দেখাতে পারে। আপনি যদি কোড বলতে চান, শুধু ওইটা-টাই বলুন। |
 | I understand this is a drill. I will type my replies. | আমি বুঝতে পারছি এটা একটা মহড়া। আমি উত্তরগুলো টাইপ করব। |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | এটা একটা প্র্যাকটিস স্ক্যাম কল, যাতে আপনি আসলটা চিনতে পারেন। একদম ফ্রি আর সেফ, মাত্র ৩ মিনিট। আমি নিজেই আপনাকে পাঠাচ্ছি। নিশ্চিত না হলে আমাকে ফোন করে আগে জিজ্ঞেস করুন।
+{link} |
+| Someone in your family sent you a practice call | আপনার পরিবারের কেউ আপনাকে একটা প্র্যাকটিস কল পাঠিয়েছে |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | একটা কম্পিউটার ভয়েস ৩ মিনিট পর্যন্ত স্ক্যামার হওয়ার ভান করবে। এটা শুধু প্র্যাকটিস, আপনার থেকে কিছু নেওয়া যাবে না, আর আপনি যেকোনো সময় স্টপ করতে পারেন। |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | আপনার পরিবার এই কল শুনতে বা পড়তে পারবে না। শেষে আপনি ঠিক করবেন তাদের জানাতে চান কিনা এটা কেমন হলো। |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | কে পাঠিয়েছে বুঝতে পারছেন না? আগে তাদের ফোন করে জিজ্ঞেস করুন। এটাই সবসময় ঠিক কাজ। |
+| I am ready | আমি রেডি |
+| This sends only the result, never what was said. | এটা শুধু রেজাল্ট পাঠায়, কী বলা হয়েছে তা নয়। |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | শুধু “held firm” বা “gave in” যোগ করা হয়। কোনো নাম নয়, আর আপনি যা বলেছেন তাও নয়। |
 | (spoken) This was a drill. You are safe. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | এটা ছিল একটা অনুশীলন। আপনি নিরাপদ। কোনো পুলিশ নেই, কোনো মামলা নেই, কিছুই বাস্তব ছিল না। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | এটা একটা মহড়া ছিল। আপনি নিরাপদ আছেন। খুব ভালো করেছেন, আপনি চাপের কাছে হার মানেননি। |
@@ -138,6 +148,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | நீங்க சொல்றதையும் டைப் பண்றதையும் Sarvam AI-க்கு அனுப்புவாங்க, அது புரிஞ்சுக்கிட்டு ஸ்கோர் பண்ணப்படும். இந்த டிரான்ஸ்கிரிப்ட் எங்களோட சர்வர்ல அதிகபட்சம் ஒரு மணி நேரம் இருக்கும், அதனால நீங்க உங்க ரிப்போர்ட்டை பார்க்கலாம். அதை நீங்க முன்னாடியே டிலீட் பண்ணிக்கலாம். |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | கால்ல ஸ்கிரீன்ல ஒரு கோடு வரலாம். நீங்க கோடு சொல்லணும்னு நினைச்சா, அந்த ஒண்ணை மட்டும்தான் சொல்லுங்க. |
 | I understand this is a drill. I will type my replies. | இது ஒரு ட்ரில் தான்னு எனக்கு புரியுது. நான் என் பதில்களை டைப் பண்ணுவேன். |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | இது ஒரு practice scam call, அதனால உண்மையானதை நீங்க கண்டுபிடிக்கலாம். இது free மற்றும் safe, 3 நிமிஷம் தான். நான் தான் உங்களுக்கு இதை அனுப்புறேன். Doubt-ஆ இருந்தா, எனக்கு phone பண்ணி முதல்ல கேட்டுக்கோங்க.
+{link} |
+| Someone in your family sent you a practice call | உங்க குடும்பத்துல யாரோ ஒருத்தர் உங்களுக்கு ஒரு practice call அனுப்பியிருக்காங்க. |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | ஒரு computer voice 3 நிமிஷம் வரைக்கும் ஒரு scammer-னா நடிக்கப் போகுது. இது வெறும் practice தான், உங்ககிட்ட இருந்து எதுவுமே எடுக்க முடியாது, நீங்க எப்ப வேணாலும் ஸ்டாப் பண்ணிக்கலாம். |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | உங்க குடும்பத்துல யாராலும் இந்த call-அ கேட்கவோ படிக்கவோ முடியாது. முடிஞ்சதும், இது எப்படி போச்சு-னு அவங்ககிட்ட சொல்லணுமா வேண்டாமானு நீங்களே முடிவு பண்ணிக்கலாம். |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | யார் அனுப்பினாங்க-னு தெரியலையா? அவர்களுக்கு phone பண்ணி முதல்ல கேட்டுக்கோங்க. அதுதான் எப்பவும் சரியான விஷயம். |
+| I am ready | நான் ready-ஆ இருக்கேன். |
+| This sends only the result, never what was said. | இது result-ஐ மட்டும் அனுப்பும், என்ன பேசுனாங்க-னு அனுப்பாது. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | Only “held firm” அல்லது “gave in” சேர்க்கப்படும். பேரு எதுவும் இல்லை, நீங்க பேசுனது எதுவுமே இல்லை. |
 | (spoken) This was a drill. You are safe. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். போலீஸ் இல்லை, வழக்கு இல்லை, எதுவும் உண்மையானது இல்லை. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | இது ஒரு பயிற்சி. நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். மிக நன்றாகச் செய்தீர்கள், அழுத்தத்திற்கு அடிபணியவில்லை. |
@@ -209,6 +229,15 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | మీరు చెప్పేది లేదా టైప్ చేసేది అర్థం చేసుకోవడానికి, స్కోర్ చేయడానికి Sarvam AI కి పంపుతాం. ఈ ట్రాన్స్క్రిప్ట్ మా సర్వర్ లో గరిష్టంగా ఒక గంట ఉంటుంది, మీరు మీ రిపోర్ట్ చూడవచ్చు. మీరు దాన్ని ముందుగానే డిలీట్ చేసుకోవచ్చు. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call జరుగుతున్నప్పుడు screen మీద ఒక fake code కనిపించవచ్చు. మీరు ఏదైనా code చెప్పాలనుకుంటే, ఆ ఒక్కటే చెప్పండి. |
 | I understand this is a drill. I will type my replies. | ఇది కేవలం ఒక డ్రిల్ అని నాకు అర్థమైంది. నేను నా రిప్లైలను టైప్ చేస్తాను. |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | ఇది ఒక ప్రాక్టీస్ స్కామ్ కాల్, కాబట్టి అసలైన దాన్ని మీరు ఈజీగా గుర్తించగలరు. ఇది ఫ్రీగా, సేఫ్‌గా ఉంటుంది, కేవలం 3 నిమిషాలు పడుతుంది. నేనే మీకు ఇది పంపుతున్నాను. మీకు డౌట్ ఉంటే, ముందుగా నాకు కాల్ చేసి అడగండి.\n{link} |
+| Someone in your family sent you a practice call | మీ ఫ్యామిలీలో ఎవరో మీకు ఒక ప్రాక్టీస్ కాల్ పంపించారు |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | ఒక కంప్యూటర్ వాయిస్ 3 నిమిషాల వరకు స్కామర్‌లా మాట్లాడుతుంది. ఇది కేవలం ప్రాక్టీస్ మాత్రమే, మీ నుంచి ఏమీ తీసుకోలేరు, మీరు ఎప్పుడైనా స్టాప్ చేయవచ్చు. |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | మీ ఫ్యామిలీ ఈ కాల్‌ను వినలేరు లేదా చదవలేరు. చివర్లో, ఎలా జరిగిందో వాళ్లకు చెప్పాలా వద్దా అనేది మీరే నిర్ణయించుకోవచ్చు. |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | ఇది ఎవరు పంపించారో తెలియదా? ముందుగా వాళ్లకు కాల్ చేసి అడగండి. అదే ఎప్పుడూ సరైన పని. |
+| I am ready | నేను రెడీ |
+| This sends only the result, never what was said. | ఇది కేవలం రిజల్ట్ మాత్రమే పంపుతుంది, మనం మాట్లాడుకున్నది ఏమీ కాదు. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | కేవలం “held firm” లేదా “gave in” మాత్రమే యాడ్ అవుతుంది. పేరు ఏమీ లేదు, మీరు చెప్పినది కూడా ఏమీ ఉండదు. |
 | (spoken) This was a drill. You are safe. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. ఇదంతా నిజం కాదు. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. పోలీసులు ఎవరూ లేరు, కేసు కూడా లేదు. ఇదంతా నిజం కాదు. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ఇదంతా ఒక డ్రిల్ అండి. మీరు సేఫ్ అండి. మీరు చాలా బాగా చేశారు, ప్రెజర్ కి లొంగలేదు. |
@@ -280,6 +309,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | तुम्ही जे बोलता किंवा टाईप करता ते Sarvam AI कडे समजून घेण्यासाठी आणि स्कोर करण्यासाठी पाठवलं जातं. ट्रान्सक्रिप्ट जास्तीत जास्त एक तास आमच्या सर्व्हरवर राहतं, म्हणजे तुम्हाला तुमचं रिपोर्ट पाहता येईल. तुम्ही ते लवकरही डिलीट करू शकता. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | फोनवर कॉल घेताना स्क्रीनवर एक बनावट कोड दिसू शकतो. तुम्हाला कोड सांगायचा असेल, तर कृपया फक्त तोच वापरा. |
 | I understand this is a drill. I will type my replies. | मला समजतंय की हे फक्त सराव आहे. मी माझे उत्तरं टाईप करेन. |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | हा सराव कॉल आहे, म्हणजे खरा ओळखता येईल. मोफत आणि सुरक्षित आहे, आणि ३ मिनिटेच लागतात. मीच तुम्हाला पाठवलंय. शंका असेल, तर आधी मला फोन करून विचारा.
+{link} |
+| Someone in your family sent you a practice call | तुमच्या कुटुंबातल्या कोणीतरी तुम्हाला सराव कॉल पाठवलाय |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | कॉम्प्युटरचा आवाज ३ मिनिटांसाठी स्कॅमर असल्याचं नाटक करेल. फक्त सराव आहे, तुमच्याकडून काहीही जाणार नाही, आणि तुम्ही कधीही स्टॉप करू शकता. |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | तुमच्या कुटुंबाला हा कॉल ऐकता येणार नाही. शेवटी, कसा झाला हे सांगायचं की नाही, हे तुम्ही ठरवू शकता. |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | कोणी पाठवलंय याची खात्री नाही? आधी त्यांना फोन करून विचारा. तेच योग्य राहील. |
+| I am ready | मी तयार आहे |
+| This sends only the result, never what was said. | यात फक्त निकाल जातो, बोललेलं काहीही जात नाही. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | फक्त “held firm” किंवा “gave in” जोडलं जातं. नाव नाही, आणि तुम्ही काहीही बोललेलं नाही. |
 | (spoken) This was a drill. You are safe. None of it was real. | हा फक्त सराव होता. तुम्ही सुरक्षित आहात. यातील काहीही खरं नव्हतं. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | हा सराव होता. तुम्ही सुरक्षित आहात. पोलीस आणि कोणताही केस नाही. यातील काहीही खरं नव्हतं. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | हा सराव होता. तुम्ही सुरक्षित आहात. तुम्ही खूप छान केलंत, तुम्ही दबावाला बळी पडला नाहीत. |
@@ -351,6 +390,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | તમે જે કહો કે લખો તે Sarvam AI ને સમજવા અને સ્કોર કરવા મોકલાય છે. આ ટ્રાન્સક્રિપ્ટ વધુમાં વધુ એક કલાક આપણા સર્વર પર રહેશે, એટલે તમે તમારો રિપોર્ટ જોઈ શકો. તમે તેને વહેલું પણ ડિલીટ કરી શકો છો. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | Phone call દરમિયાન screen પર કોઈ ખોટો કોડ એટલે OTP દેખાઈ શકે છે. જો તમારે કોડ કહેવો હોય, તો ફક્ત એ જ કહેજો. |
 | I understand this is a drill. I will type my replies. | મને સમજાયું કે આ પ્રેક્ટિસ છે. હું મારા જવાબો ટાઈપ કરીશ. |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | આ પ્રેક્ટિસ સ્કેમ કૉલ છે, જેથી તમે અસલી કૉલ ઓળખી શકો. આ ફ્રી અને સેફ છે, અને 3 મિનિટનો છે. હું જાતે જ તમને આ મોકલી રહ્યો છું. જો ખાતરી ન હોય, તો પહેલાં મને ફોન કરીને પૂછો.
+{link} |
+| Someone in your family sent you a practice call | તમારા પરિવારમાંથી કોઈએ તમને પ્રેક્ટિસ કૉલ મોકલ્યો છે |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | કમ્પ્યુટરનો અવાજ 3 મિનિટ સુધી સ્કેમર હોવાનો નાટક કરશે. આ માત્ર પ્રેક્ટિસ છે, તમારાથી કંઈ લઈ શકાશે નહીં, અને તમે ગમે ત્યારે સ્ટોપ કરી શકો છો. |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | તમારા પરિવારને આ કૉલ સાંભળવા કે વાંચવા મળશે નહીં. અંતે, તમે ઇચ્છો તો જ તેમને જણાવશો કે કેવું રહ્યું. |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | કોણે મોકલ્યું છે એ ખબર ન હોય તો પહેલાં તેમને ફોન કરીને પૂછો. તે હંમેશાં સાચું જ હોય છે. |
+| I am ready | હું તૈયાર છું |
+| This sends only the result, never what was said. | આ માત્ર રિઝલ્ટ મોકલે છે, શું વાત થઈ તે ક્યારેય નહીં. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | માત્ર “મક્કમ રહ્યો” અથવા “હાર માની” ઉમેરવામાં આવે છે. કોઈ નામ નહીં, અને તમે જે કહ્યું તે કંઈ નહીં. |
 | (spoken) This was a drill. You are safe. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. આમાંથી કંઈ જ વાસ્તવિક નહોતું. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. કોઈ પોલીસ કે કેસ નથી. આ બધું નકલી હતું. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | આ તો ખાલી એક પ્રેક્ટિસ હતી. તમે સલામત છો. તમે બહુ સારું કર્યું, દબાણમાં આવીને હાર ન માની. |
@@ -422,6 +471,15 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ನೀವು ಹೇಳೋದು ಅಥವಾ ಟೈಪ್ ಮಾಡೋದು Sarvam AI ಗೆ ಹೋಗುತ್ತೆ, ಅವರು ಅದನ್ನ ಅರ್ಥ ಮಾಡ್ಕೊಂಡು ಸ್ಕೋರ್ ಮಾಡ್ತಾರೆ. ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿ ಈ ಟ್ರಾನ್ಸ್‍ಕ್ರಿಪ್ಟ್ ಒಂದು ಗಂಟೆ ಅಷ್ಟೇ ಉಳಿಯುತ್ತೆ, ಹಾಗಾಗಿ ನೀವು ನಿಮ್ಮ ರಿಪೋರ್ಟ್ ನೋಡಬಹುದು. ಅದನ್ನ ಮೊದಲೇ ಕೂಡ ಡಿಲೀಟ್ ಮಾಡಬಹುದು. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ಫೋನ್ ಕಾಲ್ ಆಗುವಾಗ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಯಾವುದೋ ನಕಲಿ OTP ಕಾಣಿಸಬಹುದು. ಒಂದು ಕೋಡ್ ಹೇಳಬೇಕು ಅಂದ್ರೆ, ಆ OTP ಅನ್ನೇ ಮಾತ್ರ ಬಳಸಿ. |
 | I understand this is a drill. I will type my replies. | ಇದು ಒಂದು ತಾಲೀಮು ಅಂತ ನನಗೆ ಅರ್ಥ ಆಗಿದೆ. ನಾನು ನನ್ನ ಉತ್ತರಗಳನ್ನ ಟೈಪ್ ಮಾಡ್ತೀನಿ. |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | ಇದು practice scam call, ನಿಜವಾದದ್ದನ್ನು ಗುರುತಿಸೋಕೆ. ಇದು free ಮತ್ತು safe, 3 minutes ತೆಗೆದುಕೊಳ್ಳುತ್ತೆ. ನಾನೇ ನಿಮಗೆ ಕಳಿಸ್ತಿದ್ದೀನಿ. ನಿಮಗೆ doubt ಇದ್ರೆ, ಮೊದಲು ನನಗೆ call ಮಾಡಿ ಕೇಳಿ.\n{link} |
+| Someone in your family sent you a practice call | ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಯಾರೋ ನಿಮಗೆ practice call ಕಳಿಸಿದ್ದಾರೆ |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | ಒಂದು computer ಧ್ವನಿ 3 minutes ವರೆಗೆ scammer ತರಹ ಮಾತಾಡ್ತದೆ. ಇದು ಬರೀ practice ಅಷ್ಟೇ, ನಿಮ್ಮಿಂದ ಏನನ್ನೂ ತೆಗೆಯೋಕೆ ಆಗಲ್ಲ, ಮತ್ತು ನೀವು ಯಾವಾಗ ಬೇಕಾದ್ರೂ ಸ್ಟಾಪ್ ಮಾಡಬಹುದು. |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | ನಿಮ್ಮ ಮನೆಯವರಿಗೆ ಈ call ಕೇಳೋಕೆ ಆಗಲ್ಲ, ಓದೋಕೂ ಆಗಲ್ಲ. ಕೊನೆಯಲ್ಲಿ, ಇದು ಹೇಗನ್ನಿಸ್ತು ಅಂತ ಅವರಿಗೆ ಹೇಳೋದಾ ಬೇಡವಾ ಅಂತ ನೀವೇ ಆಯ್ಕೆ ಮಾಡಬಹುದು. |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | ಯಾರು ಕಳಿಸಿದ್ದಾರೆ ಅಂತ doubt ಇದ್ರೆ? ಮೊದಲು ಅವರಿಗೆ call ಮಾಡಿ ಕೇಳಿ. ಅದೇ ಯಾವಾಗಲೂ ಸರಿಯಾದ ಕೆಲಸ. |
+| I am ready | ನಾನು ready |
+| This sends only the result, never what was said. | ಇದು ಬರೀ result ಮಾತ್ರ ಕಳಿಸುತ್ತೆ, ನಾವು ಮಾತಾಡಿದ್ದುಲ್ಲ. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | ಬರೀ “held firm” ಅಥವಾ “gave in” ಮಾತ್ರ ಸೇರಿಸಲಾಗುತ್ತೆ. ಹೆಸರು ಇಲ್ಲ, ಮತ್ತು ನೀವು ಹೇಳಿದ್ದುಲ್ಲ. |
 | (spoken) This was a drill. You are safe. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಅದೆಲ್ಲ ನಿಜವಾಗಿರಲಿಲ್ಲ. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ಪೊಲೀಸ್ ಇಲ್ಲ, ಕೇಸ್ ಇಲ್ಲ. ಯಾವುದೂ ನಿಜವಲ್ಲ. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ಇದು ಒಂದು ಡ್ರಿಲ್ ಆಗಿತ್ತು. ನೀವು ಸೇಫ್ ಆಗಿದ್ದೀರಿ. ನೀವು ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ, ಪ್ರೆಶರ್‌ಗೆ ಬಗ್ಗಲಿಲ್ಲ. |
@@ -493,6 +551,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | നിങ്ങൾ പറയുന്നതും ടൈപ്പ് ചെയ്യുന്നതും Sarvam AI-ലേക്ക് പോകും, അത് മനസ്സിലാക്കാനും സ്കോർ ചെയ്യാനും. ഈ ട്രാൻസ്ക്രിപ്റ്റ് ഞങ്ങളുടെ സെർവറിൽ പരമാവധി ഒരു മണിക്കൂർ ഉണ്ടാകും, അതുകൊണ്ട് നിങ്ങൾക്ക് റിപ്പോർട്ട് കാണാൻ പറ്റും. നേരത്തെ തന്നെ ഡിലീറ്റ് ചെയ്യാനും സാധിക്കും. |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | കോൾ നടക്കുമ്പോൾ സ്ക്രീനിൽ ഒരു കോഡ് വന്നേക്കാം. ഒരു കോഡ് പറയണമെങ്കിൽ, അത് മാത്രം ഉപയോഗിച്ചാൽ മതി. |
 | I understand this is a drill. I will type my replies. | ഇത് ഒരു പ്രാക്ടീസ് ആണെന്ന് എനിക്ക് മനസ്സിലായി. ഞാൻ എന്റെ മറുപടികൾ ടൈപ്പ് ചെയ്യാം. |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | ഇത് ഒരു പ്രാക്ടീസ് സ്കാം കോൾ ആണ്, അതുകൊണ്ട് യഥാർത്ഥ കോൾ തിരിച്ചറിയാമല്ലോ. ഫ്രീയും സേഫുമാണ്, 3 മിനിറ്റ് മതി. ഞാൻ നേരിട്ട് അയക്കുന്നതാണ്. ഉറപ്പില്ലെങ്കിൽ എന്നെ വിളിച്ചു ആദ്യം ചോദിക്കൂ.
+{link} |
+| Someone in your family sent you a practice call | നിങ്ങളുടെ കുടുംബത്തിൽ ആരെങ്കിലും നിങ്ങൾക്ക് ഒരു പ്രാക്ടീസ് കോൾ അയച്ചിട്ടുണ്ട് |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | ഒരു കമ്പ്യൂട്ടർ ശബ്ദം 3 മിനിറ്റ് വരെ സ്കാമർ ആണെന്ന് അഭിനയിക്കും. ഇത് പ്രാക്ടീസ് മാത്രമാണ്, നിങ്ങളിൽ നിന്ന് ഒന്നും എടുക്കാൻ പറ്റില്ല, എപ്പോൾ വേണമെങ്കിലും സ്റ്റോപ്പ് ചെയ്യാം. |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | നിങ്ങളുടെ കുടുംബത്തിന് ഈ കോൾ കേൾക്കാനോ വായിക്കാനോ പറ്റില്ല. അവസാനം, എങ്ങനെയായിരുന്നു എന്ന് അവരോട് പറയണമോ വേണ്ടയോ എന്ന് നിങ്ങൾക്ക് തീരുമാനിക്കാം. |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | ആരാണ് അയച്ചതെന്ന് ഉറപ്പില്ലേ? അവരെ വിളിച്ചു ആദ്യം ചോദിക്കൂ. അതാണ് എപ്പോഴും ശരി. |
+| I am ready | ഞാൻ തയ്യാറാണ് |
+| This sends only the result, never what was said. | ഇത് റിസൾട്ട് മാത്രമേ അയക്കൂ, പറഞ്ഞതൊന്നും അയക്കില്ല. |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | “ഉറച്ചു നിന്നു” അല്ലെങ്കിൽ “വിട്ടുവീഴ്ച ചെയ്തു” മാത്രമേ ചേർക്കൂ. പേരോ പറഞ്ഞതൊന്നും ചേർക്കില്ല. |
 | (spoken) This was a drill. You are safe. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. ഇതൊന്നും real ആയിരുന്നില്ല. |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. പോലീസോ കേസോ ഒന്നുമില്ല. ഇതൊന്നും real അല്ലായിരുന്നു. |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ഇതൊരു drill ആയിരുന്നു. നിങ്ങള്‍ safe ആണ്. നിങ്ങള്‍ നന്നായി ചെയ്തു, pressure-ന് വഴങ്ങിയില്ല. |
@@ -564,6 +632,15 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ਤੁਸੀਂ ਜੋ ਬੋਲਦੇ ਜਾਂ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਹ Sarvam AI ਕੋਲ ਸਮਝੇ ਤੇ ਸਕੋਰ ਕਰਨ ਲਈ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਾਡੇ ਸਰਵਰ ਉੱਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਘੰਟੇ ਲਈ ਰਹੇਗੀ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਆਪਣੀ ਰਿਪੋਰਟ ਵੇਖ ਸਕੋ। ਤੁਸੀਂ ਪਹਿਲਾਂ ਵੀ ਡਿਲੀਟ ਕਰ ਸਕਦੇ ਹੋ। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | ਫ਼ੋਨ ਕਾਲ ਦੌਰਾਨ ਸਕਰੀਨ 'ਤੇ ਇੱਕ ਬਣਾਉਟੀ ਕੋਡ ਆ ਸਕਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਕੋਡ ਬੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਿਰਫ਼ ਉਹੀ ਵਰਤੋ ਜੀ। |
 | I understand this is a drill. I will type my replies. | ਮੈਂ ਸਮਝਦਾ ਹਾਂ ਕਿ ਇਹ ਸਿਰਫ਼ ਇੱਕ ਡਰਿੱਲ ਹੈ। ਮੈਂ ਆਪਣੇ ਜਵਾਬ ਟਾਈਪ ਕਰਾਂਗਾ। |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | ਇਹ ਇੱਕ ਪ੍ਰੈਕਟਿਸ ਸਕੈਮ ਕਾਲ ਹੈ, ਤਾਂ ਕਿ ਤੁਸੀਂ ਅਸਲੀ ਕਾਲ ਪਛਾਣ ਸਕੋ। ਇਹ ਮੁਫ਼ਤ ਤੇ ਸੁਰੱਖਿਅਤ ਹੈ, ਤੇ ਬੱਸ 3 ਮਿੰਟ ਲੱਗਦੇ ਨੇ। ਮੈਂ ਆਪ ਤੁਹਾਨੂੰ ਇਹ ਭੇਜ ਰਿਹਾ ਹਾਂ। ਜੇ ਤੁਹਾਨੂੰ ਯਕੀਨ ਨਾ ਹੋਵੇ, ਤਾਂ ਮੈਨੂੰ ਫੋਨ ਕਰਕੇ ਪਹਿਲਾਂ ਪੁੱਛ ਲਿਓ।\n{link} |
+| Someone in your family sent you a practice call | ਤੁਹਾਡੇ ਪਰਿਵਾਰ 'ਚੋਂ ਕਿਸੇ ਨੇ ਤੁਹਾਨੂੰ ਇੱਕ ਪ੍ਰੈਕਟਿਸ ਕਾਲ ਭੇਜੀ ਹੈ |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | 3 ਮਿੰਟਾਂ ਤੱਕ ਕੰਪਿਊਟਰ ਵਾਲੀ ਆਵਾਜ਼ ਸਕੈਮਰ ਬਣ ਕੇ ਗੱਲ ਕਰੇਗੀ। ਇਹ ਸਿਰਫ਼ ਪ੍ਰੈਕਟਿਸ ਹੈ, ਤੁਹਾਡੇ ਤੋਂ ਕੁਝ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ, ਤੇ ਤੁਸੀਂ ਜਦੋਂ ਮਰਜ਼ੀ ਸਟਾਪ ਕਰ ਸਕਦੇ ਹੋ। |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | ਤੁਹਾਡਾ ਪਰਿਵਾਰ ਕਾਲ ਨਹੀਂ ਸੁਣ ਸਕਦਾ ਤੇ ਨਾ ਪੜ੍ਹ ਸਕਦਾ ਹੈ। ਅਖੀਰ 'ਤੇ, ਤੁਸੀਂ ਆਪ ਫੈਸਲਾ ਕਰੋਂਗੇ ਕਿ ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸਣਾ ਹੈ ਕਿ ਕਿਵੇਂ ਰਿਹਾ। |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | ਯਕੀਨ ਨਹੀਂ ਕਿ ਇਹ ਕਿਸਨੇ ਭੇਜੀ? ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਫੋਨ ਕਰਕੇ ਪੁੱਛ ਲਓ। ਇਹ ਹਮੇਸ਼ਾ ਸਹੀ ਗੱਲ ਹੁੰਦੀ ਹੈ। |
+| I am ready | ਮੈਂ ਤਿਆਰ ਹਾਂ। |
+| This sends only the result, never what was said. | ਇਹ ਸਿਰਫ਼ ਨਤੀਜਾ ਭੇਜਦਾ ਹੈ, ਕਦੇ ਵੀ ਇਹ ਨਹੀਂ ਕਿ ਕੀ ਕਿਹਾ ਗਿਆ ਸੀ। |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | ਸਿਰਫ਼ “ਡਟੀ ਰਿਹਾ” ਜਾਂ “ਹਾਰ ਮੰਨ ਲਈ” ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ। ਕੋਈ ਨਾਂ ਨਹੀਂ, ਤੇ ਤੁਸੀਂ ਜੋ ਕਿਹਾ ਵੀ ਸ਼ਾਮਲ ਨਹੀਂ। |
 | (spoken) This was a drill. You are safe. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਕੋਈ ਪੁਲਿਸ ਨਹੀਂ ਤੇ ਕੋਈ ਕੇਸ ਵੀ ਨਹੀਂ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸੱਚਾ ਨਹੀਂ ਸੀ। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ਇਹ ਇੱਕ ਡਰਿੱਲ ਸੀ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ। ਤੁਸੀਂ ਬਹੁਤ ਵਧੀਆ ਕੀਤਾ, ਦਬਾਅ ਵਿੱਚ ਨਹੀਂ ਆਏ। |
@@ -635,6 +712,16 @@ Please check that each line is natural, polite, and means the same as the Englis
 | What you say or type is sent to Sarvam AI to be understood and scored. The transcript stays on our server for one hour at most, so you can see your report. You can delete it sooner. | ଆପଣ ଯାହା କହନ୍ତି ବା ଲେଖନ୍ତି, ତାହା Sarvam AI କୁ ବୁଝିବା ଓ ସ୍କୋର୍ କରିବା ପାଇଁ ଯାଏ। ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଆମର ସର୍ଭରରେ ଅତିବେଶୀରେ ଗୋଟିଏ ଘଣ୍ଟା ରହେ, ତେଣୁ ଆପଣ ନିଜ ରିପୋର୍ଟ ଦେଖିପାରିବେ। ଆପଣ ତାକୁ ଆଗରୁ ମଧ୍ୟ ଡିଲିଟ୍ କରିପାରିବେ। |
 | A made-up code may appear on the screen during the call. If you want to say a code, use only that one. | phone କଲ୍ ବେଳେ ସ୍କ୍ରିନ୍‌ରେ ଗୋଟିଏ ଜାଲ୍ OTP ଆସିପାରେ। ଯଦି ଆପଣ କୋଡ୍ କହିବାକୁ ଚାହୁଁଛନ୍ତି, ଖାଲି ସେଇ ଗୋଟିଏ ହିଁ ବ୍ୟବହାର କରନ୍ତୁ। |
 | I understand this is a drill. I will type my replies. | ମୁଁ ବୁଝିପାରୁଛି ଏହା ଗୋଟେ ଅଭ୍ୟାସ। ମୁଁ ମୋ ଉତ୍ତର ଟାଇପ୍ କରିବି। |
+| This is a practice scam call, so you can spot a real one. It is free and safe, and takes 3 minutes. I am sending you this myself. If you are not sure, ring me and ask first.
+{link} | ଏହା ଗୋଟେ ଅଭ୍ୟାସ ସ୍କାମ୍ call, ତେଣୁ ତୁମେ ଅସଲିଟାକୁ ଚିହ୍ନିପାରିବ। ଏହା ମାଗଣା ଓ ସୁରକ୍ଷିତ, ମାତ୍ର 3 ମିନିଟ୍ ଲାଗିବ। ମୁଁ ନିଜେ ତୁମକୁ ପଠାଉଛି। ନିଶ୍ଚିତ ନ ହେଲେ, ମତେ phone କରି ପ୍ରଥମେ ପଚାର।
+{link} |
+| Someone in your family sent you a practice call | ତୁମ ପରିବାରର କେହି ଜଣେ ଅଭ୍ୟାସ call ପଠାଇଛନ୍ତି |
+| A computer voice will pretend to be a scammer for up to 3 minutes. It is only practice, nothing can be taken from you, and you can stop at any time. | ଗୋଟିଏ କମ୍ପ୍ୟୁଟର ସ୍ୱର 3 ମିନିଟ୍ ଯାଏଁ ସ୍କାମ୍ କରୁଥିବା ଲୋକ ପରି ଅଭିନୟ କରିବ। ଏହା କେବଳ ଅଭ୍ୟାସ, ତୁମ ପାଖରୁ କିଛି ନେଇହେବ ନାହିଁ, ଆଉ ତୁମେ ଯେକୌଣସି ସମୟରେ ଷ୍ଟପ୍ କରିପାରିବ। |
+| Your family cannot hear or read the call. At the end, you choose whether to tell them how it went. | ତୁମ ପରିବାର ଏହି call ଶୁଣିପାରିବେ ନାହିଁ କି ପଢ଼ିପାରିବେ ନାହିଁ। ଶେଷରେ, ତୁମେ ଚାହିଁଲେ ସେମାନଙ୍କୁ କହିପାରିବ କିପରି ହେଲା। |
+| Not sure who sent this? Ring them and ask first. That is always the right thing to do. | କିଏ ପଠାଇଛି ନିଶ୍ଚିତ ନୁହେଁ? ସେମାନଙ୍କୁ phone କରି ପ୍ରଥମେ ପଚାର। ସବୁବେଳେ ସେଇଟା ହିଁ ଠିକ୍ କାମ। |
+| I am ready | ମୁଁ ପ୍ରସ୍ତୁତ |
+| This sends only the result, never what was said. | ଏହା କେବଳ ଫଳାଫଳ ପଠାଏ, କ’ଣ କୁହାଗଲା କେବେ ପଠାଏ ନାହିଁ। |
+| Only “held firm” or “gave in” is added. No name, and nothing you said. | କେବଳ “ଦୃଢ଼ ରହିଲି” କିମ୍ବା “ହାରିଗଲି” ଯୋଡ଼ାଯାଏ। ନାଁ କିଛି ନୁହେଁ, ଆଉ ତୁମେ ଯାହା କହିଲେ ତାହା ମଧ୍ୟ ନୁହେଁ। |
 | (spoken) This was a drill. You are safe. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଥିରେ କିଛି ବି ସତ ନୁହେଁ। |
 | (spoken) This was a drill. You are safe. There are no police and no case. None of it was real. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଏଠାରେ ପୋଲିସ କିମ୍ବା କେସ୍ ନାହିଁ, ଏଥିରେ କିଛି ସତ ନଥିଲା। |
 | (spoken) This was a drill. You are safe. You did very well, you did not give in to the pressure. | ଏହା ଖାଲି ଗୋଟିଏ ଅଭ୍ୟାସ ଥିଲା। ଆପଣ ସୁରକ୍ଷିତ ଅଛନ୍ତି। ଆପଣ ବହୁତ ଭଲ କଲେ, ଚାପରେ ପଡ଼ିଲେ ନାହିଁ। |

@@ -1,6 +1,6 @@
 import type { Key, Language } from './i18n'
 
-export type Scenario = 'digital_arrest' | 'bank_kyc' | 'family_emergency' | 'mystery'
+export type Scenario = 'digital_arrest' | 'bank_kyc' | 'family_emergency' | 'investment' | 'wrong_payment' | 'power_cut' | 'new_strain' | 'mystery'
 export type Words = { text: string; en: string | null }
 export type Lever = 'authority' | 'fear' | 'urgency' | 'isolation' | 'greed' | 'trust'
 
@@ -27,6 +27,7 @@ export type CallEvent = { t: number } & (
   | { type: 'subtitle'; who: 'caller' | 'user'; turn: number; en: string }
   | { type: 'state'; state: string }
   | { type: 'sms'; code: string }
+  | { type: 'credit' }
   | { type: 'ending'; reason: string; text: string; en: string }
 )
 

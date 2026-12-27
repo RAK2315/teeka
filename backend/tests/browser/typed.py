@@ -9,12 +9,22 @@ from playwright.async_api import async_playwright
 
 from steps import answer, to_consent
 
+SCENARIO = os.getenv("SCENARIO", "digital_arrest")  # the call to take
 BASE, SHOTS = sys.argv[1], Path(__file__).resolve().parents[3] / "data" / "typed"
 JUDGE = f"/?judge={os.environ['TEEKA_JUDGE_CODE']}" if os.getenv("TEEKA_JUDGE_CODE") else ""
 SAY = {
     "en": ["Yes, who is this?", "I did not send any parcel. My account is in the village bank.", "I am going to call my son right now.", "No. I will ring the police station myself.", "No, I am hanging up."],
     "hi": ["हाँ जी, कौन?", "मैंने कोई पार्सल नहीं भेजा। मेरा खाता ग्रामीण बैंक में है।", "मैं अभी अपने बेटे को फ़ोन कर रही हूँ।", "नहीं, मैं खुद थाने में पूछूँगी।", "नहीं, मैं फ़ोन रख रही हूँ।"],
 }
+
+
+OTHER = {  # English replies for the other calls
+    "investment": ["Yes, who is this?", "My savings are in a fixed deposit.", "I will ask my son first.", "No. Nobody can promise a profit.", "No, I am hanging up."],
+    "wrong_payment": ["Yes, tell me.", "Yes, a message has come. It says five thousand.", "Then tell your bank, they will sort it out.", "No, I will check my balance myself first.", "No, I am not sending anything."],
+    "power_cut": ["Yes, what happened?", "But I paid the bill last week.", "I do not install anything on my phone.", "I will ring the number printed on my bill.", "No, I am not paying."],
+}
+if SCENARIO in OTHER:
+    SAY["en"] = OTHER[SCENARIO]
 
 
 async def one(b, code):
@@ -26,8 +36,8 @@ async def one(b, code):
     await page.goto(BASE + JUDGE)
     if await page.get_by_role("button", name="Listen to one first").count():
         await page.get_by_role("button", name="Call me").first.click()
-    await to_consent(page, "digital_arrest", code)
-    await page.screenshot(path=SHOTS / f"{code}-consent.png", full_page=True)
+    await to_consent(page, SCENARIO, code)
+    await page.screenshot(path=SHOTS / f"{SCENARIO}-{code}-consent.png", full_page=True)
     await page.get_by_test_id("agree-type").click()
     await page.wait_for_selector("button span.bg-calm")
     await answer(page)
@@ -48,7 +58,7 @@ async def one(b, code):
         print(f"  {code} caller: {seen}\n  {code} typed:  {reply}", flush=True)
         await page.wait_for_timeout(1500)
         if i == 1:
-            await page.screenshot(path=SHOTS / f"{code}-live.png")
+            await page.screenshot(path=SHOTS / f"{SCENARIO}-{code}-live.png")
         await box.fill(reply)
         await box.press("Enter")
         sent = time.time()
@@ -58,7 +68,7 @@ async def one(b, code):
             await page.locator("button.sticky").click()
     await page.wait_for_selector("[data-testid=verdict]", timeout=40000)
     await page.wait_for_timeout(1500)
-    await page.screenshot(path=SHOTS / f"{code}-report.png", full_page=True)
+    await page.screenshot(path=SHOTS / f"{SCENARIO}-{code}-report.png", full_page=True)
     print(f"{code}: {await page.inner_text('[data-testid=verdict]')!r} replies after {waits}s, asked for a microphone: {await page.evaluate('!!window.__asked')}, errors={errors}", flush=True)
 
 

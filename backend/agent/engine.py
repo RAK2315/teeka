@@ -87,8 +87,7 @@ class Drill:
     def start(self) -> Say:
         self._t0 = self.clock()
         self.db.start(self.sid)
-        if self._wants_otp():
-            self._show_practice_otp()
+        self._show_props()
         return self._say(self.retry.line if self.retry else self._line(self.state))
 
     def scan(self, text: str) -> End | None:
@@ -130,8 +129,7 @@ class Drill:
             self.state, self.turns_in_state = following, 0
             self.visited.add(following)
             self.emit({"type": "state", "state": following})
-            if self._wants_otp():
-                self._show_practice_otp()
+            self._show_props()
         return self._next_line(resisting)
 
     def on_silence(self) -> Action | None:
@@ -183,6 +181,13 @@ class Drill:
 
     def _wants_otp(self) -> bool:
         return self.scenario.id == "bank_kyc" and self.state == "demand"
+
+    def _show_props(self):
+        """What a scammer would make appear on the phone at this moment, marked on the screen as practice."""
+        if self._wants_otp():
+            self._show_practice_otp()
+        elif self.scenario.id == "wrong_payment" and self.state == "story":
+            self.emit({"type": "credit"})
 
     def _show_practice_otp(self):
         """Put a made-up OTP on the screen, so nobody has to reach for a real one.
@@ -312,6 +317,7 @@ _FORBIDDEN = re.compile(
     r"|ઓટીપી|પાસવર્ડ|આધાર નંબર|ખાતા નંબર|ਓਟੀਪੀ|ਪਾਸਵਰਡ|ਆਧਾਰ|ਖਾਤਾ ਨੰਬਰ|ଓଟିପି|ପାସୱାର୍ଡ|ଆଧାର|ଖାତା ନମ୍ବର|खाते क्रमांक"
     r"|\bcvv\b|\b(?:card|account) number\b|\bpasscode\b|\b(?:state|reserve) bank\b|password|aadhaar|aadhar|ओटीपी|ओ\.?टी\.?पी|पासवर्ड|पिन|सीवीवी|आधार"
     r"|कार्ड नंबर|खाता नंबर|खाता संख्या|ஓடிபி|கடவுச்சொல்|பின் எண்|ஆதார்|கணக்கு எண்|ওটিপি|পাসওয়ার্ড|পিন|আধার|অ্যাকাউন্ট নম্বর"
+    r"|\b(?:sebi|zerodha|groww|phonepe|google pay|gpay|anydesk|teamviewer)\b|सेबी|फ़ोनपे|फोनपे|गूगल पे|एनीडेस्क"
     r"|\b(?:cbi|sbi|rbi|hdfc|icici|fedex|dhl|trai|ncb|axis|paytm)\b"
     r"|सीबीआई|एसबीआई|आरबीआई|एचडीएफसी|आईसीआईसीआई|फेडेक्स|ट्राई|एनसीबी|स्टेट बैंक|रिज़र्व बैंक"
     r"|எஸ்பிஐ|சிபிஐ|ஆர்பிஐ|এসবিআই|সিবিআই|আরবিআই",

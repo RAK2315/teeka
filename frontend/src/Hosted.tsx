@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { T } from './i18n'
+import Invite from './Invite'
 import Now from './Now'
 import Stamp from './Stamp'
 import type { Scenario } from './types'
@@ -15,6 +16,9 @@ const DOSES = [
   ['Digital arrest', 'A “police officer” says drugs were found in your parcel.'],
   ['Bank KYC', '“Your bank” wants the code that just arrived on your phone.'],
   ['Family emergency', 'Someone who sounds like your own needs money at once.'],
+  ['Guaranteed profit', 'A friendly “investment adviser” promises to double your savings.'],
+  ['Money by mistake', 'A stranger “sent you ₹5,000” and begs for it back.'],
+  ['Power cut tonight', '“The electricity office” wants ten rupees now, or the lights go out.'],
   ['Mystery call', 'This caller may be honest or may be a scammer. You decide.'],
 ]
 
@@ -35,6 +39,18 @@ export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }
         <video controls preload="none" poster="/poster.jpg" className="mt-12 aspect-video w-full bg-ink" aria-label="Teeka demo video, 2 minutes 59 seconds">
           <source src="/teeka-demo.mp4" type="video/mp4" />
         </video>
+      </section>
+
+      <section id="parents" className="border-t border-ink bg-dose">
+        <div className="mx-auto grid max-w-6xl items-start gap-x-16 gap-y-10 px-6 py-20 md:grid-cols-2 sm:py-28">
+          <div>
+            <h2 className="text-4xl sm:text-6xl">Vaccinate your parents.</h2>
+            <p className="mt-6 text-xl">Send them a practice call on WhatsApp. It opens in their language, tells them what it is, and asks them first.</p>
+            <p className="mt-4 text-xl">You never see or hear what they say. At the end, they choose whether to send you the result.</p>
+            <p className="mt-6 border-l-4 border-calm pl-4 text-lg">The message asks them to ring you if they are unsure. That is already the first good habit.</p>
+          </div>
+          <Invite t={t} language="hi-IN" />
+        </div>
       </section>
 
       <section className="border-y border-ink bg-ink text-paper" aria-labelledby="calls">
@@ -89,7 +105,8 @@ export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }
             <p className="mt-2 text-base text-quiet">{how}</p>
           </li>)}
         </ul>
-        <button onClick={onTry} className="mt-8 min-h-14 rounded-full bg-calm px-7 text-lg font-semibold text-paper hover:brightness-115">Open your card</button>
+        <Results />
+        <button onClick={onTry} className="mt-10 min-h-14 rounded-full bg-calm px-7 text-lg font-semibold text-paper hover:brightness-115">Open your card</button>
       </section>
 
       <Notice onCheck={onCheck} />
@@ -155,6 +172,15 @@ export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }
   )
 }
 
+/** People who pressed “Add my result” after a real call. It stays away until there are enough to mean something. */
+function Results() {
+  const [n, setN] = useState<{ held: number; gave_in: number } | null>(null)
+  useEffect(() => { fetch('/api/results').then((r) => r.json()).then(setN, () => {}) }, [])
+  const all = n ? n.held + n.gave_in : 0
+  if (!n || !(all >= 5)) return null
+  return <p className="mt-12 max-w-3xl text-2xl" data-testid="results"><strong className="font-semibold">{all} calls counted so far.</strong> {n.held} held firm, {n.gave_in} gave in. Each was added by the person who took the call.</p>
+}
+
 const LINES = ['“This is the police.”', '“Your parcel had drugs in it.”', '“Tell no one.”']
 
 function Hero({ onPlay, onTry }: { onPlay: Play; onTry(): void }) {
@@ -177,11 +203,10 @@ function Hero({ onPlay, onTry }: { onPlay: Play; onTry(): void }) {
             <button onClick={() => onPlay('golden', false)} className="min-h-14 rounded-full border-2 border-paper/60 px-6 text-lg font-semibold hover:bg-paper hover:text-ink">Listen to one first</button>
           </div>
           <p className="mt-5 text-base text-paper/80">Free, in English and 10 Indian languages. No sign-up, and you can type if you have no microphone. It is a fake call, and you can stop it any time.</p>
-          <div>
-          </div>
+          <a href="#parents" className="mt-4 inline-flex min-h-11 items-center text-lg font-semibold text-[#7fd0a3] underline underline-offset-4">Send one to your parents</a>
         </div>
         <div className="relative mx-auto w-full max-w-[19rem]">
-          <div className="rings" aria-hidden="true"><i /><i /><i /></div>
+          <div className="rings pointer-events-none" aria-hidden="true"><i /><i /><i /></div>
           <div className="phone relative flex aspect-[39/76] flex-col items-center overflow-hidden rounded-[2.6rem] border-[10px] border-black bg-ink text-center shadow-[0_0_0_2px_#45403a]">
             <p className="w-full bg-alarm py-2.5 text-sm font-semibold">DRILL - NOT A REAL CALL</p>
             <p className="mt-8 text-paper/75">Incoming call</p>

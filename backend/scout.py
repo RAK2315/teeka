@@ -23,7 +23,7 @@ BASE = "https://chat.sarvamclaw.sarvam.ai"
 SITES = ["pib.gov.in", "cybercrime.gov.in", "i4c.mha.gov.in", "mha.gov.in", "rbi.org.in", "npci.org.in", "sancharsaathi.gov.in", "dot.gov.in", "trai.gov.in", "uidai.gov.in", "cert-in.org.in", "incometax.gov.in"]
 SAVED = Path(__file__).parent / "scenarios" / "scams_now.json"  # the last good run, so the page is never empty
 DAY = 24 * 3600
-DRILLS = ("digital_arrest", "bank_kyc", "family_emergency")
+DRILLS = ("digital_arrest", "bank_kyc", "family_emergency", "investment", "wrong_payment", "power_cut")
 
 INSTRUCTIONS = (
     "You keep a short list of phone, message and online scams that Indian government bodies are warning the public about now. "
@@ -32,7 +32,8 @@ INSTRUCTIONS = (
     "sentences an elderly person would understand; the one thing that gives it away, in one sentence; the exact address and "
     "title of the official page you read; that page's date as YYYY-MM-DD, or an empty string if it shows none; and which practice "
     "call is closest: digital_arrest (fake police or officials), bank_kyc (fake bank or a request for a code), "
-    "family_emergency (someone posing as a relative), or none. "
+    "family_emergency (someone posing as a relative), investment (a promise of easy profit), wrong_payment (money sent by mistake), "
+    "power_cut (a connection that will be cut off), or none. "
     "Use only what the page says. Never include phone numbers, links or payment details in the text, never name a victim, and "
     "leave a scam out if you did not read an official page about it."
 )

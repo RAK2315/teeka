@@ -27,6 +27,9 @@ _LEVERS = {
     "resist": {"authority": 0.31, "fear": 0.56, "urgency": 0.07, "isolation": 0.02, "greed": 0.01, "trust": 0.03},
     "silence": {"authority": 0.33, "fear": 0.38, "urgency": 0.22, "isolation": 0.02, "greed": 0.01, "trust": 0.04},
 }
+_LEVERS |= {k: _LEVERS[like] for k, like in {"threat": "escalation", "remote": "verification_bait", "story": "distress", "pressure": "urgency", "hook": "accusation"}.items()}
+_LEVERS |= {"proof": {"authority": 0.02, "fear": 0.01, "urgency": 0.05, "isolation": 0.01, "greed": 0.78, "trust": 0.13},
+            "hurry": {"authority": 0.01, "fear": 0.03, "urgency": 0.41, "isolation": 0.24, "greed": 0.27, "trust": 0.04}}
 _LEVERS |= {k: {"authority": 0.12, "fear": 0.02, "urgency": 0.02, "isolation": 0.01, "greed": 0.01, "trust": 0.82} for k in ("notice", "check", "bye")}
 _STATE_OF, _ENGLISH = {}, {}
 for _lang, _data in _LINES.items():

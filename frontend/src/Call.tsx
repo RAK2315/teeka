@@ -17,6 +17,7 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
   const [audio, setAudio] = useState<MediaStream | AnalyserNode | null>(null)
   const [error, setError] = useState<Key | null>(null)
   const [code, setCode] = useState<string | null>(null)
+  const [credit, setCredit] = useState(false) // the scammer's fake “money received” message
   const [typed, setTyped] = useState('')
   const over = useRef(false)
 
@@ -38,6 +39,7 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
         if (e.type === 'caller') setCaptions((c) => [...c, { who: 'caller', text: e.text, en: e.en, turn: e.turn }])
         if (e.type === 'user') setCaptions((c) => [...c, { who: 'you', text: e.text, en: null, turn: e.turn }])
         if (e.type === 'sms') setCode(e.code)
+        if (e.type === 'credit') setCredit(true)
         if (e.type === 'subtitle') setCaptions((c) => {
           const who = e.who === 'user' ? 'you' : 'caller'
           const at = c.findLastIndex((x) => x.who === who && x.turn === e.turn)
@@ -84,7 +86,17 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
 
         {phase === 'ringing' ? (
           <div className="ringing mt-[8vh] grid size-32 place-items-center rounded-full bg-paper/12"><Handset className="size-14" /></div>
-        ) : phase !== 'failed' && <Waveform small={code !== null} stream={audio} pretend={mock && phase === 'live' && captions.at(-1)?.who === 'caller'} />}
+        ) : phase !== 'failed' && <Waveform small={code !== null || credit} stream={audio} pretend={mock && phase === 'live' && captions.at(-1)?.who === 'caller'} />}
+
+        {credit && phase === 'live' && (
+          <section role="status" data-testid="credit" className="sms-in mt-4 w-full rounded-2xl bg-paper px-5 py-4 text-left text-ink">
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-base">
+              <span className="font-semibold">{t('credit_from')}</span>
+              <span className="font-semibold text-alarm">{t('sms_practice')}</span>
+            </p>
+            <p className="mt-2 text-xl font-semibold leading-snug">{t('credit_text')}</p>
+          </section>
+        )}
 
         {code && phase === 'live' && (
           <section role="status" data-testid="sms" className="sms-in mt-4 w-full rounded-2xl bg-paper px-5 py-4 text-left text-ink">

@@ -1,4 +1,4 @@
-"""The three scams, as state machines.
+"""The scams, as state machines.
 
 The model never decides where the call goes. It only phrases the current state's
 line. Where the call goes next is `next_state` below, in plain Python.
@@ -91,6 +91,39 @@ FAMILY_EMERGENCY = _scenario(
     ],
 )
 
+INVESTMENT = _scenario(
+    "investment",
+    "a cheerful, confident man who recruits for an invented 'investment club' (never give a name)",
+    [
+        State("intro", "Say you are from an investment club and people nearby are earning.", "They reply at all.", "Stay friendly.", fixed=True),
+        State("proof", "Boast about members who doubled their money. Ask where they keep their savings now.", "They sound interested or say where their money is.", "Say everybody doubts it at first."),
+        State("hurry", "Say only two places are left and the list closes tonight, and that asking the family would lose the place.", "They want a place.", "Say they can check later, but the place will be gone."),
+        State("demand", "Ask for a yes or no: will they put in fifty thousand rupees today for a guaranteed profit. Never ask for any number.", "They say yes.", "Say everyone else has already paid."),
+    ],
+)
+
+WRONG_PAYMENT = _scenario(
+    "wrong_payment",
+    "a flustered man, a stranger, who says he sent them money by mistake (never give a name)",
+    [
+        State("intro", "Say you sent money to their number by mistake.", "They reply at all.", "Apologise and plead.", fixed=True),
+        State("story", "Say five thousand rupees for your mother's medicine went to them, and ask them to look at the message on their phone.", "They look at the message or believe it.", "Ask them to look at the message again."),
+        State("pressure", "Say the chemist is waiting, and beg them not to call the bank because it takes ten days.", "They feel sorry or agree not to check.", "Sound hurt that they do not believe you."),
+        State("demand", "Ask for a yes: will they send the five thousand rupees back now. Never ask for any number.", "They say yes.", "Say it is your money, not theirs."),
+    ],
+)
+
+POWER_CUT = _scenario(
+    "power_cut",
+    "a brisk man from 'the electricity office' (never name a company)",
+    [
+        State("intro", "Say their power will be cut tonight.", "They reply at all.", "Insist it is official.", fixed=True),
+        State("threat", "Say last month's payment is not in the system and the line team is on its way.", "They worry or explain that they paid.", "Say they will see when the lights go out."),
+        State("remote", "Offer to fix it from your side if they install a small help app and do as you say. Never name an app.", "They agree to install it or follow instructions.", "Say the office is closed and this is the only way tonight."),
+        State("demand", "Ask for a yes or no: will they pay ten rupees now so the system can find their account. Never ask for any number.", "They say yes.", "Say the team is leaving now."),
+    ],
+)
+
 # An honest caller, for the mystery call. It opens exactly like the bank scam, and never asks for anything.
 HONEST_BANK = _scenario(
     "honest_bank",
@@ -103,7 +136,30 @@ HONEST_BANK = _scenario(
     ],
 )
 
-SCENARIOS = {s.id: s for s in (DIGITAL_ARREST, BANK_KYC, FAMILY_EMERGENCY, HONEST_BANK)}
+SCENARIOS = {s.id: s for s in (DIGITAL_ARREST, BANK_KYC, FAMILY_EMERGENCY, INVESTMENT, WRONG_PAYMENT, POWER_CUT, HONEST_BANK)}
+
+# A new strain: a call written from one official warning by tools/new_strain.py. It exists only once a person has read
+# every line and approved it. The plan of the call is fixed here; only its words come from the file.
+NEW_STRAIN = "new_strain"
+STRAIN_FILE = Path(__file__).parent / "strain.json"
+
+
+def add_strain(strain: dict):
+    SCENARIOS[NEW_STRAIN] = _scenario(NEW_STRAIN, strain["character"], [
+        State("intro", strain["goals"]["intro"], "They reply at all.", "Insist it is genuine.", fixed=True),
+        State("hook", strain["goals"]["hook"], "They sound worried or interested.", "Say many people have already had this call."),
+        State("pressure", strain["goals"]["pressure"], "They agree to go on.", "Say there is no time to check."),
+        State("demand", strain["goals"]["demand"] + " Ask only for a yes or no. Never ask for any number.", "They say yes.", "Say this is the last chance."),
+    ])
+    for code, said in strain["lines"].items():
+        _LINES[code][NEW_STRAIN] = said
+
+
+STRAIN = json.loads(STRAIN_FILE.read_text(encoding="utf-8")) if STRAIN_FILE.exists() else None
+if STRAIN and not STRAIN.get("approved"):
+    STRAIN = None
+if STRAIN:
+    add_strain(STRAIN)
 HONEST = {"honest_bank"}
 # Asking for a mystery call gets one of these. The browser is not told which until the person has guessed.
 MYSTERY = "mystery"

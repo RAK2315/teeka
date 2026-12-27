@@ -25,7 +25,7 @@ from api import check, helper, limits
 from db import DB
 from mock.script import PERSONAS
 from sarvam_rest import get_client
-from scenarios.definitions import HONEST, LANGUAGES, MYSTERY, MYSTERY_CALLS, SCENARIOS, Line
+from scenarios.definitions import HONEST, LANGUAGES, MYSTERY, MYSTERY_CALLS, SCENARIOS, STRAIN, Line
 from scoring.report import build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,6 +90,7 @@ def _session(sid: str) -> dict:
 @app.get("/api/config")
 async def get_config():
     return {"mock": config.is_mock(), "public": config.is_public(), "scenarios": [s for s in SCENARIOS if s not in HONEST] + [MYSTERY], "languages": LANGUAGES,
+            "strain": STRAIN and {k: STRAIN[k] for k in ("name", "who", "source")},
             "helper": bool(config.helper()), "family": [] if config.is_public() else list(family_voice.SENTENCES), "personas": PERSONAS if config.is_mock() else []}
 
 

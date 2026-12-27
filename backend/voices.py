@@ -5,6 +5,8 @@ catalogue gives no text description or gender. `python backend/tools/audition.py
 renders them so a person can listen and choose.
 """
 
+from scenarios.definitions import STRAIN
+
 VOICES = {
     "hi-IN": {
         "officer": "ashok_hi_news",           # news delivery: formal and unhurried, reads as official
@@ -90,10 +92,12 @@ SHORTLIST = {  # no voice appears in both lists, so the two officers can never b
     "senior": ["mahesh_hi_documentary", "anand_hi_documentary", "ratan_hi_documentary"],
 }
 
-CALLER_ROLE = {"digital_arrest": "officer", "bank_kyc": "bank", "family_emergency": "relative", "honest_bank": "bank"}
+CALLER_ROLE = {"digital_arrest": "officer", "bank_kyc": "bank", "family_emergency": "relative", "honest_bank": "bank",
+               "investment": "relative", "wrong_payment": "relative", "power_cut": "officer"}
 PACE = {"officer": 0.95, "senior": 0.9}
 
 
 def voice_for(language: str, scenario: str, speaker: str) -> str:
     """speaker is 'caller', 'senior' or 'guide'."""
-    return VOICES[language][CALLER_ROLE[scenario] if speaker == "caller" else speaker]
+    role = CALLER_ROLE.get(scenario) or STRAIN["voice"]  # a new strain names its own
+    return VOICES[language][role if speaker == "caller" else speaker]

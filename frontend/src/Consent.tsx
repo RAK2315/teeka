@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, getConfig, problem, type Config } from './drivers'
 import FamilyVoice from './FamilyVoice'
-import type { Key, Language, T } from './i18n'
+import type { Key, Language, T, Ui } from './i18n'
 import type { Scenario } from './types'
 
 export type Choice = { sid: string; persona?: string; typing?: boolean }
@@ -56,7 +56,7 @@ export default function Consent({ t, language, english, onEnglish, scenario, onS
 
       <section aria-labelledby="consent" className="mt-6">
         <h1 id="consent" className="text-4xl sm:text-5xl">{t('consent_title')}</h1>
-        <p className="mt-5 text-xl">{scenario !== 'mystery' && t('consent_who')}<strong className="font-semibold">{t(`scenario_${scenario}_who`)}</strong></p>
+        <p className="mt-5 text-xl">{scenario !== 'mystery' && t('consent_who')}<strong className="font-semibold">{scenario === 'new_strain' ? config?.strain?.who[english ? 'en' : (language.slice(0, 2) as Ui)] : t(`scenario_${scenario}_who`)}</strong></p>
         <p className="mt-4 border-l-4 border-alarm pl-4 text-xl font-semibold">{t('consent_stop')}</p>
         <p className="mt-4">{t('consent_pressure')}</p>
         <p className="mt-4">{t('consent_numbers')}</p>

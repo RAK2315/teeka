@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { readCard } from './card'
 import { EnglishToggle } from './Consent'
-import { LANGUAGES, type Language, type T } from './i18n'
+import { getConfig, type Strain } from './drivers'
+import { LANGUAGES, type Language, type T, type Ui } from './i18n'
+import Invite from './Invite'
 import Stamp from './Stamp'
 import Now from './Now'
 import type { Scenario } from './types'
 
-export const SCENARIOS: Scenario[] = ['digital_arrest', 'bank_kyc', 'family_emergency', 'mystery']
+export const SCENARIOS = ['digital_arrest', 'bank_kyc', 'family_emergency', 'investment', 'wrong_payment', 'power_cut', 'mystery'] as const satisfies Scenario[]
 
 /** The vaccine card is the menu: each practice call is a dose, and the card shows which ones worked. */
 export default function Home({ t, language, onLanguage, english, onEnglish, first, onNext, onDemo, onCheck, onHelp, onHome }: {
@@ -15,6 +17,10 @@ export default function Home({ t, language, onLanguage, english, onEnglish, firs
 }) {
   const [card] = useState(readCard)
   const [chosen, choose] = useState<Scenario>(() => first ?? SCENARIOS.find((s) => card[s] === 'booster') ?? SCENARIOS.find((s) => !card[s]) ?? 'digital_arrest')
+  const [strain, setStrain] = useState<Strain | null>(null)
+  useEffect(() => { getConfig().then((c) => setStrain(c.strain), () => {}) }, [])
+  const doses: Scenario[] = strain ? ['new_strain', ...SCENARIOS] : [...SCENARIOS]
+  const ui = english ? 'en' : (language.slice(0, 2) as Ui)
   return (
     <main className="mx-auto max-w-2xl px-5 pb-40 pt-6 sm:pb-16">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
@@ -37,16 +43,19 @@ export default function Home({ t, language, onLanguage, english, onEnglish, firs
 
         <fieldset className="grid grid-cols-2">
           <legend className="sr-only">{t('choose')}</legend>
-          {SCENARIOS.map((s, i) => (
-            <label key={s} className={`relative flex cursor-pointer flex-col items-center gap-2 border-rule px-3 pb-4 pt-5 text-center has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 ${i % 2 ? '' : 'border-r'} ${i < 2 ? 'border-b' : ''} ${chosen === s ? 'bg-dose' : 'hover:bg-ink/4'}`}>
+          {doses.map((s, i) => (
+            <label key={s} className={`relative flex cursor-pointer flex-col items-center gap-2 border-rule px-3 pb-4 pt-5 text-center has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 ${i === doses.length - 1 && i % 2 === 0 ? 'col-span-2' : i % 2 ? '' : 'border-r'} ${i < doses.length - (doses.length % 2 || 2) ? 'border-b' : ''} ${chosen === s ? 'bg-dose' : 'hover:bg-ink/4'}`}>
               <input type="radio" name="scenario" value={s} checked={chosen === s} onChange={() => choose(s)} className="absolute left-3 top-3 size-5 accent-ink" />
               <Stamp dose={card[s]} n={i + 1} className="size-20 sm:size-24" />
-              <span className="text-lg font-semibold leading-tight">{t(`scenario_${s}`)}</span>
+              <span className="text-lg font-semibold leading-tight">{s === 'new_strain' ? strain!.name[ui] : t(`scenario_${s}`)}</span>
+              {s === 'new_strain' && <span className="rounded-full bg-ink px-3 py-0.5 text-base text-paper">{t('scenario_new_strain')}</span>}
               <span className={`text-base leading-tight ${card[s] === 'held' ? 'text-calm' : card[s] ? 'text-alarm' : 'text-quiet'}`}>{t(card[s] === 'held' ? 'dose_held' : card[s] ? 'dose_booster' : 'dose_new')}</span>
             </label>
           ))}
         </fieldset>
-        <p className="border-t border-rule px-5 py-4 sm:px-7" aria-live="polite">{t(`scenario_${chosen}_who`)}</p>
+        <p className="border-t border-rule px-5 py-4 sm:px-7" aria-live="polite">
+          {chosen === 'new_strain' ? <>{strain?.who[ui]} {strain && <a href={strain.source.url} target="_blank" rel="noreferrer" title={strain.source.title} className="underline underline-offset-4">{t('new_strain_from')} ↗</a>}</> : t(`scenario_${chosen}_who`)}
+        </p>
       </section>
 
       {/* On a phone the call button stays in reach of a thumb. */}
@@ -56,7 +65,17 @@ export default function Home({ t, language, onLanguage, english, onEnglish, firs
         </button>
       </div>
 
-      <div className="mt-6 grid gap-3">
+      <details className="group mt-6 rounded-xl border-2 border-ink">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          {t('invite_link')}<span aria-hidden="true" className="text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <div className="px-5 pb-6">
+          <p className="mb-5">{t('invite_intro')}</p>
+          <Invite t={t} language={language} />
+        </div>
+      </details>
+
+      <div className="mt-3 grid gap-3">
         <button onClick={onCheck} className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border-2 border-ink px-5 py-3 text-left text-lg font-semibold hover:bg-ink hover:text-paper">
           {t('check_link')}<span aria-hidden="true">→</span>
         </button>
