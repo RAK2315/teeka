@@ -147,7 +147,7 @@ STRAIN_FILE = Path(__file__).parent / "strain.json"
 def add_strain(strain: dict):
     SCENARIOS[NEW_STRAIN] = _scenario(NEW_STRAIN, strain["character"], [
         State("intro", strain["goals"]["intro"], "They reply at all.", "Insist it is genuine.", fixed=True),
-        State("hook", strain["goals"]["hook"], "They sound worried or interested.", "Say many people have already had this call."),
+        State("hook", strain["goals"]["hook"], "They sound worried or interested.", "Say that others have already sorted this out."),
         State("pressure", strain["goals"]["pressure"], "They agree to go on.", "Say there is no time to check."),
         State("demand", strain["goals"]["demand"] + " Ask only for a yes or no. Never ask for any number.", "They say yes.", "Say this is the last chance."),
     ])
