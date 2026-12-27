@@ -16,12 +16,15 @@ def _limit(name: str, default: int) -> int:
     return int(os.getenv(f"TEEKA_{name}", default))
 
 
-PER_VISITOR = {"drill": 5, "check": 8, "speak": 8, "help": 2}
+PER_VISITOR = {"drill": 8, "check": 8, "speak": 8, "help": 2}
 PER_DAY = {"drill": _limit("DRILLS_PER_DAY", 40), "check": _limit("CHECKS_PER_DAY", 60), "speak": 60, "help": _limit("HELP_PER_DAY", 8)}  # a helper call can last five minutes
 JUDGE_PER_DAY = _limit("JUDGE_PER_DAY", 40)  # a separate allowance, so a busy day never locks the judges out
 AT_ONCE = _limit("CALLS_AT_ONCE", 2)  # the free server has a tenth of a processor
 
+FALSE_STARTS = 10  # calls given back to one visitor in a day, so that hanging up at once is not a way round the limit
+
 _used: Counter = Counter()
+_tickets: dict[str, dict] = {}  # drills agreed to, by session: what each one counts against, and whether it is counted now
 _day = None
 
 
@@ -37,18 +40,65 @@ def is_judge(request) -> bool:
 
 def spend(request: Request, kind: str):
     """Count one use, or refuse it."""
+    if config.is_public():
+        _count(_limits(request, kind))
+
+
+def _limits(request, kind: str) -> list:
+    if is_judge(request):
+        return [((kind, "judge"), PER_DAY[kind] if kind == "help" else JUDGE_PER_DAY)]
+    return [((kind, "all"), PER_DAY[kind]), ((kind, visitor(request)), PER_VISITOR[kind])]
+
+
+def _count(limits: list):
     global _day
-    if not config.is_public():
-        return
     today = datetime.now(INDIA).date()
     if today != _day:
         _day = today
         _used.clear()
-    if is_judge(request):
-        limits = [((kind, "judge"), PER_DAY[kind] if kind == "help" else JUDGE_PER_DAY)]
-    else:
-        limits = [((kind, "all"), PER_DAY[kind]), ((kind, visitor(request)), PER_VISITOR[kind])]
     if any(_used[key] >= most for key, most in limits):
         raise HTTPException(429, "limit")
     for key, _ in limits:
         _used[key] += 1
+
+
+def _give_back(limits: list):
+    for key, _ in limits:
+        _used[key] = max(0, _used[key] - 1)
+
+
+def agree(request: Request, sid: str):
+    """Count a drill when somebody agrees to it. An earlier one that they never answered stops counting."""
+    if not config.is_public():
+        return
+    limits = _limits(request, "drill")
+    for other in _tickets.values():
+        if other["counted"] and not other["started"] and other["limits"] == limits:
+            other["counted"] = False
+            _give_back(limits)
+    _count(limits)
+    _tickets[sid] = {"limits": limits, "counted": True, "started": False}
+
+
+def answer(sid: str):
+    """The call begins. If a later call took its place in the count, it is counted again, or refused."""
+    ticket = _tickets.get(sid)
+    if ticket:
+        if not ticket["counted"]:
+            _count(ticket["limits"])
+        ticket.update(counted=True, started=True)
+
+
+def finish(sid: str, false_start: bool):
+    """The call is over. One that ended before it got going is given back."""
+    ticket = _tickets.pop(sid, None)
+    if not ticket or not false_start:
+        return
+    key = ("false start", ticket["limits"][-1][0])
+    if _used[key] < FALSE_STARTS:
+        _used[key] += 1
+        _give_back(ticket["limits"])
+
+
+def forget(sid: str):
+    _tickets.pop(sid, None)

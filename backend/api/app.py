@@ -35,6 +35,7 @@ DIST = ROOT / "frontend" / "dist"
 db = DB()
 webrtc = SmallWebRTCRequestHandler()
 calls: dict[str, asyncio.Task] = {}
+FALSE_START_MS = 20_000
 retries: dict[str, Retry] = {}  # sessions that replay one moment of an earlier drill
 
 
@@ -58,6 +59,7 @@ async def _forget_old():
             if sid not in calls:
                 db.delete(sid)
                 retries.pop(sid, None)
+                limits.forget(sid)
         await asyncio.sleep(300)
 
 
@@ -116,7 +118,7 @@ async def consent(sid: str, body: Consent, request: Request):
     if not session["consent_at"]:
         if config.is_public() and len(calls) >= limits.AT_ONCE:
             raise HTTPException(503, "busy")
-        limits.spend(request, "drill")
+        limits.agree(request, sid)
     db.consent(sid)
     return {"ok": True}
 
@@ -140,6 +142,13 @@ def _may_start(session: dict):
         raise HTTPException(403, "the drill cannot start without consent")
     if session["started_at"] or session["id"] in calls:
         raise HTTPException(409, "this drill has already been run")
+    limits.answer(session["id"])
+
+
+def _false_start(sid: str) -> bool:
+    """Over within seconds, before the person said anything: a wrong press, or a connection that failed."""
+    session = db.session(sid)
+    return bool(session) and (session["ended_ms"] or 0) < FALSE_START_MS and not db.turns(sid)
 
 
 def _begin(session: dict, connection, persona: str) -> asyncio.Task:
@@ -148,7 +157,7 @@ def _begin(session: dict, connection, persona: str) -> asyncio.Task:
     drill = Drill(sid, session["scenario"], session["language"], get_client(), db, scripted=clips is not None, retry=retries.get(sid))
     task = asyncio.create_task(run_call(connection, drill, clips=clips, persona=persona if persona in PERSONAS else "wavering"))
     calls[sid] = task
-    task.add_done_callback(lambda t: (calls.pop(sid, None), _log_failure(t)))
+    task.add_done_callback(lambda t: (calls.pop(sid, None), limits.finish(sid, _false_start(sid)), _log_failure(t)))
     return task
 
 

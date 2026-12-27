@@ -96,21 +96,59 @@ def hosted(http, monkeypatch):
     monkeypatch.setenv("TEEKA_PUBLIC", "1")
     monkeypatch.setenv("TEEKA_ORIGINS", "https://teeka.example")
     monkeypatch.setenv("TEEKA_JUDGE_CODE", "let-me-in")
-    limits._used.clear()
+    limits._used.clear(), limits._tickets.clear()
     yield http
-    limits._used.clear()
+    limits._used.clear(), limits._tickets.clear()
 
 
 def agree(http, **headers):
-    return http.post(f"/api/sessions/{new(http)}/consent", json={"agreed": True}, headers=headers)
+    """Agree to a call and answer it."""
+    sid = new(http)
+    r = http.post(f"/api/sessions/{sid}/consent", json={"agreed": True}, headers=headers)
+    limits.answer(sid)
+    return r
 
 
 def test_a_hosted_copy_limits_each_visitor_but_not_the_judges(hosted):
     me = {"cf-connecting-ip": "1.1.1.1"}
-    assert [agree(hosted, **me).status_code for _ in range(6)] == [200] * 5 + [429]
+    assert [agree(hosted, **me).status_code for _ in range(limits.PER_VISITOR["drill"])] == [200] * limits.PER_VISITOR["drill"]
+    assert agree(hosted, **me).status_code == 429
     assert agree(hosted, **{"cf-connecting-ip": "2.2.2.2"}).status_code == 200
     assert agree(hosted, **me, **{"x-teeka-judge": "let-me-in"}).status_code == 200
     assert agree(hosted, **me, **{"x-teeka-judge": "guess"}).status_code == 429
+
+
+def test_a_call_nobody_answered_does_not_count(hosted):
+    me = {"cf-connecting-ip": "4.4.4.4"}
+    sids = []
+    for _ in range(limits.PER_VISITOR["drill"] + 5):
+        sids.append(new(hosted))
+        assert hosted.post(f"/api/sessions/{sids[-1]}/consent", json={"agreed": True}, headers=me).status_code == 200
+    assert limits._used["drill", "4.4.4.4"] == limits._used["drill", "all"] == 1
+    limits.answer(sids[0])  # going back to an earlier one counts it again
+    assert limits._used["drill", "4.4.4.4"] == 2
+
+
+def test_a_false_start_is_given_back_but_not_for_ever(hosted):
+    me, used = {"cf-connecting-ip": "5.5.5.5"}, []
+    for _ in range(limits.FALSE_STARTS + 2):
+        sid = new(hosted)
+        hosted.post(f"/api/sessions/{sid}/consent", json={"agreed": True}, headers=me)
+        limits.answer(sid)
+        limits.finish(sid, false_start=True)
+        used.append(limits._used["drill", "5.5.5.5"])
+    assert used == [0] * limits.FALSE_STARTS + [1, 2]
+
+
+def test_what_is_a_false_start(http):
+    db, sid = api_module.db, new(http)
+    db.end(sid, "hung_up", 2_000)
+    assert api_module._false_start(sid)
+    db.add_turn(sid, 0, "intro", "a", "a", "b", 1_000)
+    assert not api_module._false_start(sid)  # the person had spoken
+    silent = new(http)
+    db.end(silent, "timeout", 60_000)
+    assert not api_module._false_start(silent)  # a minute of silence is still a call
 
 
 def test_a_hosted_copy_has_a_daily_total(hosted, monkeypatch):
