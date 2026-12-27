@@ -1,7 +1,7 @@
 """Speech services: real Sarvam ones, or mocks with the same place in the pipeline."""
 
 import config
-from voices import CALLER_ROLE, PACE, voice_for
+from voices import PACE, role_for, voice_for
 
 
 # How long a silence ends the person's turn. Sarvam's default is 1000; shorter answers sooner but cuts in on slow speakers.
@@ -10,12 +10,11 @@ PAUSE_MS = 700
 
 def tts_settings(language: str, scenario: str, speaker: str):
     from pipecat.services.sarvam.tts import SarvamTTSService
-    role = CALLER_ROLE[scenario] if speaker == "caller" else speaker
     return SarvamTTSService.Settings(
         model="bulbul:v4-flash",  # leave this out and it can fall back to v3, whose voices differ
         voice=voice_for(language, scenario, speaker),
         language=language,
-        pace=PACE.get(role, 1.0),
+        pace=PACE.get(role_for(scenario, speaker), 1.0),
         min_buffer_size=30,
     )
 

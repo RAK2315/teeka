@@ -2,7 +2,10 @@
 import asyncio
 from types import SimpleNamespace
 
-from agent.services import build
+import pytest
+
+from agent.services import build, tts_settings
+from scenarios.definitions import LANGUAGES, SCENARIOS
 
 
 def test_live_model_settings_are_accepted(monkeypatch):
@@ -19,3 +22,10 @@ def test_live_model_settings_are_accepted(monkeypatch):
         assert "reasoning_effort" not in sent and sent["max_tokens"] == 120
 
     asyncio.run(check())
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS)
+def test_every_live_call_has_its_voices(scenario):
+    for language in LANGUAGES:
+        for speaker in {s.speaker for s in SCENARIOS[scenario].states.values()} | {"guide"}:
+            assert tts_settings(language, scenario, speaker).voice

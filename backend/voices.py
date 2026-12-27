@@ -97,7 +97,12 @@ CALLER_ROLE = {"digital_arrest": "officer", "bank_kyc": "bank", "family_emergenc
 PACE = {"officer": 0.95, "senior": 0.9}
 
 
+def role_for(scenario: str, speaker: str) -> str:
+    """speaker is 'caller', 'senior' or 'guide'. A new strain names its own caller's role."""
+    if speaker != "caller":
+        return speaker
+    return CALLER_ROLE.get(scenario) or STRAIN["voice"]
+
+
 def voice_for(language: str, scenario: str, speaker: str) -> str:
-    """speaker is 'caller', 'senior' or 'guide'."""
-    role = CALLER_ROLE.get(scenario) or STRAIN["voice"]  # a new strain names its own
-    return VOICES[language][role if speaker == "caller" else speaker]
+    return VOICES[language][role_for(scenario, speaker)]
