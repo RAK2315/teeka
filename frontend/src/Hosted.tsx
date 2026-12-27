@@ -18,6 +18,12 @@ const DOSES = [
   ['Mystery call', 'This caller may be honest or may be a scammer. You decide.'],
 ]
 
+const PEOPLE = [
+  ['A mother', 'Held firm for all 57 seconds.', 'Her first full live call. A few seconds of it are in the video above, with her permission.'],
+  ['A neighbour, 60', 'Gave away his bank on the first try. On the second he was scared, and still held firm.', 'He practised twice.'],
+  ['A grandmother', 'Gave in twice, then held firm.', 'She practised with the video above.'],
+]
+
 export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }: { t: T; onPlay: Play; onTry(): void; onCheck(): void; onHelp?(): void; onPractise(s: Scenario): void }) {
   return (
     <main lang="en" className="overflow-x-clip">
@@ -75,7 +81,14 @@ export default function Hosted({ t, onPlay, onTry, onCheck, onHelp, onPractise }
             <p className="mt-1 text-lg">{b}</p>
           </li>)}
         </ul>
-        <p className="mt-14 max-w-3xl border-l-4 border-calm pl-5 text-xl"><strong className="font-semibold">On 27 December a real mother took her first full call.</strong> She held firm for all 57 seconds. A few seconds of it are in the video above, with her permission.</p>
+        <h3 className="mt-20 text-3xl sm:text-4xl">The first people to practise</h3>
+        <ul className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {PEOPLE.map(([who, what, how]) => <li key={who} className="border-t-2 border-calm pt-4">
+            <p className="font-head text-2xl font-semibold">{who}</p>
+            <p className="mt-2 text-xl">{what}</p>
+            <p className="mt-2 text-base text-quiet">{how}</p>
+          </li>)}
+        </ul>
         <button onClick={onTry} className="mt-8 min-h-14 rounded-full bg-calm px-7 text-lg font-semibold text-paper hover:brightness-115">Open your card</button>
       </section>
 
@@ -155,8 +168,8 @@ function Hero({ onPlay, onTry }: { onPlay: Play; onTry(): void }) {
       <div className="mx-auto grid min-h-[min(100dvh,60rem)] max-w-6xl items-center gap-x-10 gap-y-12 px-6 py-12 md:grid-cols-[1.25fr_1fr]">
         <div>
           <p className="font-head text-3xl font-semibold">Teeka <span lang="hi" className="font-normal text-paper/75">टीका</span></p>
-          <h1 className="mt-8 text-[2.6rem] sm:text-6xl lg:text-7xl">Everyone built a filter. <span className="block text-[#7fd0a3]">We built a vaccine.</span></h1>
-          <p className="mt-7 max-w-lg text-xl text-paper/85">A practice scam call that teaches people to hang up on the real one.</p>
+          <h1 className="mt-8 text-[2.6rem] sm:text-6xl lg:text-7xl">Would your mother hang up? <span className="block text-[#7fd0a3]">Find out safely in 3 minutes.</span></h1>
+          <p className="mt-7 max-w-lg text-xl text-paper/85">Everyone built a filter. We built a vaccine: a practice scam call that teaches people to hang up on the real one.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <button onClick={onTry} className="flex min-h-16 items-center gap-4 rounded-full bg-[#7fd0a3] px-8 py-4 text-xl font-semibold text-ink hover:bg-paper">
               <Handset small /> Call me

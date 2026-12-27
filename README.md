@@ -1,6 +1,8 @@
 # Teeka
 
-**Everyone built a filter. We built a vaccine.**
+**Would your mother hang up? Find out safely in 3 minutes.**
+
+Everyone built a filter. We built a vaccine.
 
 A consented practice scam call, in ten Indian languages and English, that shows you exactly where you gave in. Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
@@ -40,11 +42,19 @@ In the bank drill, a made-up OTP arrives on the screen just as the caller asks f
 
 The pictures come from simulated drills, and live calls use the same screens.
 
+### The first people to practise
+
+| Who | What happened | How they practised |
+|---|---|---|
+| A mother | Held firm for all 57 seconds | Her first full live call, on 27 December. A few seconds of it are in the demo, with her permission |
+| A neighbour, 60 | Gave away his bank on the first try. On the second he was scared, and still held firm | Practised twice |
+| A grandmother | Gave in twice, then held firm | Practised with the demo video |
+
+Two of the three gave in at first and held firm after practising, which is the whole idea of Teeka. The mother's visit also improved it: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.
+
 ### Same parent, two real calls
 
 These are live Teeka calls, with the caller's lines written by the model as the call went. The parent is played by an AI voice reading prepared replies. You can [listen to both](https://teeka-scam-drill.vercel.app).
-
-On 27 December a real mother took her first full call. She held firm for all 57 seconds, and a few seconds of it are in the demo, shown with her permission. Her visit also improved Teeka: two false starts had used up the day's free calls, so calls that nobody answers, or that end before they get going, no longer count.
 
 | | First call: "the police" | Second call: "her bank" |
 |---|---|---|
@@ -261,7 +271,7 @@ Calls and screens in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, 
 
 | Next step | Where it stands today |
 |---|---|
-| **Real families** | One real mother has taken a call and held firm. The other calls here use an AI voice as the person, so more families come next |
+| **Real families** | A mother, a neighbour and a grandmother have [practised](#the-first-people-to-practise). The recorded calls here use an AI voice as the person, and more families come next |
 | **Native speakers** | All ten Indian languages are live. The safety text has been checked by translating it back to English, and native speakers come next |
 | **A relative's voice** | A full family call works on the live service with an AI voice as the relative. A real relative comes next |
 | **Even faster replies** | About 1.5 seconds now. The next gain is in how Teeka detects the end of a sentence |
