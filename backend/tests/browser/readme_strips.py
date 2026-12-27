@@ -1,4 +1,4 @@
-"""Joins the README's phone pictures into two strips, so they stay one size on GitHub.  python readme_strips.py"""
+"""Joins the README's phone pictures into three strips, so they stay one size on GitHub.  python readme_strips.py"""
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -8,6 +8,7 @@ IMAGES, FONTS = ROOT / "docs" / "images", ROOT / "video" / "public" / "fonts"
 STRIPS = {
     "strip-drill": [("You agree first", "phone-consent"), ("The pressure starts", "phone-otp"), ("See where you gave in", "phone-report"), ("Learn what to say", "phone-moment")],
     "strip-more": [("Try that moment again", "phone-retry"), ("Is this real?", "phone-check"), ("In your own language", "tamil-phone-call")],
+    "strip-new": [("Your vaccine card", "phone-card"), ("Scams going round", "phone-now"), ("Talk it through", "phone-helper")],
 }
 
 

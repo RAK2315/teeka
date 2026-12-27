@@ -45,9 +45,11 @@ These are live Teeka calls, with the caller's lines written by the model as the 
 - An open model on **Token Factory** (Gemma 4) says why in a sentence or two, and **Bulbul** reads the result aloud.
 - One button then starts the practice call closest to that scam.
 
+![Three phone screens: the vaccine card with one stamp earned and one booster due, a new scam warning with what gives it away, and the calm helper answering in Bengali](docs/images/strip-new.png)
+
 **Scams going round now.** Scammers change their story, so Teeka keeps up. Once a day a Sarvam **Managed Agent** searches government sites, reads the new warnings, and returns each scam with what gives it away and the page it came from. Code drops anything without an official page, and anything containing a link or a long number. Where a scam matches a practice call, one press starts it.
 
-**Talk it through** is for the minutes after a real call. A calm helper, built on Sarvam **Voice Agents**, listens in the person's own language and asks one question at a time. If money has gone or a code was shared, it says it is not their fault and sends them to 1930 and their bank first. It never asks for a number, never says a call was genuine, and never promises the money back.
+**Talk it through** is for the minutes after a real call. A calm helper, built on Sarvam **Voice Agents**, listens in the person's own language and asks one question at a time. If the caller claimed to be the police, its first reply says that nobody is ever arrested over a phone call, and to hang up. If money has gone or a code was shared, it says it is not their fault and sends them to 1930 and their bank first. It never asks for a number, never says a call was genuine, and never promises the money back.
 
 Teeka always points people to a real check: its calmest result is "no clear signs", with how to confirm. The advice is fixed text, never improvised by a model, and whatever you check stays unsaved.
 

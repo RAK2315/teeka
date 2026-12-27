@@ -2,6 +2,8 @@
 
   TEEKA_MOCK=0 python backend/main.py --port 7865
   python backend/tests/browser/helper_live.py hi ta ...
+
+SHOT=1 also keeps a picture of the screen and the helper's voice for each reply, in data/helper.
 """
 import asyncio, base64, json, os, sys, time, wave
 from pathlib import Path
@@ -14,6 +16,7 @@ from call import HOOK  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
 T0 = time.time()
+SHOT = bool(os.getenv("SHOT"))
 BASE, OUT = os.getenv("CAP_BASE", "http://localhost:7865"), ROOT / "data" / "helper"
 SAY = {
     "hi": ["मुझे बैंक से फ़ोन आया था। बोले खाता बंद हो जाएगा, और मैंने घबराकर ओटीपी बता दिया।", "ठीक है, मैं अभी एक नौ तीन शून्य पर फ़ोन करती हूँ। धन्यवाद।"],
@@ -30,7 +33,7 @@ SAY = {
 
 
 async def talk(browser, rest, code):
-    page = await (await browser.new_context(viewport={"width": 390, "height": 844})).new_page()
+    page = await (await browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2 if SHOT else 1)).new_page()
     errors, lines, sound, play = [], [], bytearray(), {"end": 0.0, "first": 0.0}
     page.on("pageerror", lambda e: errors.append(str(e)))
     await page.add_init_script(HOOK)
@@ -69,14 +72,20 @@ async def talk(browser, rest, code):
         assert play["first"] > after, f"{code}: no reply. {await page.locator('main').inner_text()}"
     await quiet(began)
     waits = [play["first"] - began]
-    for wav in spoken:
+    OUT.mkdir(exist_ok=True)
+
+    def save(name, pcm):
+        with wave.open(str(OUT / f"{name}.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(bytes(pcm))
+    for n, wav in enumerate(spoken, 1):
         await page.evaluate("b => __v.say(b)", base64.b64encode(wav).decode())
-        said = time.time()
+        said, begin = time.time(), len(sound)
         await quiet(said)
         waits.append(play["first"] - said)
-    OUT.mkdir(exist_ok=True)
-    with wave.open(str(OUT / f"{code}.wav"), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(bytes(sound))
+        if SHOT:
+            save(f"{code}-reply{n}", sound[begin:])
+            await page.screenshot(path=OUT / f"{code}-reply{n}.png")
+    save(code, sound)
     end = page.get_by_role("button", name="End the call")
     if await end.count():
         await end.click()
