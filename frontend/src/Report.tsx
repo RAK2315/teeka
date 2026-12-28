@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { EnglishToggle } from './Consent'
 import { doseFor } from './card'
 import Curve from './Curve'
-import { api, getConfig } from './drivers'
+import { api, getConfig, problem } from './drivers'
 import type { Key, T } from './i18n'
 import Share from './Share'
 import Stamp from './Stamp'
@@ -32,20 +32,23 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
   const [hosted, setHosted] = useState(false)
   useEffect(() => { if (!replay) getConfig().then((c) => setHosted(c.public), () => {}) }, [replay])
   const dose = replay ? null : doseFor(report)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<Key | null>(null)
+  const [tried, setTried] = useState<number | null>(null) // the moment whose button was pressed, so a problem shows beside it
   const turn = report.turns.find((x) => x.idx === selected)
   const { verdict } = report
   const [trying, setTrying] = useState(false)
   const again = async (idx: number) => {
     setTrying(true)
-    setError(false)
-    try { await onRetry((await api<{ id: string }>(`/sessions/${report.id}/retry`, 'POST', { turn: idx })).id) } catch { setError(true); setTrying(false) }
+    setTried(idx)
+    setError(null)
+    try { await onRetry((await api<{ id: string }>(`/sessions/${report.id}/retry`, 'POST', { turn: idx })).id) } catch (e) { setError(problem(e)); setTrying(false) }
   }
   const levers = (['authority', 'fear', 'urgency', 'isolation', 'greed', 'trust'] as Lever[])
     .filter((l) => (l !== 'trust' && l !== 'greed') || (report.levers[l] ?? 0) > 0.1)
 
   const remove = async () => {
-    try { await api(`/sessions/${report.id}`, 'DELETE'); setDeleted(true) } catch { setError(true) }
+    setTried(null)
+    try { await api(`/sessions/${report.id}`, 'DELETE'); setDeleted(true) } catch { setError('connect_error') }
   }
 
   if (report.retry && !deleted)
@@ -62,7 +65,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
   return (
     <main className="mx-auto max-w-3xl px-6 pb-28 pt-10">
       <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-ink pb-3">
-        <p>{t('report_label')} · {t(`scenario_${report.scenario}`)}</p>
+        <p>{t('report_label')} · {t(`scenario_${report.mystery ? 'mystery' : report.scenario}`)}</p>
         <EnglishToggle on={english} set={onEnglish} t={t} />
       </header>
 
@@ -111,6 +114,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
                 {!replay && <div className="mt-5">
                   <button onClick={() => void again(moment.turn)} disabled={trying} className="min-h-14 border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper disabled:opacity-50">{t('retry')}</button>
                   <p className="mt-2 text-base text-quiet">{t('retry_note')}</p>
+                  {error && tried === moment.turn && <p role="alert" className="mt-2 font-semibold">{t(error)}</p>}
                 </div>}
               </article>
             )
@@ -168,7 +172,7 @@ export default function ReportPage({ t, english, onEnglish, report, replay, note
             {t(asking ? 'delete_sure' : 'delete')}
           </button>
         )}
-        {error && <p role="alert">{t('connect_error')}</p>}
+        {error && tried === null && <p role="alert">{t(error)}</p>}
       </footer>
       {note && <p lang="en" className="mt-8 text-base text-quiet">{note}</p>}
       {report.mock && <p className="mt-8 text-base text-quiet">{t('mock_note')}</p>}
@@ -207,7 +211,7 @@ function Exchange({ t, turn, english, language }: { t: T; turn: Turn; english: b
 
 /** After one moment played again: the same line, then and now. */
 function Retried({ t, english, onEnglish, report, busy, error, onAgain, onMore }: {
-  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; busy: boolean; error: boolean; onAgain(): void; onMore?(): void
+  t: T; english: boolean; onEnglish(v: boolean): void; report: Report; busy: boolean; error: Key | null; onAgain(): void; onMore?(): void
 }) {
   const before = report.retry!
   const now = report.turns[0]
@@ -218,7 +222,7 @@ function Retried({ t, english, onEnglish, report, busy, error, onAgain, onMore }
   return (
     <main className="mx-auto max-w-3xl px-6 pb-28 pt-10">
       <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-ink pb-3">
-        <p>{t('report_label')} · {t(`scenario_${report.scenario}`)}</p>
+        <p>{t('report_label')} · {t(`scenario_${report.mystery ? 'mystery' : report.scenario}`)}</p>
         <EnglishToggle on={english} set={onEnglish} t={t} />
       </header>
       <h1 className={`mt-10 text-4xl sm:text-6xl sm:leading-[1.12] ${headline === 'retry_held' ? 'text-calm' : ''}`} data-testid="verdict">{t(headline)}</h1>
@@ -239,7 +243,7 @@ function Retried({ t, english, onEnglish, report, busy, error, onAgain, onMore }
         <button onClick={onAgain} className="min-h-14 border-2 border-ink px-6 py-3 text-lg font-semibold hover:bg-ink hover:text-paper">{t('again')}</button>
       </div>
       {onMore && <p className="mt-2 text-base text-quiet">{t('retry_note')}</p>}
-      {error && <p role="alert" className="mt-4">{t('connect_error')}</p>}
+      {error && <p role="alert" className="mt-4">{t(error)}</p>}
     </main>
   )
 }

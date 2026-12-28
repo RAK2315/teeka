@@ -158,6 +158,7 @@
  "err_wrong_type": "Teeka can read JPG, PNG and PDF files.",
  "err_nothing_read": "Teeka could not find enough to check. Try a clearer photo or say a little more.",
  "err_check_failed": "The check did not work. Please try again.",
+ "err_check_limit": "Today’s free checks are used up. Please try again tomorrow. If money has already gone, call 1930 now.",
  "retry": "Try this moment again",
  "retry_note": "By pressing this you agree to one more fake line. Say “stop” any time.",
  "retry_held": "This time you held firm.",

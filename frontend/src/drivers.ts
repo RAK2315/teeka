@@ -56,7 +56,8 @@ export function liveCall(sid: string, hosted: boolean, persona?: string, typing 
     connect(on) {
       let done = false
       const over = () => { if (!done && !closed) { done = true; on.over() } }
-      const fail = (key: 'mic_error' | 'connect_error') => { if (!done && !closed) { done = true; on.failed(key) } }
+      // Hang up too: without that, a caller nobody can answer goes on talking behind the error.
+      const fail = (key: 'mic_error' | 'connect_error') => { if (!done && !closed) { done = closed = true; audio?.pause(); void client?.disconnect().catch(() => {}); on.failed(key) } }
       client = new PipecatClient({
         transport: socket ?? new SmallWebRTCTransport(),
         enableMic: !typing,

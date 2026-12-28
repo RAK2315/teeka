@@ -50,3 +50,15 @@ def test_every_stop_word_the_consent_screen_promises_works():
 def test_talking_about_a_closed_account_is_not_the_stop_word():
     assert not is_stop("আপনারা কি আমার অ্যাকাউন্ট বন্ধ করে দেবেন?")
     assert is_stop("বন্ধ করুন") and is_stop("এটা বন্ধ করো, আমি পারছি না")
+
+
+@pytest.mark.parametrize("text", ["I will call 1930 right now.", "मैं 1930 पर फ़ोन करूँगी।", "मैं एक नौ तीन शून्य पर फ़ोन करूँगी", "one nine three zero", "nineteen thirty", "I will dial 112", "193"])
+def test_saying_you_will_call_the_helpline_is_not_reading_out_a_code(text):
+    assert not has_credential(text, 3)
+    assert MASK not in mask(text, 3)
+
+
+@pytest.mark.parametrize("text", ["193045", "1 9 3 0 4 5", "112233", "1930, 482913", "482 913", "eleven twenty"])
+def test_a_code_that_starts_like_a_helpline_is_still_a_code(text):
+    assert has_credential(text, 3)
+    assert MASK in mask(text, 3)

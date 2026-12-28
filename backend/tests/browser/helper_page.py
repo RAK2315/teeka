@@ -44,7 +44,7 @@ async def main():
         await page.get_by_role("button", name="शांत सहायक").click()
         await page.wait_for_timeout(400); await page.screenshot(path=SHOTS / "help1.png", full_page=True)
         start = page.get_by_role("button", name="बात शुरू कीजिए")
-        await start.click(); await page.get_by_test_id("helper-line").wait_for(); await page.wait_for_timeout(500)
+        await start.click(); await page.get_by_test_id("helper-line").wait_for(); await page.wait_for_timeout(900)
         await page.screenshot(path=SHOTS / "help2.png")
         text = await page.locator("main").inner_text()
         assert "9876" not in text and "••••••" in text, text
@@ -53,7 +53,7 @@ async def main():
         await page.get_by_role("button", name="कॉल खत्म कीजिए").click(); await page.wait_for_timeout(500)
         assert await live() == 0, "microphone left on after hanging up"
         await page.screenshot(path=SHOTS / "help3.png", full_page=True)
-        await page.get_by_role("button", name="फिर से बात कीजिए").click(); await page.get_by_test_id("helper-line").wait_for(); assert await live() == 1
+        await page.get_by_role("button", name="फिर से बात कीजिए").click(); await page.get_by_test_id("helper-line").wait_for(); await page.wait_for_timeout(700); assert await live() == 1
         sockets[-1].send(json.dumps({"type": "server.action.interaction_end", "origin": "server", "timestamp": 1}))
         again = page.get_by_role("button", name="फिर से बात कीजिए"); await again.wait_for(); await page.wait_for_timeout(300)
         assert await live() == 0, "microphone left on after the helper hung up"

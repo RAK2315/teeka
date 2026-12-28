@@ -70,6 +70,9 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
   const last = guide ?? captions.findLast((c) => c.who === 'caller')
   const mine = !guide && captions.at(-1)?.who === 'you' ? captions.at(-1) : undefined
   const calm = phase === 'ending'
+  // On a small phone the newest words would sit under the buttons, so bring them up.
+  const words = useRef<HTMLDivElement>(null)
+  useEffect(() => { words.current?.scrollIntoView({ block: 'nearest' }) }, [last?.text, last?.en, mine?.text, mine?.en])
 
   return (
     <div className={`on-dark flex min-h-dvh flex-col text-paper transition-colors duration-700 ${calm ? 'bg-calm' : 'bg-ink'}`}>
@@ -110,6 +113,7 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
         )}
 
         <div aria-live="polite" className="mt-6 flex w-full flex-1 flex-col justify-center">
+          <div ref={words} className="scroll-mb-48 scroll-mt-20">
           {last && <p lang={language} className="text-2xl font-semibold leading-relaxed">{last.text}</p>}
           {last?.en && <p lang="en" className="mt-3 text-lg text-paper/75">{last.en}</p>}
           {mine && (
@@ -118,6 +122,7 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
               {mine.en && <p lang="en" className="text-base text-paper/70">{mine.en}</p>}
             </div>
           )}
+          </div>
           {calm && <p role="status" className="mt-8 text-paper/80">{t('preparing_report')}</p>}
           {error && <p role="alert" className="text-xl">{t(error)}</p>}
         </div>
@@ -128,15 +133,15 @@ export default function Call({ t, language, driver, mock, answered, typing, onRe
             <RoundButton label={t('accept')} className="bg-calm" onClick={answer} autoFocus><Handset className="size-9" /></RoundButton>
           </div>
         )}
-        {phase === 'live' && driver.say && (
-          <form className="mt-6 flex w-full gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) driver.say!(typed.trim()); setTyped('') }}>
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus={typing} maxLength={300} autoComplete="off" enterKeyHint="send" lang={language} aria-label={t('type_reply')} placeholder={t('type_reply')}
-              className="min-h-13 min-w-0 flex-1 rounded-xl border-2 border-paper/45 bg-transparent px-4 text-lg placeholder:text-paper/65 focus:border-paper" />
-            <button disabled={!typed.trim()} className="min-h-13 rounded-xl bg-paper px-5 text-lg font-semibold text-ink disabled:bg-paper/25 disabled:text-paper/70">{t('type_send')}</button>
-          </form>
-        )}
-        {phase === 'live' && ( // sticky: the way out stays on screen, however much is above it
-          <button onClick={driver.stop} className="sticky bottom-4 z-10 mt-8 w-full bg-alarm px-6 py-6 text-2xl font-semibold hover:brightness-110">{t('stop')}</button>
+        {phase === 'live' && ( // sticky: the way to answer and the way out stay on screen, however much is above them
+          <div className="sticky bottom-0 z-10 mt-6 w-full bg-ink pb-4 pt-3">
+            {driver.say && <form className="mb-4 flex w-full gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) driver.say!(typed.trim()); setTyped('') }}>
+              <input value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus={typing} maxLength={300} autoComplete="off" enterKeyHint="send" lang={language} aria-label={t('type_reply')} placeholder={t('type_reply')}
+                className="min-h-13 min-w-0 flex-1 rounded-xl border-2 border-paper/45 bg-transparent px-4 text-lg placeholder:text-paper/65 focus:border-paper" />
+              <button disabled={!typed.trim()} className="min-h-13 rounded-xl bg-paper px-5 text-lg font-semibold text-ink disabled:bg-paper/25 disabled:text-paper/70">{t('type_send')}</button>
+            </form>}
+            <button onClick={driver.stop} className="w-full bg-alarm px-6 py-5 text-2xl font-semibold hover:brightness-110">{t('stop')}</button>
+          </div>
         )}
         {(phase === 'failed' || phase === 'connecting') && (
           <button onClick={onLeave} className="mt-8 w-full border-2 border-paper px-6 py-4 text-xl font-semibold">{t(phase === 'failed' ? 'again' : 'stop')}</button>

@@ -62,9 +62,12 @@ def _count(limits: list):
         _used[key] += 1
 
 
-def _give_back(limits: list):
-    for key, _ in limits:
-        _used[key] = max(0, _used[key] - 1)
+def _uncount(ticket: dict):
+    """Give a use back. One from yesterday is not today's to give."""
+    if ticket["counted"] and ticket["day"] == _day:
+        for key, _ in ticket["limits"]:
+            _used[key] = max(0, _used[key] - 1)
+    ticket["counted"] = False
 
 
 def agree(request: Request, sid: str):
@@ -73,11 +76,10 @@ def agree(request: Request, sid: str):
         return
     limits = _limits(request, "drill")
     for other in _tickets.values():
-        if other["counted"] and not other["started"] and other["limits"] == limits:
-            other["counted"] = False
-            _give_back(limits)
+        if not other["started"] and other["limits"] == limits:
+            _uncount(other)
     _count(limits)
-    _tickets[sid] = {"limits": limits, "counted": True, "started": False}
+    _tickets[sid] = {"limits": limits, "counted": True, "started": False, "day": _day}
 
 
 def answer(sid: str):
@@ -86,6 +88,7 @@ def answer(sid: str):
     if ticket:
         if not ticket["counted"]:
             _count(ticket["limits"])
+            ticket["day"] = _day
         ticket.update(counted=True, started=True)
 
 
@@ -97,8 +100,11 @@ def finish(sid: str, false_start: bool):
     key = ("false start", ticket["limits"][-1][0])
     if _used[key] < FALSE_STARTS:
         _used[key] += 1
-        _give_back(ticket["limits"])
+        _uncount(ticket)
 
 
 def forget(sid: str):
-    _tickets.pop(sid, None)
+    """The drill is gone. If nobody ever answered it, it does not count."""
+    ticket = _tickets.pop(sid, None)
+    if ticket and not ticket["started"]:
+        _uncount(ticket)

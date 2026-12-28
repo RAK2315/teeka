@@ -42,6 +42,7 @@ export default function Consent({ t, language, english, onEnglish, scenario, onS
     try {
       await onStart({ sid: await sessionId(), persona: config?.mock ? persona : undefined, typing })
     } catch (e) {
+      if ((e as Error).message === 'no such session') session.current = null // the server restarted: the next press starts afresh
       setError(problem(e))
       setBusy(false)
     }

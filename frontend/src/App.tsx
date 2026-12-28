@@ -22,7 +22,7 @@ type Screen =
   | { at: 'consent'; scenario: Scenario }
   | { at: 'check' }
   | { at: 'help' }
-  | { at: 'call'; driver: CallDriver; mock: boolean; answered?: boolean; typing?: boolean }
+  | { at: 'call'; driver: CallDriver; mock: boolean; speaks?: Language; answered?: boolean; typing?: boolean }
   | { at: 'guess'; report: Report }
   | { at: 'report'; report: Report; replay: boolean; note?: string }
 
@@ -48,7 +48,14 @@ export default function App() {
   const t = translator(ui)
 
   useEffect(() => { document.documentElement.lang = ui; void load(ui).then(redraw, () => {}) }, [ui])
-  useEffect(() => { scrollTo(0, 0) }, [screen.at])
+  // Every screen starts at its top, except that a link to one section (/#parents) opens there.
+  const section = useRef(START.at === 'landing' ? location.hash.slice(1) : '')
+  useEffect(() => {
+    const to = section.current && document.getElementById(section.current)
+    section.current = ''
+    if (to) to.scrollIntoView({ behavior: 'instant' })
+    else scrollTo(0, 0)
+  }, [screen.at])
   // A sleeping server takes a while to wake, so knock as soon as somebody arrives.
   useEffect(() => { if (!isDemo) getConfig().then((c) => setHelper(c.helper), () => {}) }, [isDemo])
 
@@ -58,10 +65,9 @@ export default function App() {
     loading.current = true
     const golden: Golden = await fetch(`/replay/${name}.json`).then((r) => r.json()).finally(() => { loading.current = false })
     setDemo(golden)
-    setLanguage(golden.report.language)
     // /demo#report opens the sample report directly
     if (reportOnly) return setScreen({ at: 'report', report: golden.report, replay: true, note: golden.note })
-    setScreen({ at: 'call', driver: replayCall(golden), mock: golden.placeholder, answered: HOSTED && !isDemo })
+    setScreen({ at: 'call', driver: replayCall(golden), mock: golden.placeholder, speaks: golden.report.language, answered: HOSTED && !isDemo })
   }
   useEffect(() => {
     if (isDemo) void playDemo()
@@ -88,7 +94,7 @@ export default function App() {
   }
 
   if (screen.at === 'call')
-    return <Call t={t} language={language} driver={screen.driver} mock={screen.mock} answered={screen.answered} typing={screen.typing} onReport={finished} onLeave={demo && HOSTED ? () => go(START) : home} />
+    return <Call t={t} language={screen.speaks ?? language} driver={screen.driver} mock={screen.mock} answered={screen.answered} typing={screen.typing} onReport={finished} onLeave={demo && HOSTED ? () => go(START) : home} />
   if (screen.at === 'guess')
     return <Guess t={t} english={english} report={screen.report} onAgain={home} onReport={() => setScreen({ at: 'report', report: screen.report, replay: false })} />
   if (screen.at === 'report')

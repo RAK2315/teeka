@@ -9,7 +9,7 @@ type Sign = { name: 'threat' | 'secrecy' | 'rush' | 'money' | 'secret_code' | 'l
 type Result = { level: 'strong' | 'some' | 'none'; scam: number; signs: Sign[]; drill: Scenario; text: string; why: string | null }
 type Way = 'photo' | 'voice' | 'text'
 
-const ERRORS: Key[] = ['err_too_large', 'err_wrong_type', 'err_nothing_read', 'err_check_failed']
+const ERRORS: Key[] = ['err_check_limit', 'err_too_large', 'err_wrong_type', 'err_nothing_read', 'err_check_failed']
 const LIMIT = 30_000
 
 /** Is this real? A letter, message or call from life, checked for the signs scammers leave. */
@@ -36,7 +36,8 @@ export default function Check({ t, language, english, onEnglish, onBack, onPract
     setBusy(true)
     setError(null)
     try { setResult(await ask()) } catch (e) {
-      setError(ERRORS.find((k) => k === `err_${(e as Error).message}`) ?? 'err_check_failed')
+      const said = (e as Error).message
+      setError(ERRORS.find((k) => k === `err_${said === 'limit' ? 'check_limit' : said}`) ?? 'err_check_failed')
     }
     setBusy(false)
   }
@@ -67,6 +68,7 @@ export default function Check({ t, language, english, onEnglish, onBack, onPract
     const said = [own(`check_${result!.level}`), result!.why, own('check_do_1'), own('check_do_2')].filter(Boolean).join(' ')
     speech.current?.pause()
     try {
+      setError(null)
       speech.current = new Audio(URL.createObjectURL(await speak(language, said.slice(0, 600))))
       await speech.current.play()
     } catch { setError('err_check_failed') }

@@ -23,4 +23,4 @@ export async function load(ui: Ui) {
 }
 
 export const translator = (ui: Ui): T => (key, values = {}) =>
-  (tables[ui]?.[key] ?? en[key]).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''))
+  (tables[ui]?.[key] ?? en[key] ?? '').replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''))

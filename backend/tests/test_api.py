@@ -129,6 +129,22 @@ def test_a_call_nobody_answered_does_not_count(hosted):
     assert limits._used["drill", "4.4.4.4"] == 2
 
 
+def test_a_call_nobody_answered_stops_counting_when_it_is_forgotten(hosted):
+    sid = new(hosted)
+    assert hosted.post(f"/api/sessions/{sid}/consent", json={"agreed": True}, headers={"cf-connecting-ip": "6.6.6.6"}).status_code == 200
+    assert limits._used["drill", "all"] == 1
+    limits.forget(sid)
+    assert limits._used["drill", "all"] == limits._used["drill", "6.6.6.6"] == 0
+
+
+def test_yesterdays_calls_do_not_change_todays_count(hosted):
+    assert agree(hosted, **{"cf-connecting-ip": "7.7.7.7"}).status_code == 200
+    sid = next(iter(limits._tickets))
+    limits._tickets[sid]["day"] = "yesterday"
+    limits.finish(sid, false_start=True)
+    assert limits._used["drill", "all"] == 1
+
+
 def test_a_false_start_is_given_back_but_not_for_ever(hosted):
     me, used = {"cf-connecting-ip": "5.5.5.5"}, []
     for _ in range(limits.FALSE_STARTS + 2):

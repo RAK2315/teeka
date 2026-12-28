@@ -34,8 +34,8 @@ def _norm(text: str) -> str:
 
 _WORDS = {_norm(k).lower(): v for k, v in _WORDS.items()}
 # English speakers also say a code in pairs: "forty eight, twenty nine, thirteen".
-_TENS = {"twenty", "thirty", "forty", "fourty", "fifty", "sixty", "seventy", "eighty", "ninety"}
-_TWO_DIGITS = {"ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"}
+_TENS = {"twenty": 2, "thirty": 3, "forty": 4, "fourty": 4, "fifty": 5, "sixty": 6, "seventy": 7, "eighty": 8, "ninety": 9}
+_TWO_DIGITS = {w: 10 + i for i, w in enumerate(("ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"))}
 _REPEAT = {_norm(k): n for k, n in {"double": 2, "triple": 3, "डबल": 2, "ट्रिपल": 3, "டபுள்": 2, "ডাবল": 2}.items()}
 # Combining marks belong to the word, so \w alone would split Indic words.
 _MARKS = "".join(chr(c) for c in range(0x0900, 0x0D80) if unicodedata.category(chr(c)).startswith("M"))
@@ -44,35 +44,44 @@ _SEPARATORS = re.compile(r"^[\s\-.,/:।|]*$")
 # 2,00,000 or ₹200,000: an amount of money, not a credential. Still masked when saved.
 _AMOUNT = re.compile(r"(?:(?:₹|rs\.?|रु\.?)\s*[\d,]+)|\b\d{1,2}(?:,\d{2})+,\d{3}\b|\b\d{1,3},\d{2},\d{3}\b|\b[\d,]+\s*(?:रुपये|रुपए|रुपया|लाख|हज़ार|हजार|rupees|ரூபாய்|লাখ|টাকা|రూపాయ|లక్ష|रुपय|રૂપિયા|લાખ|ರೂಪಾಯಿ|ಲಕ್ಷ|രൂപ|ലക്ഷം|ਰੁਪਏ|ਲੱਖ|ଟଙ୍କା|ଲକ୍ଷ)", re.I)
 
+# "I will call 1930" is the best answer there is, so the public helplines are never taken for a code. 193 is 1930 half heard.
+_HELPLINES = {"1930", "193", "112", "100"}
+
 MASK = "[number hidden]"
 
 
 def _digit_runs(text: str) -> list[tuple[int, int, int]]:
-    """(start, end, count) of each run of digits, spoken or written, ignoring separators."""
-    runs, start, end, count, repeat = [], None, 0, 0, 1
+    """(start, end, count) of each run of digits, spoken or written, ignoring separators and the public helplines."""
+    runs, start, end, digits, count, repeat, tens = [], None, 0, "", 0, 1, False
+
+    def close():
+        if start is not None and digits not in _HELPLINES:
+            runs.append((start, end, count))
+
     for m in _TOKEN.finditer(text):
         token = m.group().lower()
         value = unicodedata.digit(token, None) if len(token) == 1 else None
         if value is None:
-            value = 0 if token in _TENS or token in _TWO_DIGITS else _WORDS.get(token)
+            value = _TENS.get(token, _TWO_DIGITS.get(token, _WORDS.get(token)))
         joined = start is None or _SEPARATORS.match(text[end:m.start()])
         if token in _REPEAT:
             if start is None or not joined:
-                if start is not None:
-                    runs.append((start, end, count))
-                start, count = m.start(), 0
+                close()
+                start, digits, count, tens = m.start(), "", 0, False
             end, repeat = m.end(), _REPEAT[token]
             continue
         if value is None or not joined:
-            if start is not None:
-                runs.append((start, end, count))
-            start, count, repeat = None, 0, 1
+            close()
+            start, digits, count, repeat, tens = None, "", 0, 1, False
         if value is not None:
             if start is None:
-                start, count = m.start(), 0
-            end, count, repeat = m.end(), count + repeat * (2 if token in _TWO_DIGITS else 1), 1
-    if start is not None:
-        runs.append((start, end, count))
+                start, digits, count = m.start(), "", 0
+            if tens and 0 < value < 10 and token not in _TENS:  # "forty eight" is 48, not 408
+                digits = digits[:-1]
+            tens = token in _TENS
+            end, digits = m.end(), digits + (f"{value}0" if tens else str(value) * repeat)
+            count, repeat = count + repeat * (2 if token in _TWO_DIGITS else 1), 1
+    close()
     return runs
 
 

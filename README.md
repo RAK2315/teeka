@@ -229,6 +229,7 @@ It works straight away. With `TEEKA_MOCK=1`, the default, everything runs agains
 | `python backend/tools/check_distress.py`, `check_disclosure.py`, `check_signs.py` | Tests Prism's questions on known answers (uses credits) |
 | `python backend/tools/check_clone.py` | Voice cloning end to end, with an AI voice as the relative (uses credits) |
 | `python backend/tests/browser/typed.py http://localhost:7860 en` | A whole call with typed replies, in a browser with no microphone |
+| `python backend/tests/browser/small_phone.py http://localhost:7874 shots` | Typed calls in three languages on a small phone, a refused microphone, a silent mystery call, and links to one section |
 | `python backend/tests/browser/family_live.py` | A whole family call in a cloned voice, played by AI voices (uses credits) |
 | `python backend/tools/trace_report.py` | Latency of calls made with `TEEKA_TRACE=1` |
 | `python backend/tools/audition.py` | Renders the shortlisted voices back to back (uses credits) |
